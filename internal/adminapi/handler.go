@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"go.uber.org/zap"
 )
 
 const (
@@ -28,10 +29,17 @@ const devTenantID = "00000000-0000-5000-8000-000000000001"
 // Handler holds the shared pgxpool. One instance per process.
 type Handler struct {
 	pool *pgxpool.Pool
+	log  *zap.Logger
 }
 
-// NewHandler constructs a Handler bound to the given pool.
-func NewHandler(pool *pgxpool.Pool) *Handler { return &Handler{pool: pool} }
+// NewHandler constructs a Handler bound to the given pool. Error details are
+// logged through log (nil means no logging) and never returned to the caller.
+func NewHandler(pool *pgxpool.Pool, log *zap.Logger) *Handler {
+	if log == nil {
+		log = zap.NewNop()
+	}
+	return &Handler{pool: pool, log: log}
+}
 
 // ─── routes ────────────────────────────────────────────────────────────────
 
@@ -82,14 +90,14 @@ func (h *Handler) list(c *gin.Context) {
 
 	rows, err := h.pool.Query(c.Request.Context(), sql, args...)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error(), "sql": sql})
+		h.respondErr(c, err)
 		return
 	}
 	defer rows.Close()
 
 	items, err := collectRowsAsMap(rows)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"count": len(items), "items": items})
@@ -115,14 +123,14 @@ func (h *Handler) get(c *gin.Context) {
 
 	rows, err := h.pool.Query(c.Request.Context(), sql, args...)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	defer rows.Close()
 
 	items, err := collectRowsAsMap(rows)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	if len(items) == 0 {
@@ -144,7 +152,7 @@ func (h *Handler) post(c *gin.Context) {
 		return
 	}
 	if err := h.insertViaJSON(c.Request.Context(), schema, c); err != nil {
-		c.JSON(httpStatusForErr(err), gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	c.JSON(http.StatusCreated, gin.H{"status": "created", "table": schema.Table})
@@ -163,7 +171,7 @@ func (h *Handler) put(c *gin.Context) {
 	}
 	id := c.Param("id")
 	if err := h.updateViaJSON(c.Request.Context(), schema, id, c); err != nil {
-		c.JSON(httpStatusForErr(err), gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"status": "updated", "table": schema.Table, "id": id})
@@ -191,7 +199,7 @@ func (h *Handler) del(c *gin.Context) {
 	}
 	tag, err := h.pool.Exec(c.Request.Context(), sql, args...)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		h.respondErr(c, err)
 		return
 	}
 	if tag.RowsAffected() == 0 {
@@ -321,6 +329,28 @@ func normaliseValue(v any) any {
 }
 
 // httpStatusForErr maps internal errors to HTTP status codes.
+// respondErr writes a generic error body and logs the detail server-side.
+// MS-024r 1.3 (RTSK.024.2303.01; CIS-APP-01): the body never carries SQL text
+// nor the raw database error. Only errBadRequest keeps its message, which this
+// package writes itself (JSON decoding and column checks), never the driver.
+func (h *Handler) respondErr(c *gin.Context, err error) {
+	status := httpStatusForErr(err)
+	h.log.Warn("admin api request failed",
+		zap.String("method", c.Request.Method),
+		zap.String("path", c.FullPath()),
+		zap.Int("status", status),
+		zap.Error(err),
+	)
+	switch {
+	case errors.Is(err, errBadRequest):
+		c.JSON(status, gin.H{"error": err.Error()})
+	case errors.Is(err, errConflict):
+		c.JSON(status, gin.H{"error": errConflict.Error()})
+	default:
+		c.JSON(status, gin.H{"error": "internal error"})
+	}
+}
+
 func httpStatusForErr(err error) int {
 	if err == nil {
 		return http.StatusOK
