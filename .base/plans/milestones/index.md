@@ -84,6 +84,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | MS-024o | Publicador de taxa (`cambio.taxa_publicada`) | no rate event for treasuryos MS-016 2.3 (RMLS.024.020.01, 2026-11-12) |
 | MS-024p | Câmbio de varejo pelo app (servidor) | app settles FX on device; no retail server, OpenAPI or proto (RMLS.024.021.01, 2026-11-27) |
 | MS-024q | Câmbio no papel certo: liquidação, registro no BCB e NOP | no non-CLS settlement, no BCB contract registration, no NOP recompute (RMLS.024.022.01, 2026-11-28) |
+| MS-024r | Superfícies de dev e admin fechadas | admin CRUD without auth, SQL in errors, no HTTP/gRPC auth (CIS-APP-01; RMLS.024.023.01, 2026-11-28) |
 
 ### MS-023 file inventory (in `delivered/`)
 
@@ -142,6 +143,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | backlog/ | MS-024o | `MS-024o-publicador-de-taxa.md` |
 | backlog/ | MS-024p | `MS-024p-cambio-varejo-app.md` |
 | backlog/ | MS-024q | `MS-024q-cambio-interbancario-liquidacao-registro.md` |
+| backlog/ | MS-024r | `MS-024r-superficies-dev-admin-fechadas.md` |
 
 ## MS-024 sprint plan (suggested)
 
