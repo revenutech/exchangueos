@@ -91,7 +91,7 @@ func run() error {
 	// Fail closed before opening any listener (MS-024r 1.1, CIS-APP-01): the
 	// admin CRUD has no authentication, so outside dev/test the process does
 	// not start at all when the flag asks for it.
-	adminAPI, err := adminapi.Enabled(cfg.Env, os.Getenv("EXCHANGEOS_ENABLE_ADMIN_API"))
+	adminAPI, err := adminAPIFromEnv(os.Getenv)
 	if err != nil {
 		return fmt.Errorf("admin api: %w", err)
 	}
@@ -146,6 +146,15 @@ func run() error {
 
 	logger.Info("exchangeos-api stopped")
 	return nil
+}
+
+// adminAPIFromEnv decides the admin API from the RAW process environment.
+// Never from cfg.Env: config.Load defaults EXCHANGEOS_ENV to "dev", and a
+// default must not authorise an unauthenticated CRUD (IdentityOS review of
+// b3d4bb3; same defect as identityos SEG-05). A missing env with the flag on
+// is refused by adminapi.Enabled.
+func adminAPIFromEnv(getenv func(string) string) (bool, error) {
+	return adminapi.Enabled(getenv("EXCHANGEOS_ENV"), getenv("EXCHANGEOS_ENABLE_ADMIN_API"))
 }
 
 func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) (*grpc.Server, net.Listener, error) {

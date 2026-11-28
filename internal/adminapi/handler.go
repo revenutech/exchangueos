@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 )
@@ -328,19 +329,34 @@ func normaliseValue(v any) any {
 	return v
 }
 
-// httpStatusForErr maps internal errors to HTTP status codes.
 // respondErr writes a generic error body and logs the detail server-side.
 // MS-024r 1.3 (RTSK.024.2303.01; CIS-APP-01): the body never carries SQL text
 // nor the raw database error. Only errBadRequest keeps its message, which this
 // package writes itself (JSON decoding and column checks), never the driver.
 func (h *Handler) respondErr(c *gin.Context, err error) {
 	status := httpStatusForErr(err)
-	h.log.Warn("admin api request failed",
+	fields := []zap.Field{
 		zap.String("method", c.Request.Method),
 		zap.String("path", c.FullPath()),
 		zap.Int("status", status),
-		zap.Error(err),
-	)
+	}
+	// A driver error's Message and Detail can carry row values (PII), e.g.
+	// «Key (email)=(...) already exists»: log only SQLSTATE, constraint and
+	// table (IdentityOS review of b3d4bb3, point 2).
+	var pgErr *pgconn.PgError
+	switch {
+	case errors.As(err, &pgErr):
+		fields = append(fields,
+			zap.String("sqlstate", pgErr.Code),
+			zap.String("constraint", pgErr.ConstraintName),
+			zap.String("table", pgErr.TableName),
+		)
+	case errors.Is(err, errBadRequest):
+		fields = append(fields, zap.String("reason", err.Error()))
+	default:
+		fields = append(fields, zap.String("error_type", fmt.Sprintf("%T", err)))
+	}
+	h.log.Warn("admin api request failed", fields...)
 	switch {
 	case errors.Is(err, errBadRequest):
 		c.JSON(status, gin.H{"error": err.Error()})
@@ -351,6 +367,7 @@ func (h *Handler) respondErr(c *gin.Context, err error) {
 	}
 }
 
+// httpStatusForErr maps internal errors to HTTP status codes.
 func httpStatusForErr(err error) int {
 	if err == nil {
 		return http.StatusOK
@@ -403,7 +420,7 @@ func (h *Handler) insertViaJSON(ctx context.Context, s Schema, c *gin.Context) e
 	// each (col, placeholder, arg) triple is built together so they stay aligned.
 	sql := fmt.Sprintf("INSERT INTO %s (%s) VALUES (%s)", s.Table, strings.Join(insertCols, ", "), strings.Join(placeholders, ", "))
 	if _, err := h.pool.Exec(ctx, sql, args...); err != nil {
-		return fmt.Errorf("%w: %v", errConflict, err)
+		return fmt.Errorf("%w: %w", errConflict, err)
 	}
 	return nil
 }
@@ -439,7 +456,7 @@ func (h *Handler) updateViaJSON(ctx context.Context, s Schema, id string, c *gin
 	}
 	tag, err := h.pool.Exec(ctx, sql, args...)
 	if err != nil {
-		return fmt.Errorf("%w: %v", errConflict, err)
+		return fmt.Errorf("%w: %w", errConflict, err)
 	}
 	if tag.RowsAffected() == 0 {
 		return fmt.Errorf("%w: not found", errBadRequest)
