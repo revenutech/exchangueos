@@ -189,6 +189,8 @@ enforcement + 404 mapping + filter correctness + pagination integrity.
 In production environments:
 
 - The compose file sets `EXCHANGEOS_ENABLE_ADMIN_API=true` for **local dev only**
+- The API **refuses to start** when `EXCHANGEOS_ENABLE_ADMIN_API=true` and `EXCHANGEOS_ENV` is not exactly `dev`, `development` or `test` (`internal/adminapi/guard.go`, MS-024r 1.1). Any flag value other than `true`, `false` or empty also stops the start.
+- Error bodies are generic (`internal error`, `conflict`, or the package's own bad-request message); SQL text and driver errors go only to the server log (MS-024r 1.3).
 - Production Helm values MUST set `--set api.adminApiEnabled=false`
 - Even if enabled, the production Helm template ADDs `oauth2-proxy` in front of `/v1/admin/*` requiring the `exchangeos:admin` scope
 - The `exchangeos_app` runtime DB role has SELECT/INSERT/UPDATE/DELETE but the admin operator should bind a **separate** DB role (`exchangeos_admin_ro` for inspection, `exchangeos_admin_rw` for mutations) gated by RBAC

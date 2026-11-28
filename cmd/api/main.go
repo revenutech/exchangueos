@@ -88,11 +88,19 @@ func run() error {
 		zap.String("pricing", "stub (CIP/cross-rate wiring pending — see internal/container)"),
 	)
 
+	// Fail closed before opening any listener (MS-024r 1.1, CIS-APP-01): the
+	// admin CRUD has no authentication, so outside dev/test the process does
+	// not start at all when the flag asks for it.
+	adminAPI, err := adminAPIFromEnv(os.Getenv)
+	if err != nil {
+		return fmt.Errorf("admin api: %w", err)
+	}
+
 	grpcServer, grpcLn, err := buildGRPC(cfg, logger, di)
 	if err != nil {
 		return fmt.Errorf("grpc: %w", err)
 	}
-	httpServer := buildHTTP(cfg, logger, di)
+	httpServer := buildHTTP(cfg, logger, di, adminAPI)
 
 	errCh := make(chan error, 2)
 	go func() {
@@ -140,6 +148,15 @@ func run() error {
 	return nil
 }
 
+// adminAPIFromEnv decides the admin API from the RAW process environment.
+// Never from cfg.Env: config.Load defaults EXCHANGEOS_ENV to "dev", and a
+// default must not authorise an unauthenticated CRUD (IdentityOS review of
+// b3d4bb3; same defect as identityos SEG-05). A missing env with the flag on
+// is refused by adminapi.Enabled.
+func adminAPIFromEnv(getenv func(string) string) (bool, error) {
+	return adminapi.Enabled(getenv("EXCHANGEOS_ENV"), getenv("EXCHANGEOS_ENABLE_ADMIN_API"))
+}
+
 func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) (*grpc.Server, net.Listener, error) {
 	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", cfg.GRPC.Port))
 	if err != nil {
@@ -177,7 +194,7 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) 
 	return srv, ln, nil
 }
 
-func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container) *http.Server {
+func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool) *http.Server {
 	if cfg.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
@@ -248,13 +265,14 @@ func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container) 
 
 	// ── Admin API (gated) ─────────────────────────────────────────────────
 	// EXCHANGEOS_ENABLE_ADMIN_API=true exposes /v1/admin/{table} CRUD over
-	// the full schema. Local dev: ON. Production: OFF unless explicit + scoped.
+	// the full schema, only in dev/test (adminapi.Enabled refuses to start
+	// anywhere else; MS-024r 1.1).
 	adminRoutes := []string{}
-	if os.Getenv("EXCHANGEOS_ENABLE_ADMIN_API") == "true" {
+	if adminAPI {
 		if di.Pool == nil {
 			logger.Warn("admin api requested but no postgres pool — backend is memory; admin routes NOT registered")
 		} else {
-			h := adminapi.NewHandler(di.Pool)
+			h := adminapi.NewHandler(di.Pool, logger.Named("adminapi"))
 			h.Register(r)
 			adminRoutes = []string{
 				"/v1/admin/_schemas",
