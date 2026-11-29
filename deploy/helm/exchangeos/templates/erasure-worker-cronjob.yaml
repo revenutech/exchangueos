@@ -42,6 +42,8 @@ spec:
             runAsNonRoot: true
             runAsUser: 65532
             fsGroup: 65532
+            seccompProfile:
+              type: RuntimeDefault   # MS-024s 1.1 (Annex X CI 1.5)
           containers:
             - name: erasure-worker
               image: {{ include "exchangeos.image" (dict "Values" .Values "binaryName" $binaryName) }}
@@ -70,6 +72,8 @@ spec:
               resources: {{- toYaml .Values.binaries.erasureWorker.resources | nindent 16 }}
               securityContext:
                 allowPrivilegeEscalation: false
+                seccompProfile:
+                  type: RuntimeDefault
                 readOnlyRootFilesystem: true
                 capabilities:
                   drop: [ALL]
