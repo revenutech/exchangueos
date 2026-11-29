@@ -11,8 +11,11 @@ import "fmt"
 
 // allowedEnvs are the only EXCHANGEOS_ENV values where a dev surface may run.
 // Exact match on purpose: anything else (staging, production, the develop
-// context of DV 4427, an empty or mistyped value) is refused.
-var allowedEnvs = map[string]bool{"dev": true, "development": true, "test": true}
+// context of DV 4427, an empty or mistyped value) is refused. "development"
+// is refused too: the baremetal develop environment uses that name
+// (ENVIRONMENT=development, DV 5134), and a deployed environment must never
+// enable the auth bypass (IdentityOS T3 review of d0a3e29, point 2).
+var allowedEnvs = map[string]bool{"dev": true, "test": true}
 
 // Allowed reports whether the surface guarded by flagName is on. Only "",
 // "false" and "true" are valid flag values; anything else is an error, so a
@@ -26,7 +29,7 @@ func Allowed(env, flagName, flag string) (bool, error) {
 		return false, fmt.Errorf("%s=%q is not \"true\" or \"false\"", flagName, flag)
 	}
 	if !allowedEnvs[env] {
-		return false, fmt.Errorf("refusing %s=true with EXCHANGEOS_ENV=%q (only dev, development or test)", flagName, env)
+		return false, fmt.Errorf("refusing %s=true with EXCHANGEOS_ENV=%q (only dev or test)", flagName, env)
 	}
 	return true, nil
 }

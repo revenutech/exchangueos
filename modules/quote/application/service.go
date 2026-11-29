@@ -152,8 +152,11 @@ func (s *Service) GetQuote(ctx context.Context, req GetQuoteRequest) (*domain.Qu
 // AcceptQuoteRequest parameterises AcceptQuote.
 type AcceptQuoteRequest struct {
 	QuoteID uuid.UUID
-	Actor   string
-	At      time.Time // defaults to now UTC
+	// TenantID, when set, must own the quote; otherwise ErrNotFound (same as
+	// absent, MS-024r 1.2). The gRPC handler always sets it from the token.
+	TenantID uuid.UUID
+	Actor    string
+	At       time.Time // defaults to now UTC
 }
 
 // AcceptQuote loads, accepts, and persists the quote; publishes the acceptance event.
@@ -169,6 +172,9 @@ func (s *Service) AcceptQuote(ctx context.Context, req AcceptQuoteRequest) (*dom
 	q, err := s.quotes.Get(ctx, req.QuoteID)
 	if err != nil {
 		return nil, err
+	}
+	if req.TenantID != uuid.Nil && q.TenantID() != req.TenantID {
+		return nil, ErrNotFound
 	}
 	if err := q.Accept(at, req.Actor); err != nil {
 		return nil, err

@@ -70,7 +70,8 @@ func (s *GRPCServer) GetQuote(ctx context.Context, req *pb.GetQuoteRequest) (*pb
 // Trade creation is driven downstream by the quote.accepted.v1 handler, which
 // books from the aggregate's own counterparties, side and venue.
 func (s *GRPCServer) AcceptQuote(ctx context.Context, req *pb.AcceptQuoteRequest) (*pb.AcceptQuoteResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	qid, err := uuid.Parse(req.GetQuoteId())
@@ -78,8 +79,9 @@ func (s *GRPCServer) AcceptQuote(ctx context.Context, req *pb.AcceptQuoteRequest
 		return nil, status.Errorf(codes.InvalidArgument, "quote_id: %v", err)
 	}
 	q, err := s.svc.AcceptQuote(ctx, application.AcceptQuoteRequest{
-		QuoteID: qid,
-		Actor:   req.GetTenant().GetActorId(),
+		QuoteID:  qid,
+		TenantID: tid,
+		Actor:    req.GetTenant().GetActorId(),
 	})
 	if err != nil {
 		return nil, mapErr(err)

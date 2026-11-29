@@ -22,7 +22,7 @@ func TestAllowed_FailsClosedOutsideDevAndTest(t *testing.T) {
 		{"flag off in production", "production", "", false, false},
 		{"flag off in staging", "staging", "false", false, false},
 		{"flag on in dev", "dev", on, true, false},
-		{"flag on in development", "development", on, true, false},
+		{"flag on in development (baremetal develop name)", "development", on, false, true},
 		{"flag on in test", "test", on, true, false},
 		{"flag on in production", "production", on, false, true},
 		{"flag on in staging", "staging", on, false, true},

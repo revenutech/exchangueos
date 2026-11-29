@@ -47,7 +47,8 @@ func (s *GRPCServer) OpenCycle(ctx context.Context, req *pb.OpenCycleRequest) (*
 
 // SubmitPayIn — pb.SettlementServiceServer
 func (s *GRPCServer) SubmitPayIn(ctx context.Context, req *pb.SubmitPayInRequest) (*pb.SubmitPayInResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	in := req.GetInstruction()
@@ -62,13 +63,15 @@ func (s *GRPCServer) SubmitPayIn(ctx context.Context, req *pb.SubmitPayInRequest
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "cycle_id: %v", err)
 	}
-	tenantID, err := uuid.Parse(in.GetTenantId())
-	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+	// The pay-in belongs to the caller's tenant (the request's TenantContext,
+	// bound to the token by auth.TenantUnaryInterceptor), never to a tenant_id
+	// carried in the instruction, and only into a cycle the caller owns.
+	if _, err := s.ownedCycle(ctx, tid, cycleID); err != nil {
+		return nil, err
 	}
 
 	created, err := s.PayIns.Create(ctx, paydomain.NewPayInInput{
-		TenantID: tenantID,
+		TenantID: tid,
 		CycleID:  cycleID,
 		Currency: in.GetCurrency(),
 		Amount:   amt,
@@ -97,7 +100,8 @@ func (s *GRPCServer) SubmitPayIn(ctx context.Context, req *pb.SubmitPayInRequest
 // layer, to keep `netreport/domain` single-currency and single-cycle; see
 // `renderNetReportV03` for the body.
 func (s *GRPCServer) GetNetReport(ctx context.Context, req *pb.GetNetReportRequest) (*pb.GetNetReportResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	cycleID, err := uuid.Parse(req.GetCycleId())
@@ -109,9 +113,9 @@ func (s *GRPCServer) GetNetReport(ctx context.Context, req *pb.GetNetReportReque
 		return nil, status.Error(codes.InvalidArgument, "member_bic must be 8 or 11 characters")
 	}
 
-	cycle, err := s.Cycles.GetCycle(ctx, cycleID)
+	cycle, err := s.ownedCycle(ctx, tid, cycleID)
 	if err != nil {
-		return nil, mapErr(err)
+		return nil, err
 	}
 	reports, err := s.NetReports.ListByCycle(ctx, cycleID)
 	if err != nil {
@@ -133,12 +137,16 @@ func (s *GRPCServer) GetNetReport(ctx context.Context, req *pb.GetNetReportReque
 
 // CloseCycle — pb.SettlementServiceServer (advances PAY_IN_WINDOW → SETTLING → CLOSED).
 func (s *GRPCServer) CloseCycle(ctx context.Context, req *pb.CloseCycleRequest) (*pb.CloseCycleResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	cycleID, err := uuid.Parse(req.GetCycleId())
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "cycle_id: %v", err)
+	}
+	if _, err := s.ownedCycle(ctx, tid, cycleID); err != nil {
+		return nil, err
 	}
 	now := time.Now().UTC()
 	if _, err := s.Cycles.EnterSettling(ctx, cycleID, now); err != nil {
@@ -152,6 +160,16 @@ func (s *GRPCServer) CloseCycle(ctx context.Context, req *pb.CloseCycleRequest) 
 }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
+
+// ownedCycle returns the cycle only when tenant owns it; absent and another
+// tenant's cycle give the same NotFound (MS-024r 1.2, IdentityOS T3 review).
+func (s *GRPCServer) ownedCycle(ctx context.Context, tenant, id uuid.UUID) (*clsdomain.CLSCycle, error) {
+	c, err := s.Cycles.GetCycle(ctx, id)
+	if err != nil || c.TenantID() != tenant {
+		return nil, status.Error(codes.NotFound, "cycle not found")
+	}
+	return c, nil
+}
 
 func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	if t == nil {

@@ -169,9 +169,13 @@ func adminAPIFromEnv(getenv func(string) string) (bool, error) {
 }
 
 // ownedBy reports whether the verified caller's tenant is tenant.
-func ownedBy(ctx context.Context, tenant string) bool {
+func ownedBy(ctx context.Context, tenant uuid.UUID) bool {
 	p, ok := auth.FromContext(ctx)
-	return ok && p.TenantID != "" && p.TenantID == tenant
+	if !ok {
+		return false
+	}
+	have, err := uuid.Parse(p.TenantID)
+	return err == nil && have == tenant
 }
 
 // devSurfaces are the development-only surfaces, decided from the RAW env
@@ -218,6 +222,17 @@ func grpcPublic(reflectionOn bool) map[string]bool {
 	return pub
 }
 
+// unaryChain authenticates first, then binds every tenant_id/actor_id in the
+// request to the token (no tenant from the message; IdentityOS T3, point 1).
+func unaryChain(v auth.Verifier, pub map[string]bool) []grpc.UnaryServerInterceptor {
+	return []grpc.UnaryServerInterceptor{auth.UnaryInterceptor(v, pub), auth.TenantUnaryInterceptor(pub)}
+}
+
+// streamChain is unaryChain for streams.
+func streamChain(v auth.Verifier, pub map[string]bool) []grpc.StreamServerInterceptor {
+	return []grpc.StreamServerInterceptor{auth.StreamInterceptor(v, pub), auth.TenantStreamInterceptor(pub)}
+}
+
 func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, reflectionOn bool, v auth.Verifier) (*grpc.Server, net.Listener, error) {
 	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", cfg.GRPC.Port))
 	if err != nil {
@@ -227,8 +242,8 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 	srv := grpc.NewServer(
 		grpc.MaxRecvMsgSize(cfg.GRPC.MaxRecvBytes),
 		grpc.MaxSendMsgSize(cfg.GRPC.MaxSendBytes),
-		grpc.ChainUnaryInterceptor(auth.UnaryInterceptor(v, pub)),
-		grpc.ChainStreamInterceptor(auth.StreamInterceptor(v, pub)),
+		grpc.ChainUnaryInterceptor(unaryChain(v, pub)...),
+		grpc.ChainStreamInterceptor(streamChain(v, pub)...),
 	)
 	hs := health.NewServer()
 	hs.SetServingStatus("", healthpb.HealthCheckResponse_SERVING)
@@ -310,7 +325,7 @@ func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 		t, err := di.Trade.GetTrade(c.Request.Context(), id)
 		// Same 404 for "absent" and "another tenant's" (no IDOR, no oracle,
 		// no driver text in the body; MS-024r 1.2).
-		if err != nil || !ownedBy(c.Request.Context(), t.TenantID().String()) {
+		if err != nil || !ownedBy(c.Request.Context(), t.TenantID()) {
 			c.JSON(http.StatusNotFound, gin.H{errKey: "not found"})
 			return
 		}

@@ -43,6 +43,8 @@ accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked
 for outside dev/test, the process refuses to start. The admin API also
 demands the `exchangeos:admin` scope (403 without it).
 
+On gRPC, every `tenant_id` in the request (the `TenantContext` and nested copies such as `PayInInstruction.tenant_id`) is bound to the token: another tenant is refused with `PermissionDenied`, an empty one is filled, and `actor_id` becomes the token subject. Calls by id answer `NotFound` for another tenant's record, the same as for an absent one.
+
 gRPC reflection is off by default; `EXCHANGEOS_GRPC_REFLECTION=true` turns it
 on in dev/test only (refused elsewhere).
 
@@ -202,7 +204,7 @@ enforcement + 404 mapping + filter correctness + pagination integrity.
 In production environments:
 
 - The compose file sets `EXCHANGEOS_ENABLE_ADMIN_API=true` for **local dev only**
-- The API **refuses to start** when `EXCHANGEOS_ENABLE_ADMIN_API=true` and `EXCHANGEOS_ENV` is not exactly `dev`, `development` or `test` (`internal/adminapi/guard.go`, MS-024r 1.1). Any flag value other than `true`, `false` or empty also stops the start.
+- The API **refuses to start** when `EXCHANGEOS_ENABLE_ADMIN_API=true` and `EXCHANGEOS_ENV` is not exactly `dev` or `test` (`internal/devsurface`, MS-024r 1.1 and 1.2; `development` is refused because the baremetal develop environment uses that name). Any flag value other than `true`, `false` or empty also stops the start.
 - Error bodies are generic (`internal error`, `conflict`, or the package's own bad-request message); SQL text and driver errors go only to the server log (MS-024r 1.3).
 - Production Helm values MUST set `--set api.adminApiEnabled=false`
 - Even if enabled, the production Helm template ADDs `oauth2-proxy` in front of `/v1/admin/*` requiring the `exchangeos:admin` scope

@@ -3,6 +3,8 @@ package main
 import (
 	"testing"
 
+	"github.com/google/uuid"
+
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -50,9 +52,10 @@ func TestGRPCPublic_ReflectionOnlyWhenOn(t *testing.T) {
 
 func TestOwnedBy(t *testing.T) {
 	t.Parallel()
-	const a, b = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
-	ctx := auth.WithPrincipal(t.Context(), auth.Principal{TenantID: a})
-	assert.True(t, ownedBy(ctx, a))
+	a := uuid.MustParse("aaaaaaaa-1111-4111-8111-111111111111")
+	b := uuid.MustParse("22222222-2222-4222-8222-222222222222")
+	ctx := auth.WithPrincipal(t.Context(), auth.Principal{TenantID: "AAAAAAAA-1111-4111-8111-111111111111"})
+	assert.True(t, ownedBy(ctx, a), "UUID compared by value, not by case")
 	assert.False(t, ownedBy(ctx, b), "another tenant's trade is not found")
 	assert.False(t, ownedBy(t.Context(), a), "no principal")
 }
