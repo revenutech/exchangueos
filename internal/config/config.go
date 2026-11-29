@@ -34,7 +34,6 @@ type GRPCConfig struct {
 	Port         int
 	MaxRecvBytes int
 	MaxSendBytes int
-	Reflection   bool
 }
 
 type DBConfig struct {
@@ -63,7 +62,6 @@ func Load() (*Config, error) {
 			Port:         getEnvInt("EXCHANGEOS_GRPC_PORT", 9084),
 			MaxRecvBytes: getEnvInt("EXCHANGEOS_GRPC_MAX_RECV", 16<<20), // 16 MiB
 			MaxSendBytes: getEnvInt("EXCHANGEOS_GRPC_MAX_SEND", 16<<20),
-			Reflection:   getEnvBool("EXCHANGEOS_GRPC_REFLECTION", true),
 		},
 		DB: DBConfig{
 			DSN:     getEnv("EXCHANGEOS_DB_DSN", ""),

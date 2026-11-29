@@ -20,7 +20,7 @@ type Schema struct {
 	// PK — primary key column name. Used by GET /{url}/{id}.
 	PK string
 	// TenantColumn — if non-empty, queries auto-filter by `WHERE <col> = $tenant`
-	// when the request carries X-Tenant-Id. Empty for global-scope tables.
+	// with the tenant of the verified token (never X-Tenant-Id). Empty for global-scope tables.
 	TenantColumn string
 	// AllowedFilters — query param keys that are accepted; map maps query-param
 	// → SQL column. e.g. `{"status": "status"}`. Anything else is silently ignored.

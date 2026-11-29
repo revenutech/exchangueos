@@ -1,0 +1,58 @@
+package main
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+
+	"github.com/revenutech/exchangeos/internal/auth"
+)
+
+func envOf(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
+
+// MS-024r 1.2 / Annex X CT 2.4: reflection is off unless asked, and asking for
+// it (or for the auth bypass) outside dev/test stops the process. The env is
+// read raw: a missing EXCHANGEOS_ENV is not "dev".
+func TestDevSurfacesFromEnv(t *testing.T) {
+	t.Parallel()
+	const on = "true"
+	d, err := devSurfacesFromEnv(envOf(nil))
+	require.NoError(t, err)
+	assert.False(t, d.reflection, "reflection off by default")
+	assert.False(t, d.authBypass)
+	assert.Nil(t, verifierFor(d), "no verifier → every call refused")
+
+	for _, flag := range []string{"EXCHANGEOS_GRPC_REFLECTION", "EXCHANGEOS_AUTH_DEV_BYPASS"} {
+		for _, env := range []string{"", "staging", "production"} {
+			_, err := devSurfacesFromEnv(envOf(map[string]string{"EXCHANGEOS_ENV": env, flag: on}))
+			require.Error(t, err, "%s with env %q", flag, env)
+		}
+	}
+
+	d, err = devSurfacesFromEnv(envOf(map[string]string{"EXCHANGEOS_ENV": "dev", "EXCHANGEOS_GRPC_REFLECTION": on, "EXCHANGEOS_AUTH_DEV_BYPASS": on}))
+	require.NoError(t, err)
+	assert.True(t, d.reflection)
+	assert.IsType(t, auth.DevVerifier{}, verifierFor(d))
+}
+
+func TestGRPCPublic_ReflectionOnlyWhenOn(t *testing.T) {
+	t.Parallel()
+	off := grpcPublic(false)
+	on := grpcPublic(true)
+	for _, m := range auth.ReflectionMethods {
+		assert.False(t, off[m])
+		assert.True(t, on[m])
+	}
+	assert.True(t, off["/grpc.health.v1.Health/Check"])
+	assert.False(t, auth.PublicGRPCMethods[auth.ReflectionMethods[0]], "grpcPublic must not mutate the shared set")
+}
+
+func TestOwnedBy(t *testing.T) {
+	t.Parallel()
+	const a, b = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
+	ctx := auth.WithPrincipal(t.Context(), auth.Principal{TenantID: a})
+	assert.True(t, ownedBy(ctx, a))
+	assert.False(t, ownedBy(ctx, b), "another tenant's trade is not found")
+	assert.False(t, ownedBy(t.Context(), a), "no principal")
+}

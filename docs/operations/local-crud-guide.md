@@ -10,13 +10,14 @@ Stack up + admin API enabled:
 
 ```bash
 docker compose -f docker/compose/docker-compose.yml up -d
-# EXCHANGEOS_ENABLE_ADMIN_API=true is already set in the compose file.
+# EXCHANGEOS_ENABLE_ADMIN_API=true and EXCHANGEOS_AUTH_DEV_BYPASS=true are
+# already set in the compose file (dev only; see "Authentication" below).
 ```
 
 Verify:
 
 ```bash
-curl -s http://localhost:8084/v1/admin/_schemas | head -c 200
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/_schemas | head -c 200
 # → {"count":30,"schemas":[{...}]}
 ```
 
@@ -31,15 +32,27 @@ curl -s http://localhost:8084/v1/admin/_schemas | head -c 200
 | `PUT` | `/v1/admin/{table}/{id}` | UPDATE matching row. Body is partial; PK + unrecognised columns ignored |
 | `DELETE` | `/v1/admin/{table}/{id}` | DELETE row (refdata + runtime). `audit-events` + `outbox-archive` are read-only → 405 |
 
+### Authentication (MS-024r 1.2)
+
+Every HTTP route except `/healthz`, `/readyz` and `/version`, and every gRPC
+method except the health service, needs `Authorization: Bearer <token>`.
+Without a configured token verifier every call is refused (401 /
+`Unauthenticated`): that is the state outside dev until the JWKS verifier of
+`RTSK.080.917.01` lands. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
+accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked
+for outside dev/test, the process refuses to start. The admin API also
+demands the `exchangeos:admin` scope (403 without it).
+
+gRPC reflection is off by default; `EXCHANGEOS_GRPC_REFLECTION=true` turns it
+on in dev/test only (refused elsewhere).
+
 ### Tenant scoping
 
-Tenant-scoped tables auto-filter by `tenant_id`. Default tenant = the dev one
-(`00000000-0000-5000-8000-000000000001`). Override with header:
-
-```bash
-curl -H 'X-Tenant-Id: 00000000-0000-5000-8000-000000000003' \
-  http://localhost:8084/v1/admin/fx-trades
-```
+Tenant-scoped tables auto-filter by the tenant of the verified token; with the
+dev bypass that is the dev tenant (`00000000-0000-5000-8000-000000000001`).
+`X-Tenant-Id` is ignored, and so is any `tenant_id` in a POST or PUT body: a
+row is always written to the caller's tenant and can never be moved to
+another one.
 
 ### Allowlisted filters
 
@@ -47,7 +60,7 @@ Each table exposes a small set of filter columns. Anything else is silently
 ignored. Inspect with:
 
 ```bash
-curl -s http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters}'
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters}'
 ```
 
 ## Examples
@@ -55,7 +68,7 @@ curl -s http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters
 ### LIST first 3 active currencies
 
 ```bash
-curl -s 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
+curl -s -H 'Authorization: Bearer dev' 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
 ```
 
 ```json
@@ -72,19 +85,19 @@ curl -s 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
 ### LIST settled trades
 
 ```bash
-curl -s 'http://localhost:8084/v1/admin/fx-trades?status=SETTLED' | jq
+curl -s -H 'Authorization: Bearer dev' 'http://localhost:8084/v1/admin/fx-trades?status=SETTLED' | jq
 ```
 
 ### GET specific trade
 
 ```bash
-curl -s http://localhost:8084/v1/admin/fx-trades/33333333-0000-5000-8000-000000000001 | jq
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/fx-trades/33333333-0000-5000-8000-000000000001 | jq
 ```
 
 ### POST a new currency
 
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' \
+curl -s -X POST -H 'Authorization: Bearer dev' -H 'Content-Type: application/json' \
   -d '{"code":"XTS","name":"Test","minor_units":2,"cls_eligible":false,"cfets_eligible":false,"active":true}' \
   http://localhost:8084/v1/admin/currencies
 # → {"status":"created","table":"currencies"}
@@ -93,7 +106,7 @@ curl -s -X POST -H 'Content-Type: application/json' \
 ### PUT to flip status
 
 ```bash
-curl -s -X PUT -H 'Content-Type: application/json' \
+curl -s -X PUT -H 'Authorization: Bearer dev' -H 'Content-Type: application/json' \
   -d '{"active":false}' \
   http://localhost:8084/v1/admin/currencies/XTS
 # → {"status":"updated","table":"currencies","id":"XTS"}
@@ -102,14 +115,14 @@ curl -s -X PUT -H 'Content-Type: application/json' \
 ### DELETE refdata
 
 ```bash
-curl -s -X DELETE http://localhost:8084/v1/admin/currencies/XTS
+curl -s -X DELETE -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/currencies/XTS
 # → {"status":"deleted","table":"currencies","id":"XTS"}
 ```
 
 ### Read-only tables
 
 ```bash
-curl -s -X POST http://localhost:8084/v1/admin/audit-events
+curl -s -X POST -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/audit-events
 # → HTTP 405 — audit_events is read-only (regulatory)
 ```
 

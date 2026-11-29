@@ -24,12 +24,15 @@ import (
 	"google.golang.org/grpc/reflection"
 
 	"github.com/revenutech/exchangeos/internal/adminapi"
+	"github.com/revenutech/exchangeos/internal/auth"
 	"github.com/revenutech/exchangeos/internal/config"
 	"github.com/revenutech/exchangeos/internal/container"
+	"github.com/revenutech/exchangeos/internal/devsurface"
 	"github.com/revenutech/exchangeos/internal/telemetry"
 )
 
 const (
+	errKey         = "error"
 	serviceName    = "exchangeos-api"
 	serviceVersion = "0.1.0-dev"
 )
@@ -95,12 +98,20 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("admin api: %w", err)
 	}
+	surf, err := devSurfacesFromEnv(os.Getenv)
+	if err != nil {
+		return err
+	}
+	verifier := verifierFor(surf)
+	if verifier == nil {
+		logger.Warn("no token verifier configured: every call outside the probes is refused (fail closed) until the JWKS verifier lands (RTSK.080.917.01)")
+	}
 
-	grpcServer, grpcLn, err := buildGRPC(cfg, logger, di)
+	grpcServer, grpcLn, err := buildGRPC(cfg, logger, di, surf.reflection, verifier)
 	if err != nil {
 		return fmt.Errorf("grpc: %w", err)
 	}
-	httpServer := buildHTTP(cfg, logger, di, adminAPI)
+	httpServer := buildHTTP(cfg, logger, di, adminAPI, verifier)
 
 	errCh := make(chan error, 2)
 	go func() {
@@ -157,19 +168,72 @@ func adminAPIFromEnv(getenv func(string) string) (bool, error) {
 	return adminapi.Enabled(getenv("EXCHANGEOS_ENV"), getenv("EXCHANGEOS_ENABLE_ADMIN_API"))
 }
 
-func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) (*grpc.Server, net.Listener, error) {
+// ownedBy reports whether the verified caller's tenant is tenant.
+func ownedBy(ctx context.Context, tenant string) bool {
+	p, ok := auth.FromContext(ctx)
+	return ok && p.TenantID != "" && p.TenantID == tenant
+}
+
+// devSurfaces are the development-only surfaces, decided from the RAW env
+// (never cfg.Env, whose default is "dev"). Outside dev/test a flag asking for
+// any of them stops the process (devsurface; MS-024r 1.1 and 1.2).
+type devSurfaces struct {
+	reflection bool // EXCHANGEOS_GRPC_REFLECTION (Annex X CT 2.4: off unless asked)
+	authBypass bool // EXCHANGEOS_AUTH_DEV_BYPASS: any bearer is the dev tenant
+}
+
+func devSurfacesFromEnv(getenv func(string) string) (devSurfaces, error) {
+	env := getenv("EXCHANGEOS_ENV")
+	var d devSurfaces
+	var err error
+	if d.reflection, err = devsurface.Allowed(env, "EXCHANGEOS_GRPC_REFLECTION", getenv("EXCHANGEOS_GRPC_REFLECTION")); err != nil {
+		return devSurfaces{}, fmt.Errorf("grpc reflection: %w", err)
+	}
+	if d.authBypass, err = devsurface.Allowed(env, "EXCHANGEOS_AUTH_DEV_BYPASS", getenv("EXCHANGEOS_AUTH_DEV_BYPASS")); err != nil {
+		return devSurfaces{}, fmt.Errorf("auth dev bypass: %w", err)
+	}
+	return d, nil
+}
+
+// verifierFor returns the token verifier. Until the JWKS verifier of
+// RTSK.080.917.01 lands, only the dev bypass yields one; nil refuses all.
+func verifierFor(d devSurfaces) auth.Verifier {
+	if d.authBypass {
+		return auth.DevVerifier{}
+	}
+	return nil
+}
+
+// grpcPublic is the set of methods reachable without a token.
+func grpcPublic(reflectionOn bool) map[string]bool {
+	pub := make(map[string]bool, len(auth.PublicGRPCMethods)+len(auth.ReflectionMethods))
+	for m := range auth.PublicGRPCMethods {
+		pub[m] = true
+	}
+	if reflectionOn {
+		for _, m := range auth.ReflectionMethods {
+			pub[m] = true
+		}
+	}
+	return pub
+}
+
+func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, reflectionOn bool, v auth.Verifier) (*grpc.Server, net.Listener, error) {
 	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", cfg.GRPC.Port))
 	if err != nil {
 		return nil, nil, err
 	}
+	pub := grpcPublic(reflectionOn)
 	srv := grpc.NewServer(
 		grpc.MaxRecvMsgSize(cfg.GRPC.MaxRecvBytes),
 		grpc.MaxSendMsgSize(cfg.GRPC.MaxSendBytes),
+		grpc.ChainUnaryInterceptor(auth.UnaryInterceptor(v, pub)),
+		grpc.ChainStreamInterceptor(auth.StreamInterceptor(v, pub)),
 	)
 	hs := health.NewServer()
 	hs.SetServingStatus("", healthpb.HealthCheckResponse_SERVING)
 	healthpb.RegisterHealthServer(srv, hs)
-	if cfg.GRPC.Reflection {
+	if reflectionOn {
 		reflection.Register(srv)
 	}
 
@@ -182,7 +246,7 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) 
 	registerGeneratedServices(srv, di)
 
 	logger.Info("grpc services registered",
-		zap.Bool("reflection", cfg.GRPC.Reflection),
+		zap.Bool("reflection", reflectionOn),
 		zap.String("note", "use -tags grpcgen after `task proto:gen` to bind bounded-context services"),
 	)
 	// Tracking:
@@ -194,12 +258,13 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container) 
 	return srv, ln, nil
 }
 
-func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool) *http.Server {
+func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool, v auth.Verifier) *http.Server {
 	if cfg.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
 	r := gin.New()
 	r.Use(gin.Recovery())
+	r.Use(auth.Gin(v, auth.PublicHTTPPaths))
 
 	r.GET("/healthz", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": serviceName, "version": serviceVersion})
@@ -217,7 +282,8 @@ func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 		activeOnly := c.Query("active_only") == "true"
 		list, err := di.RefData.ListCurrencies(c.Request.Context(), activeOnly)
 		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			logger.Error("list currencies", zap.String("error_type", fmt.Sprintf("%T", err)))
+			c.JSON(http.StatusInternalServerError, gin.H{errKey: "internal error"})
 			return
 		}
 		out := make([]gin.H, 0, len(list))
@@ -238,12 +304,14 @@ func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 	r.GET("/v1/trades/:id", func(c *gin.Context) {
 		id, err := uuid.Parse(c.Param("id"))
 		if err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid trade id"})
+			c.JSON(http.StatusBadRequest, gin.H{errKey: "invalid trade id"})
 			return
 		}
 		t, err := di.Trade.GetTrade(c.Request.Context(), id)
-		if err != nil {
-			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		// Same 404 for "absent" and "another tenant's" (no IDOR, no oracle,
+		// no driver text in the body; MS-024r 1.2).
+		if err != nil || !ownedBy(c.Request.Context(), t.TenantID().String()) {
+			c.JSON(http.StatusNotFound, gin.H{errKey: "not found"})
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{
