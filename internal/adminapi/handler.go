@@ -27,7 +27,7 @@ const (
 
 // AdminScope is the scope the admin CRUD demands of the verified token
 // (MS-024r 1.2, RTSK.024.2302.01).
-const AdminScope = "exchangeos:admin"
+const AdminScope = auth.ScopeAdmin
 
 // Handler holds the shared pgxpool. One instance per process.
 type Handler struct {

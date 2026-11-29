@@ -222,15 +222,15 @@ func grpcPublic(reflectionOn bool) map[string]bool {
 	return pub
 }
 
-// unaryChain authenticates first, then binds every tenant_id/actor_id in the
-// request to the token (no tenant from the message; IdentityOS T3, point 1).
+// unaryChain authenticates first, then checks the method's scope, then binds
+// every tenant_id/actor_id in the request to the token (no tenant from the message; IdentityOS T3, point 1).
 func unaryChain(v auth.Verifier, pub map[string]bool) []grpc.UnaryServerInterceptor {
-	return []grpc.UnaryServerInterceptor{auth.UnaryInterceptor(v, pub), auth.TenantUnaryInterceptor(pub)}
+	return []grpc.UnaryServerInterceptor{auth.UnaryInterceptor(v, pub), auth.ScopeUnaryInterceptor(auth.GRPCScopeRules), auth.TenantUnaryInterceptor(pub)}
 }
 
 // streamChain is unaryChain for streams.
 func streamChain(v auth.Verifier, pub map[string]bool) []grpc.StreamServerInterceptor {
-	return []grpc.StreamServerInterceptor{auth.StreamInterceptor(v, pub), auth.TenantStreamInterceptor(pub)}
+	return []grpc.StreamServerInterceptor{auth.StreamInterceptor(v, pub), auth.ScopeStreamInterceptor(auth.GRPCScopeRules), auth.TenantStreamInterceptor(pub)}
 }
 
 func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, reflectionOn bool, v auth.Verifier) (*grpc.Server, net.Listener, error) {

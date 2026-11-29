@@ -44,5 +44,10 @@ func TestUnaryChain_BindsTenantAfterAuth(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, auth.DevTenantID, req.GetTenant().GetTenantId())
 
-	assert.Len(t, streamChain(nil, nil), 2, "auth + tenant binding on streams")
+	assert.Len(t, streamChain(nil, nil), 3, "auth + scope + tenant binding on streams")
+
+	// The dev token carries exchangeos:admin, not the platform scope.
+	emit := &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.AdminService/EmitSystemEvent"}
+	_, err = runUnary(ctx, chain, &pb.EmitSystemEventRequest{}, emit, h)
+	assert.Equal(t, codes.PermissionDenied, status.Code(err), "scope check is in the server chain")
 }
