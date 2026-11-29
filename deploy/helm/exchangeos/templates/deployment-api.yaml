@@ -20,6 +20,7 @@ spec:
         prometheus.io/path: "{{ .Values.observability.prometheus.path }}"
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name }}
+      automountServiceAccountToken: false   # Kyverno require-workload-hardening; no K8s API use
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532

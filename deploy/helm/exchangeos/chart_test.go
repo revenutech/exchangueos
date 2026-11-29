@@ -24,7 +24,8 @@ type container struct {
 }
 
 type podSpec struct {
-	SecurityContext struct {
+	AutomountServiceAccountToken *bool `yaml:"automountServiceAccountToken"`
+	SecurityContext              struct {
 		SeccompProfile struct {
 			Type string `yaml:"type"`
 		} `yaml:"seccompProfile"`
@@ -34,6 +35,9 @@ type podSpec struct {
 }
 
 type podTemplate struct {
+	Metadata struct {
+		Annotations map[string]string `yaml:"annotations"`
+	} `yaml:"metadata"`
 	Spec podSpec `yaml:"spec"`
 }
 
@@ -53,17 +57,21 @@ type manifest struct {
 }
 
 // podOf returns the pod template of a workload kind, or nil.
-func podOf(m manifest) *podSpec {
+func podOf(m manifest) *podTemplate {
 	switch m.Kind {
 	case "Deployment", "StatefulSet", "DaemonSet", "Job":
-		return &m.Spec.Template.Spec
+		return &m.Spec.Template
 	case "CronJob":
-		return &m.Spec.JobTemplate.Spec.Template.Spec
+		return &m.Spec.JobTemplate.Spec.Template
 	}
 	return nil
 }
 
-// checkSeccomp returns the workloads missing RuntimeDefault at pod or container level.
+// needsK8sAPI is the Kyverno exception annotation for pods that call the API.
+const needsK8sAPI = "revenu.io/needs-k8s-api"
+
+// checkSeccomp returns the workloads missing RuntimeDefault at pod or
+// container level, or mounting the ServiceAccount token without need.
 func checkSeccomp(rendered []byte) (workloads int, missing []string, err error) {
 	dec := yaml.NewDecoder(bytes.NewReader(rendered))
 	for {
@@ -74,11 +82,18 @@ func checkSeccomp(rendered []byte) (workloads int, missing []string, err error) 
 			}
 			return 0, nil, err
 		}
-		pod := podOf(m)
-		if pod == nil {
+		tpl := podOf(m)
+		if tpl == nil {
 			continue
 		}
+		pod := &tpl.Spec
 		workloads++
+		// Kyverno require-workload-hardening (Baremetal review of 66dbbb5): no
+		// SA token unless the pod declares it talks to the Kubernetes API.
+		if tpl.Metadata.Annotations[needsK8sAPI] != "true" &&
+			(pod.AutomountServiceAccountToken == nil || *pod.AutomountServiceAccountToken) {
+			missing = append(missing, m.Kind+"/"+m.Metadata.Name+" (automountServiceAccountToken)")
+		}
 		if pod.SecurityContext.SeccompProfile.Type != "RuntimeDefault" {
 			missing = append(missing, m.Kind+"/"+m.Metadata.Name+" (pod)")
 		}
@@ -92,8 +107,9 @@ func checkSeccomp(rendered []byte) (workloads int, missing []string, err error) 
 }
 
 // MS-024s 1.1 (RTSK.024.2401.01, Annex X CI 1.5): every workload of the chart
-// runs with seccompProfile RuntimeDefault at pod and container level.
-func TestChart_SeccompRuntimeDefault(t *testing.T) {
+// runs with seccompProfile RuntimeDefault at pod and container level and
+// without the ServiceAccount token (Kyverno require-workload-hardening).
+func TestChart_WorkloadHardening(t *testing.T) {
 	t.Parallel()
 	helm, err := exec.LookPath("helm")
 	if err != nil {
@@ -121,16 +137,40 @@ metadata: {name: x}
 spec:
   template:
     spec:
+      automountServiceAccountToken: false
       securityContext: {seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: a
           securityContext: {}
+---
+kind: CronJob
+metadata: {name: c}
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          securityContext: {seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: b
+              securityContext: {seccompProfile: {type: RuntimeDefault}}
+---
+kind: Job
+metadata: {name: k}
+spec:
+  template:
+    metadata: {annotations: {revenu.io/needs-k8s-api: "true"}}
+    spec:
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: d
+          securityContext: {seccompProfile: {type: RuntimeDefault}}
 ---
 kind: Service
 metadata: {name: s}
 `
 	n, missing, err := checkSeccomp([]byte(doc))
 	require.NoError(t, err)
-	require.Equal(t, 1, n)
-	require.Equal(t, []string{"Deployment/x/a"}, missing)
+	require.Equal(t, 3, n)
+	require.Equal(t, []string{"Deployment/x/a", "CronJob/c (automountServiceAccountToken)"}, missing)
 }

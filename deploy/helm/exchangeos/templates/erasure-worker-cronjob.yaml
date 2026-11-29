@@ -37,6 +37,7 @@ spec:
           labels: {{- include "exchangeos.labels" (dict "Release" .Release "binaryName" $binaryName) | nindent 12 }}
         spec:
           serviceAccountName: {{ .Values.serviceAccount.name }}
+          automountServiceAccountToken: false   # Kyverno require-workload-hardening; no K8s API use
           restartPolicy: Never
           securityContext:
             runAsNonRoot: true
