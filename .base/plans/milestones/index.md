@@ -87,6 +87,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | MS-024r | Superfícies de dev e admin fechadas | admin CRUD without auth, SQL in errors, no HTTP/gRPC auth (CIS-APP-01; RMLS.024.023.01, 2026-11-28) |
 | MS-024s | Linhas-par da Harmonia da plataforma | Annex X pair lines: seccomp, hostUsers, 413 cap, limiter, redactor, Kafka TLS/SASL, outbox legal hold, runtime role (RMLS.024.024.01, 2026-11-29) |
 | MS-024t | Remessa e conta de não residente (MS BH) | no remittance, vostro or non-resident account lines (RMLS.024.025.01, 2026-11-29) |
+| MS-024u | Trade finance (MS BE) | no ACC/ACE, letter of credit, guarantee or documentary collection (RMLS.024.026.01, 2026-11-29) |
 
 ### MS-023 file inventory (in `delivered/`)
 
@@ -148,6 +149,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | backlog/ | MS-024r | `MS-024r-superficies-dev-admin-fechadas.md` |
 | backlog/ | MS-024s | `MS-024s-linhas-par-harmonia.md` |
 | backlog/ | MS-024t | `MS-024t-remessa-e-nao-residente.md` |
+| backlog/ | MS-024u | `MS-024u-trade-finance.md` |
 
 ## MS-024 sprint plan (suggested)
 

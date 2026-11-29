@@ -34,4 +34,4 @@ A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 
 
 - RPLN.050.001.01 Anexo X, MS BH (bloco 3, onda C0) · DV 5129 (partida) · DV 5144 (esta MS)
 - MS-024p (varejo do app) · MS-024q (contrato e registro no BCB, MS W) · MS-024d 1.20 (MS Y) · treasuryos MS-034
-- Trade finance (MS BE) é conduzido pelo exchangeos: decisão do dono na sessão Platform em 2026-11-29 («ExchangueOS sera a dona»), relatada pela LedgerOS. Ela substitui a ida ao `tradeos` da DV 5144, e a pasta `tradeos` não foi autorizada. O ACC e o ACE ficam junto do contrato de câmbio. A BE terá MS própria.
+- Trade finance (MS BE) é conduzido pelo exchangeos (decisão do dono na sessão Platform em 2026-11-29, «ExchangueOS sera a dona») e vive dentro dele, como contexto `tradefinance` (decisão do dono nesta sessão em 2026-11-29, que substitui a ida ao `tradeos` da DV 5144). O ACC e o ACE ficam junto do contrato de câmbio. A BE é a MS-024u (`RMLS.024.026.01`).
