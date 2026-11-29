@@ -1,0 +1,50 @@
+# MS-024s — Linhas-par da Harmonia da plataforma
+
+**Code:** `RMLS.024.024.01` — M alocado pelo exchangeos, dono do domínio 024 (§ 3.3.5 da CONVENTIONS); 24 conferido livre em todos os ramos do exchangeos em 2026-11-29; 1ª tarefa `RTSK.024.2401.01`. Registro na Database [272bc5].
+**Status:** BACKLOG
+**Owner:** Platform + Security
+**Origem:** quadro de partida do Anexo X do RPLN.050 («Harmonia da plataforma», aberto pela LedgerOS, DV 5129), § 6 «exchangeos» e § 5 (tarefas-modelo). Decisão do dono nesta sessão em 2026-11-29 (DV seq 5144): «Abrir a MS de linhas-par», só plano, sem código nem push.
+
+## Por quê
+
+Cada MS do Anexo X tem uma tarefa-modelo que cada módulo cumpre com a sua linha. Medido nesta sessão em 2026-11-29, só com leitura, na develop `a435e8c`:
+
+- `deploy/helm/exchangeos/templates/deployment-api.yaml:23,52` tem `runAsNonRoot`, mas não tem `seccompProfile` nem `hostUsers`;
+- o HTTP não limita o tamanho do corpo; os únicos tetos são o do refresher de listas (`cmd/sanctions-refresher/main.go:67`) e o do lote do produtor Kafka;
+- não existe limitador de taxa no módulo;
+- o log usa `zap` sem redator comum; só a admin API filtra o erro do driver (`a47fcf4`);
+- `pkg/outbox/kafka/publisher.go` cria o cliente sem TLS e sem SASL;
+- a `archive_policy` (MS-024b, `f31594b`, migração 000010) já tem `outbox_events` com retenção de 7 anos e a coluna `legal_hold`, mas nenhum teste prova a recusa da purga sob trava;
+- nenhuma migração tem `GRANT` ou `CREATE ROLE`: o runtime e o migrator usam o mesmo papel;
+- nenhum DTO de entrada nem coluna das migrações tem campo `*_by`.
+
+A linha-par CT 2.4 (gRPC com interceptor e credencial) não entra aqui: é a MS-024r 1.2 (`RTSK.024.2302.01`). As linhas-par Y e M também já existem (MS-024d 1.20; MS-024q 1.5 e MS-024p 2.5).
+
+## Fase 1 — Implementação
+
+- **1.1** `RTSK.024.2401.01` ✏️ `seccompProfile: RuntimeDefault` no pod e no contêiner (Anexo X, CI 1.5). *Aceite:* o `helm template` de staging mostra o campo em 100 % dos Deployments e CronJobs do chart; teste do chart. *Entrega:* chart + teste. *Escopo:* `deploy/helm/exchangeos/templates/deployment-api.yaml`, `erasure-worker-cronjob.yaml`. *Espera:* dono — início (só prova unitária; nada vai ao cluster). [registro](../registro/README.md)
+- **1.2** `RTSK.024.2402.01` ✏️ `hostUsers: false` no chart (Anexo X, CI 1.3, tarefa-modelo). *Aceite:* o `helm template` de staging mostra o campo em 100 % dos Deployments. *Entrega:* chart + teste. *Escopo:* `deploy/helm/exchangeos/templates/`. *Depende:* Anexo X CI 1.2. *Espera:* Baremetal — modelo CI 1.2. [registro](../registro/README.md)
+- **1.3** `RTSK.024.2403.01` ✏️ Teto do corpo no HTTP, com 413 acima do teto (Anexo X, BY 4.2). *Aceite:* teste: corpo acima do teto → 413, sem chegar ao handler. *Entrega:* middleware + teste. *Escopo:* `cmd/api/`, `internal/`. *Depende:* Anexo X BY 4.1 (o teto-modelo). *Espera:* condutor da BY — modelo 4.1. [registro](../registro/README.md)
+- **1.4** `RTSK.024.2404.01` ✏️ Limitador do kit comum ligado (Anexo X, CU 2.2; o exchangeos é um dos seis sem limitador). *Aceite:* o kit com o limitador ligado e um teste de recusa. *Entrega:* PR. *Escopo:* `cmd/api/`, `go.mod`. *Depende:* Anexo X CU 1.3, CT 4.1; importar a revenu-common (⚖️ 3). *Espera:* Revenu Common — kit. [registro](../registro/README.md)
+- **1.5** `RTSK.024.2405.01` ✏️ Nenhum campo `*_by` lido do corpo (Anexo X, CV 2.4). Medido: 0 hoje. *Aceite:* teste-guarda que reprova se um DTO de entrada ou a admin API aceitar `*_by` do corpo. *Entrega:* teste. *Escopo:* `internal/`, `modules/`. *Depende:* Anexo X CV 0.3. *Espera:* dono — início. [registro](../registro/README.md)
+- **1.6** `RTSK.024.2406.01` ✏️ O `zap` do módulo passa pelo handler redator comum (Anexo X, CV 4.2). *Aceite:* o teste de isca do módulo verde (dado pessoal plantado não aparece no log). *Entrega:* PR. *Escopo:* `cmd/`, `internal/`. *Depende:* Anexo X CV 1.4, CT 4.1. *Espera:* Revenu Common — redator. [registro](../registro/README.md)
+- **1.7** `RTSK.024.2407.01` ✏️ TLS e SASL no cliente Kafka (Anexo X, CX 3.1). *Aceite:* teste: fora de dev, o cliente recusa subir sem TLS e sem SASL. *Entrega:* PR. *Escopo:* `pkg/outbox/kafka/`, `internal/config/`. *Depende:* Anexo X MS AG. *Espera:* condutor da AG — modelo. [registro](../registro/README.md)
+- **1.8** `RTSK.024.2408.01` ✏️ Purga do outbox com `legal_hold` (Anexo X, CZ 3.1). Parte já existe na MS-024b (`archive_policy`). *Aceite:* teste: linha publicada e vencida é purgada; sob trava, a purga é recusada. *Entrega:* teste e o ajuste que ele pedir. *Escopo:* `internal/archive/`. *Depende:* Anexo X CZ 0.5. *Espera:* dono — início. [registro](../registro/README.md)
+- **1.9** `RTSK.024.2409.01` ✏️ Papel `exchangeos_runtime` sem DDL; o migrator fica separado (Anexo X, DK CYB-PAT-08). *Aceite:* o `migrationlint` encontra o `GRANT` do runtime e nenhum `GRANT` de DDL a ele. *Entrega:* migração + teste. *Escopo:* `migrations/`, `cmd/migrator/`. *Depende:* Baremetal — dois DSNs por módulo (PAT MS 2, Fase 4). *Espera:* Baremetal. [registro](../registro/README.md)
+
+## Fase 2 — Aceite
+
+- **2.1** `RTSK.024.2410.01` ✏️ Rodar aceite da MS. *Aceite:* tarefas da Fase 1 cumpridas + N1 unitária verde (DV 2397/4839: sem banco nem mutation-gate). *Entrega:* relatório em `registro/ms-024s/`. *Escopo:* módulo inteiro. *Espera:* gate — rodada do head de integração. [registro](../registro/README.md)
+
+## Fase 3 — Fechamento
+
+- **3.1** `RTSK.024.2411.01` ✏️ Mover MS para `delivered/` e atualizar `milestones/index.md`. *Aceite:* MS em `delivered/`, índice sem referência em backlog. *Entrega:* commit de fechamento. *Escopo:* `.base/plans/milestones/`. *Espera:* dono — aprovação final. [registro](../registro/README.md)
+
+## Ainda a medir
+
+DK CYB-PAT-07 (política por tabela com tenant), DA 4.3 (exportações) e DD 3.1 (exportar e apagar o dado do banco) são tarefas-modelo do § 5. Entram como linha aqui depois de medidas. DH 3.2 (hook do gate) já roda no push do exchangeos.
+
+## Referências
+
+- RPLN.050.001.01 Anexo X, quadro de partida (§ 5, § 6) e detalhe dos blocos 4 e 5 · DV 5129 (partida) · DV 5144 (esta MS)
+- MS-024r 1.2 (= CT 2.4) · MS-024d 1.20 (= Y) · MS-024q 1.5 e MS-024p 2.5 (= M) · MS-024b (archive_policy)
