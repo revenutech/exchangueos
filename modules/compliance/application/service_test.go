@@ -48,9 +48,14 @@ func newSvcWith(t *testing.T, screener application.SanctionsScreener) (*applicat
 		memory.NewReportRepo(),
 		screen,
 		screener,
-	)
+	).WithTradeOwners(ownsAll{})
 	return svc, screen, screener
 }
+
+// ownsAll is the ownership double for tests that are not about ownership.
+type ownsAll struct{}
+
+func (ownsAll) OwnsTrade(context.Context, uuid.UUID, uuid.UUID) (bool, error) { return true, nil }
 
 func TestClassifyOperation_ByCode(t *testing.T) {
 	svc, _ := newSvc(t)

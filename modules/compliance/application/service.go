@@ -18,6 +18,13 @@ import (
 )
 
 // Repositories — split per aggregate to keep each focused.
+// TradeOwners answers whether a trade belongs to a tenant. Compliance never
+// writes a regulatory record (classification, IOF) for a trade the caller
+// does not own (MS-024r 1.5, RTSK.024.2307.01; IdentityOS T3 review).
+type TradeOwners interface {
+	OwnsTrade(ctx context.Context, tenantID, tradeID uuid.UUID) (bool, error)
+}
+
 type ClassificationRepo interface {
 	Save(ctx context.Context, c *domain.Classification) error
 	GetByTrade(ctx context.Context, tradeID uuid.UUID) (*domain.Classification, error)
@@ -213,6 +220,30 @@ type Service struct {
 	reportRepo ReportRepo
 	screenRepo ScreeningRepo
 	screener   SanctionsScreener
+	owners     TradeOwners
+}
+
+// WithTradeOwners wires the trade-ownership check. Without it, ClassifyOperation
+// and ComputeIOF refuse every call (fail closed).
+func (s *Service) WithTradeOwners(o TradeOwners) *Service {
+	s.owners = o
+	return s
+}
+
+// ownedTrade returns ErrNotFound — the same answer as for an absent trade —
+// unless tenantID owns tradeID.
+func (s *Service) ownedTrade(ctx context.Context, tenantID, tradeID uuid.UUID) error {
+	if s.owners == nil {
+		return fmt.Errorf("%w: trade ownership check not wired", ErrNotFound)
+	}
+	ok, err := s.owners.OwnsTrade(ctx, tenantID, tradeID)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return ErrNotFound
+	}
+	return nil
 }
 
 func NewService(
@@ -245,6 +276,9 @@ func (s *Service) ClassifyOperation(ctx context.Context, tenantID, tradeID uuid.
 	if tenantID == uuid.Nil || tradeID == uuid.Nil {
 		return nil, ErrInvalidInput
 	}
+	if err := s.ownedTrade(ctx, tenantID, tradeID); err != nil {
+		return nil, err
+	}
 	// Try exact-code lookup first; fall back to free-text classifier.
 	nc, ok := s.classifier.ByCode(codeOrHint)
 	if !ok {
@@ -272,6 +306,9 @@ func (s *Service) ClassifyOperation(ctx context.Context, tenantID, tradeID uuid.
 func (s *Service) ComputeIOF(ctx context.Context, tenantID, tradeID uuid.UUID, opType string, notional decimal.Decimal, notionalCCY string) (*domain.IOFComputation, error) {
 	if tenantID == uuid.Nil || tradeID == uuid.Nil {
 		return nil, ErrInvalidInput
+	}
+	if err := s.ownedTrade(ctx, tenantID, tradeID); err != nil {
+		return nil, err
 	}
 	rate, _, err := s.iofCalc.Compute(opType, notional)
 	if err != nil {

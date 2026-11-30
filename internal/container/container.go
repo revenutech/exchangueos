@@ -10,6 +10,7 @@ package container
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -271,6 +272,24 @@ func (c *Container) wireSettlement() {
 	c.wireComplianceAdmin()
 }
 
+// tradeOwners adapts the trade service to compliance's ownership port
+// (MS-024r 1.5). An absent trade is "not owned"; any other error propagates.
+type tradeOwners struct{ trades *tradeapp.Service }
+
+func (o tradeOwners) OwnsTrade(ctx context.Context, tenantID, tradeID uuid.UUID) (bool, error) {
+	if o.trades == nil {
+		return false, nil
+	}
+	t, err := o.trades.GetTrade(ctx, tradeID)
+	if errors.Is(err, tradeapp.ErrNotFound) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return t.TenantID() == tenantID, nil
+}
+
 // wireComplianceAdmin constructs compliance + admin services. Uses pkg/bacen
 // Classifier + IOFCalculator with default catalogs.
 func (c *Container) wireComplianceAdmin() {
@@ -284,7 +303,7 @@ func (c *Container) wireComplianceAdmin() {
 		// Fail-closed até que um provedor real de listas (OFAC/UN/EU/COAF)
 		// seja ligado: screening errors out em vez de liberar a contraparte.
 		complapp.UnavailableScreener{},
-	)
+	).WithTradeOwners(tradeOwners{trades: c.Trade})
 	c.Admin = adminapp.NewService(adminmem.NewEventRepo(), adminmem.NewEODJobRepo())
 
 	c.CFETSCapture = cfcapapp.NewService(cfcapmem.NewRepo(), cfcapmem.NewNoopPublisher())
@@ -347,7 +366,7 @@ func (c *Container) wireComplianceAdminPostgres(pool *pgxpool.Pool) {
 		// Fail-closed até que um provedor real de listas (OFAC/UN/EU/COAF)
 		// seja ligado: screening errors out em vez de liberar a contraparte.
 		complapp.UnavailableScreener{},
-	)
+	).WithTradeOwners(tradeOwners{trades: c.Trade})
 	c.Admin = adminapp.NewService(adminpg.NewEventRepo(pool), adminpg.NewEODJobRepo(pool))
 
 	c.CFETSCapture = cfcapapp.NewService(cfcappg.NewCFETSCaptureRepo(pool), cfcapmem.NewNoopPublisher())
