@@ -51,3 +51,24 @@ func TestUnaryChain_BindsTenantAfterAuth(t *testing.T) {
 	_, err = runUnary(ctx, chain, &pb.EmitSystemEventRequest{}, emit, h)
 	assert.Equal(t, codes.PermissionDenied, status.Code(err), "scope check is in the server chain")
 }
+
+// IdentityOS review of ed5c61d (MS-024r 1.5): the compliance ownership check
+// only holds if the request tenant is the token's. A TenantContext naming
+// another bank is refused by the chain before any compliance handler runs.
+func TestUnaryChain_ComplianceRefusesForeignTenant(t *testing.T) {
+	t.Parallel()
+	chain := unaryChain(auth.DevVerifier{}, grpcPublic(false))
+	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs("authorization", "Bearer dev"))
+	ran := false
+	h := func(context.Context, any) (any, error) { ran = true; return nil, nil }
+	other := &pb.TenantContext{TenantId: uuid.NewString()}
+
+	for method, req := range map[string]any{
+		"/exchangeos.v1.ComplianceService/ClassifyOperation": &pb.ClassifyOperationRequest{Tenant: other, TradeId: uuid.NewString()},
+		"/exchangeos.v1.ComplianceService/ComputeIOF":        &pb.ComputeIOFRequest{Tenant: other, TradeId: uuid.NewString()},
+	} {
+		_, err := runUnary(ctx, chain, req, &grpc.UnaryServerInfo{FullMethod: method}, h)
+		assert.Equal(t, codes.PermissionDenied, status.Code(err), method)
+	}
+	assert.False(t, ran, "no compliance handler may run with a foreign tenant")
+}
