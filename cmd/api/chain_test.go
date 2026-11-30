@@ -71,4 +71,11 @@ func TestUnaryChain_ComplianceRefusesForeignTenant(t *testing.T) {
 		assert.Equal(t, codes.PermissionDenied, status.Code(err), method)
 	}
 	assert.False(t, ran, "no compliance handler may run with a foreign tenant")
+
+	// The other side: the token's own tenant reaches the handler, so the test
+	// does not pass for a chain that refuses everything.
+	own := &pb.ClassifyOperationRequest{Tenant: &pb.TenantContext{TenantId: auth.DevTenantID}, TradeId: uuid.NewString()}
+	_, err := runUnary(ctx, chain, own, &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.ComplianceService/ClassifyOperation"}, h)
+	require.NoError(t, err)
+	assert.True(t, ran, "own tenant reaches the compliance handler")
 }
