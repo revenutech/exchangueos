@@ -63,7 +63,7 @@ func snapshotRecord(ev sanctions.SnapshotEvent, eventID uuid.UUID) (kafkaRecord,
 			legado.HeaderAggregateType:  announceAggregateType,
 			legado.HeaderSourceModule:   announceSourceModule,
 			legado.HeaderMsgDefIdr:      id,
-			legado.HeaderSchemaRef:      id + "-value", // kafkawire subject of the definition
+			legado.HeaderSchemaRef:      sanctions.SnapshotMsgID.Subject(), // kafkawire subject of the definition
 			legado.HeaderIdempotencyKey: id + ":" + strconv.FormatInt(int64(ev.SnapshotVersion), 10),
 		},
 	}, nil

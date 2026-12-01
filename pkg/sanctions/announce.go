@@ -22,6 +22,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"github.com/revenutech/revenu-common/dict"
@@ -92,24 +93,28 @@ func ComposeSnapshot(dir string) (ComposedSnapshot, error) {
 	return out, nil
 }
 
-// SnapshotState is the persisted global version of the platform snapshot.
+// SnapshotState is the persisted global version of the platform snapshot. Lists is frozen with the version: a
+// pending version resent after a refresh that did not change the content carries the same body, so one
+// idempotency key never names two bodies (LedgerOS review of 81992a9).
 type SnapshotState struct {
-	Version     int32     `json:"version"`
-	Hash        string    `json:"hash"`
-	GeneratedAt time.Time `json:"generated_at"`
-	Published   bool      `json:"published"`
+	Version     int32                            `json:"version"`
+	Hash        string                           `json:"hash"`
+	GeneratedAt time.Time                        `json:"generated_at"`
+	Lists       []dict.ListaRestritivaNoSnapshot `json:"lists"`
+	Published   bool                             `json:"published"`
 }
 
-// Next returns the state for a composition with hash. Same hash: the state is unchanged (an unpublished version
-// stays pending). New hash: the version grows by one, unpublished, generated at now.
-func (s SnapshotState) Next(hash string, now time.Time) (SnapshotState, error) {
-	if hash == s.Hash && s.Version > 0 {
+// Next returns the state for a composition. Same hash: the state is unchanged (an unpublished version stays
+// pending, with the lists it was generated with). New hash: the version grows by one, unpublished, generated at
+// now, with the composition's lists.
+func (s SnapshotState) Next(c ComposedSnapshot, now time.Time) (SnapshotState, error) {
+	if c.Hash == s.Hash && s.Version > 0 {
 		return s, nil
 	}
 	if s.Version == math.MaxInt32 {
 		return SnapshotState{}, errors.New("sanctions: snapshot version exhausted")
 	}
-	return SnapshotState{Version: s.Version + 1, Hash: hash, GeneratedAt: now.UTC(), Published: false}, nil
+	return SnapshotState{Version: s.Version + 1, Hash: c.Hash, GeneratedAt: now.UTC(), Lists: slices.Clone(c.Lists)}, nil
 }
 
 // SnapshotStatePath is the state file inside the snapshot directory.
@@ -134,7 +139,7 @@ func ReadSnapshotState(dir string) (SnapshotState, error) {
 	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 		return SnapshotState{}, errors.New("sanctions: snapshot state has data after the document")
 	}
-	if s.Version < 0 || (s.Version > 0 && len(s.Hash) != sha256.Size*2) {
+	if s.Version < 0 || (s.Version > 0 && (len(s.Hash) != sha256.Size*2 || len(s.Lists) == 0)) {
 		return SnapshotState{}, errors.New("sanctions: snapshot state is inconsistent")
 	}
 	return s, nil
@@ -178,9 +183,9 @@ type SnapshotEvent struct {
 	Listas          []dict.ListaRestritivaNoSnapshot `json:"listas"`
 }
 
-// NewSnapshotEvent builds the payload of a state and its composition.
-func NewSnapshotEvent(s SnapshotState, c ComposedSnapshot) SnapshotEvent {
-	return SnapshotEvent{SnapshotVersion: s.Version, Hash: s.Hash, GeradoEm: s.GeneratedAt.UnixMilli(), Listas: c.Lists}
+// NewSnapshotEvent builds the payload of a state: version, hash, instant and lists all frozen with the version.
+func NewSnapshotEvent(s SnapshotState) SnapshotEvent {
+	return SnapshotEvent{SnapshotVersion: s.Version, Hash: s.Hash, GeradoEm: s.GeneratedAt.UnixMilli(), Listas: s.Lists}
 }
 
 // SnapshotEmitter delivers the announcement. The transport (outbox, Kafka) is the caller's; Emit returns only once
@@ -201,11 +206,11 @@ func Announce(ctx context.Context, dir string, now time.Time, em SnapshotEmitter
 	if err != nil {
 		return SnapshotState{}, err
 	}
-	st, err := prev.Next(c.Hash, now)
+	st, err := prev.Next(c, now)
 	if err != nil {
 		return SnapshotState{}, err
 	}
-	if st != prev {
+	if st.Version != prev.Version { // Next either keeps the state or opens a new version
 		if err := WriteSnapshotState(dir, st); err != nil {
 			return SnapshotState{}, err
 		}
@@ -213,7 +218,7 @@ func Announce(ctx context.Context, dir string, now time.Time, em SnapshotEmitter
 	if st.Published || em == nil {
 		return st, nil
 	}
-	if err := em.Emit(ctx, NewSnapshotEvent(st, c)); err != nil {
+	if err := em.Emit(ctx, NewSnapshotEvent(st)); err != nil {
 		return st, fmt.Errorf("sanctions: announce snapshot %d: %w", st.Version, err)
 	}
 	st.Published = true

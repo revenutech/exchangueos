@@ -103,21 +103,25 @@ func TestComposeSnapshot_CorruptListFails(t *testing.T) {
 
 func TestSnapshotState_Next(t *testing.T) {
 	t.Parallel()
-	h1 := "a"
-	s, err := SnapshotState{}.Next(h1, snapTime)
+	l1 := []dict.ListaRestritivaNoSnapshot{{Lista: dict.ListaRestritivaOfac, Versao: "v1", Entradas: 1}}
+	c1 := ComposedSnapshot{Hash: "a", Lists: l1}
+	s, err := SnapshotState{}.Next(c1, snapTime)
 	require.NoError(t, err)
-	assert.Equal(t, SnapshotState{Version: 1, Hash: h1, GeneratedAt: snapTime}, s)
+	assert.Equal(t, SnapshotState{Version: 1, Hash: "a", GeneratedAt: snapTime, Lists: l1}, s)
 
-	same, err := s.Next(h1, snapTime.Add(time.Hour))
+	// Same content, another fetch instant: the version keeps its lists and instant.
+	l1b := []dict.ListaRestritivaNoSnapshot{{Lista: dict.ListaRestritivaOfac, Versao: "v1-later", Entradas: 1}}
+	same, err := s.Next(ComposedSnapshot{Hash: "a", Lists: l1b}, snapTime.Add(time.Hour))
 	require.NoError(t, err)
-	assert.Equal(t, s, same, "same content: same version, same instant")
+	assert.Equal(t, s, same, "same content: same version, same instant, same lists")
 
-	s2, err := s.Next("b", snapTime.Add(time.Hour))
+	s2, err := s.Next(ComposedSnapshot{Hash: "b", Lists: l1b}, snapTime.Add(time.Hour))
 	require.NoError(t, err)
 	assert.Equal(t, int32(2), s2.Version)
+	assert.Equal(t, l1b, s2.Lists)
 	assert.False(t, s2.Published)
 
-	_, err = SnapshotState{Version: 1<<31 - 1, Hash: "z"}.Next("y", snapTime)
+	_, err = SnapshotState{Version: 1<<31 - 1, Hash: "z"}.Next(ComposedSnapshot{Hash: "y"}, snapTime)
 	require.Error(t, err)
 }
 
@@ -128,7 +132,8 @@ func TestSnapshotState_File(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, SnapshotState{}, s, "no file: no version yet")
 
-	want := SnapshotState{Version: 3, Hash: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", GeneratedAt: snapTime, Published: true}
+	want := SnapshotState{Version: 3, Hash: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", GeneratedAt: snapTime,
+		Lists: []dict.ListaRestritivaNoSnapshot{{Lista: dict.ListaRestritivaUn, Versao: "v", Entradas: 2}}, Published: true}
 	require.NoError(t, WriteSnapshotState(dir, want))
 	got, err := ReadSnapshotState(dir)
 	require.NoError(t, err)
@@ -137,7 +142,8 @@ func TestSnapshotState_File(t *testing.T) {
 	for name, body := range map[string]string{
 		"garbage":       "{",
 		"unknown field": `{"version":1,"hash":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","extra":1}`,
-		"short hash":    `{"version":1,"hash":"abc"}`,
+		"short hash":    `{"version":1,"hash":"abc","lists":[{"lista":"UN","versao":"v","entradas":1}]}`,
+		"no lists":      `{"version":1,"hash":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}`,
 		"negative":      `{"version":-1}`,
 		"trailing":      `{"version":0}{}`,
 	} {
@@ -179,7 +185,10 @@ func TestAnnounce(t *testing.T) {
 	require.NoError(t, err)
 	assert.False(t, persisted.Published, "unacknowledged version is not marked published")
 
-	// The next run resends the same version (same generation instant), and marks it.
+	// The next run, after a refresh that changed nothing but fetched_at, resends the SAME body: same version,
+	// same instant, same per-list versao (one idempotency key, one body).
+	pendingBody := NewSnapshotEvent(persisted)
+	writeList(t, dir, SourceUN, snapTime.Add(150*time.Minute), "u1")
 	em.err = nil
 	st, err = Announce(ctx, dir, snapTime.Add(3*time.Hour), em)
 	require.NoError(t, err)
@@ -187,6 +196,7 @@ func TestAnnounce(t *testing.T) {
 	require.Len(t, em.got, 2)
 	assert.Equal(t, int32(2), em.got[1].SnapshotVersion)
 	assert.Equal(t, snapTime.Add(2*time.Hour).UnixMilli(), em.got[1].GeradoEm)
+	assert.Equal(t, pendingBody, em.got[1], "the resend carries the body of the pending version")
 
 	// No emitter: the state advances, pending.
 	writeList(t, dir, SourceEU, snapTime, "e1")
