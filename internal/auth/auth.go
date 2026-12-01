@@ -181,11 +181,12 @@ func (s *principalStream) Context() context.Context { return s.ctx }
 // DevTenantID is the deterministic tenant of seeds/00_tenants_dev.sql.
 const DevTenantID = "00000000-0000-5000-8000-000000000001"
 
-// DevVerifier accepts any non-empty token as the dev tenant. It is wired only
-// when devsurface allows EXCHANGEOS_AUTH_DEV_BYPASS (dev/test).
+// DevVerifier accepts any non-empty token as the dev tenant, with the read,
+// write and bank-admin scopes (never the platform one). It is wired only when
+// devsurface allows EXCHANGEOS_AUTH_DEV_BYPASS (dev/test).
 type DevVerifier struct{}
 
 // Verify implements Verifier.
 func (DevVerifier) Verify(context.Context, string) (Principal, error) {
-	return Principal{TenantID: DevTenantID, Subject: "dev", Scopes: []string{"exchangeos:admin"}}, nil
+	return Principal{TenantID: DevTenantID, Subject: "dev", Scopes: []string{ScopeRead, ScopeWrite, ScopeAdmin}}, nil
 }

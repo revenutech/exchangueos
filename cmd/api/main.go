@@ -255,12 +255,12 @@ func grpcPublic(reflectionOn bool) map[string]bool {
 // unaryChain authenticates first, then checks the method's scope, then binds
 // every tenant_id/actor_id in the request to the token (no tenant from the message; IdentityOS T3, point 1).
 func unaryChain(v auth.Verifier, pub map[string]bool) []grpc.UnaryServerInterceptor {
-	return []grpc.UnaryServerInterceptor{auth.UnaryInterceptor(v, pub), auth.ScopeUnaryInterceptor(auth.GRPCScopeRules), auth.TenantUnaryInterceptor(pub)}
+	return []grpc.UnaryServerInterceptor{auth.UnaryInterceptor(v, pub), auth.ScopeUnaryInterceptor(auth.GRPCScopeRules, pub), auth.TenantUnaryInterceptor(pub)}
 }
 
 // streamChain is unaryChain for streams.
 func streamChain(v auth.Verifier, pub map[string]bool) []grpc.StreamServerInterceptor {
-	return []grpc.StreamServerInterceptor{auth.StreamInterceptor(v, pub), auth.ScopeStreamInterceptor(auth.GRPCScopeRules), auth.TenantStreamInterceptor(pub)}
+	return []grpc.StreamServerInterceptor{auth.StreamInterceptor(v, pub), auth.ScopeStreamInterceptor(auth.GRPCScopeRules, pub), auth.TenantStreamInterceptor(pub)}
 }
 
 func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, reflectionOn bool, v auth.Verifier) (*grpc.Server, net.Listener, error) {
@@ -303,13 +303,21 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 	return srv, ln, nil
 }
 
+// newRouter is the HTTP engine with the security chain every route goes
+// through: authentication, then the route's scope (default deny, MS-024r 1.7).
+func newRouter(v auth.Verifier) *gin.Engine {
+	r := gin.New()
+	r.Use(gin.Recovery())
+	r.Use(auth.Gin(v, auth.PublicHTTPPaths))
+	r.Use(auth.GinScope(auth.HTTPScopeRules, auth.PublicHTTPPaths))
+	return r
+}
+
 func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool, v auth.Verifier) *http.Server {
 	if cfg.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
-	r := gin.New()
-	r.Use(gin.Recovery())
-	r.Use(auth.Gin(v, auth.PublicHTTPPaths))
+	r := newRouter(v)
 
 	r.GET("/healthz", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": serviceName, "version": serviceVersion})

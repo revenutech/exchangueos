@@ -57,9 +57,19 @@ in-cluster port 8443 with a certificate of the internal CA:
 process. Without the
 list every call is refused (401 / `Unauthenticated`). The staging values live
 in the baremetal chart values. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
-accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked
-for outside dev/test, the process refuses to start. The admin API also
-demands the `exchangeos:admin` scope (403 without it).
+accepts any bearer as the dev tenant with the `exchangeos:read`,
+`exchangeos:write` and `exchangeos:admin` scopes; asked for outside dev/test,
+the process refuses to start.
+
+Every route and every gRPC method also demands a scope (MS-024r 1.7, default
+deny): `exchangeos:read` for gets, lists, quotes and reference data,
+`exchangeos:write` for anything that books, amends, cancels, settles or
+records a compliance fact, `exchangeos:admin` for the admin API, the
+`AdminService` and `UpdateLimit`, and `exchangeos:platform-admin` for
+`EmitSystemEvent`. A method or route without a rule is refused (403 /
+`PermissionDenied`) whatever the token carries; the probes and the health
+service stay open. The names are provisional until the IdentityOS scope
+catalogue.
 
 On gRPC, every `tenant_id` in the request (the `TenantContext` and nested copies such as `PayInInstruction.tenant_id`) is bound to the token: another tenant is refused with `PermissionDenied`, an empty one is filled, and `actor_id` becomes the token subject. Calls by id answer `NotFound` for another tenant's record, the same as for an absent one.
 

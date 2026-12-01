@@ -2,17 +2,24 @@ package main
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"testing"
+
+	"github.com/gin-gonic/gin"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"github.com/revenutech/exchangeos/internal/auth"
+	"github.com/revenutech/exchangeos/internal/config"
+	"github.com/revenutech/exchangeos/internal/container"
 	pb "github.com/revenutech/exchangeos/proto/gen/exchangeos/v1"
 )
 
@@ -78,4 +85,87 @@ func TestUnaryChain_ComplianceRefusesForeignTenant(t *testing.T) {
 	_, err := runUnary(ctx, chain, own, &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.ComplianceService/ClassifyOperation"}, h)
 	require.NoError(t, err)
 	assert.True(t, ran, "own tenant reaches the compliance handler")
+}
+
+// MS-024r 1.7: the server chain refuses a method without a scope rule even for
+// a fully scoped token, and leaves the public health check open without one.
+func TestUnaryChain_DefaultDenyAndPublic(t *testing.T) {
+	t.Parallel()
+	chain := unaryChain(auth.DevVerifier{}, grpcPublic(false))
+	h := func(context.Context, any) (any, error) { return nil, nil }
+
+	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs("authorization", "Bearer dev"))
+	_, err := runUnary(ctx, chain, &pb.GetTradeRequest{}, &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.TradeService/NoRule"}, h)
+	assert.Equal(t, codes.PermissionDenied, status.Code(err))
+
+	_, err = runUnary(t.Context(), chain, nil, &grpc.UnaryServerInfo{FullMethod: "/grpc.health.v1.Health/Check"}, h)
+	require.NoError(t, err, "health stays open without a token")
+}
+
+// MS-024r 1.7: every HTTP route of the server goes through the scope check.
+func TestNewRouter_ScopeOnEveryRoute(t *testing.T) {
+	t.Parallel()
+	r := newRouter(auth.DevVerifier{})
+	ok := func(c *gin.Context) { c.Status(http.StatusOK) }
+	r.GET("/healthz", ok)
+	r.GET("/v1/trades/:id", ok)
+	r.GET("/v1/no-rule", ok)
+	do := func(path, authz string) int {
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil)
+		if authz != "" {
+			req.Header.Set("Authorization", authz)
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w.Code
+	}
+	assert.Equal(t, http.StatusOK, do("/healthz", ""))
+	assert.Equal(t, http.StatusOK, do("/v1/trades/x", "Bearer dev"))
+	assert.Equal(t, http.StatusForbidden, do("/v1/no-rule", "Bearer dev"), "route without rule refused")
+}
+
+// noScopes authenticates as a tenant without any exchangeos scope.
+type noScopes struct{}
+
+func (noScopes) Verify(context.Context, string) (auth.Principal, error) {
+	return auth.Principal{TenantID: auth.DevTenantID, Subject: "s"}, nil
+}
+
+// MS-024r 1.7: the real HTTP server (buildHTTP) refuses an authenticated token
+// without the route's scope.
+func TestBuildHTTP_ScopeEnforced(t *testing.T) {
+	t.Parallel()
+	cfg := &config.Config{}
+	cfg.Repos.Backend = "memory"
+	di, err := container.New(t.Context(), cfg)
+	require.NoError(t, err)
+	do := func(v auth.Verifier) int {
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/refdata/currencies", nil)
+		req.Header.Set("Authorization", "Bearer t")
+		w := httptest.NewRecorder()
+		buildHTTP(cfg, zap.NewNop(), di, false, v).Handler.ServeHTTP(w, req)
+		return w.Code
+	}
+	assert.Equal(t, http.StatusForbidden, do(noScopes{}))
+	assert.Equal(t, http.StatusOK, do(auth.DevVerifier{}))
+}
+
+type stubStream struct {
+	grpc.ServerStream
+	ctx context.Context //nolint:containedctx // test stub
+}
+
+func (s stubStream) Context() context.Context { return s.ctx }
+
+// MS-024r 1.7: the stream chain leaves the public health Watch open without a token.
+func TestStreamChain_PublicWatch(t *testing.T) {
+	t.Parallel()
+	chain := streamChain(auth.DevVerifier{}, grpcPublic(false))
+	info := &grpc.StreamServerInfo{FullMethod: "/grpc.health.v1.Health/Watch"}
+	h := func(any, grpc.ServerStream) error { return nil }
+	for i := len(chain) - 1; i >= 0; i-- {
+		next, ic := h, chain[i]
+		h = func(srv any, ss grpc.ServerStream) error { return ic(srv, ss, info, next) }
+	}
+	require.NoError(t, h(nil, stubStream{ctx: t.Context()}))
 }
