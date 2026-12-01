@@ -58,7 +58,7 @@ func (f *fakeIdP) issuersJSON(azp string) string {
 
 func (f *fakeIdP) verifier(t *testing.T) *JWKSVerifier {
 	t.Helper()
-	v, err := NewJWKSVerifierFromEnv(f.issuersJSON(testAZP), authn.MultiIssuerOptions{}, nil)
+	v, err := NewJWKSVerifierFromEnv(f.issuersJSON(testAZP), "", authn.MultiIssuerOptions{}, nil)
 	require.NoError(t, err)
 	return v
 }
@@ -237,12 +237,12 @@ func TestJWKSHTTPClient_InternalCA(t *testing.T) {
 
 	client, err := JWKSHTTPClient(caPEM)
 	require.NoError(t, err)
-	v, err := NewJWKSVerifierFromEnv(issuers, authn.MultiIssuerOptions{HTTPClient: client}, nil)
+	v, err := NewJWKSVerifierFromEnv(issuers, "", authn.MultiIssuerOptions{HTTPClient: client}, nil)
 	require.NoError(t, err)
 	_, err = v.Verify(context.Background(), tok)
 	require.NoError(t, err, "internal CA trusted")
 
-	v, err = NewJWKSVerifierFromEnv(issuers, authn.MultiIssuerOptions{}, nil)
+	v, err = NewJWKSVerifierFromEnv(issuers, "", authn.MultiIssuerOptions{}, nil)
 	require.NoError(t, err)
 	_, err = v.Verify(context.Background(), tok)
 	require.Error(t, err, "without the CA the JWKS fetch fails")

@@ -25,6 +25,9 @@ type Principal struct {
 	TenantID string
 	Subject  string
 	Scopes   []string
+	// JKT is the token's cnf.jkt (RFC 9449): non-empty, the token is bound to
+	// a DPoP key and is only accepted with a proof of that key (MS-024r 1.8).
+	JKT string
 }
 
 // HasScope reports whether the principal carries scope.
@@ -96,13 +99,24 @@ var PublicHTTPPaths = map[string]bool{"/healthz": true, "/readyz": true, "/versi
 
 // Gin returns a middleware that answers 401 to any call outside public
 // without a valid token. The body never says why (no oracle for the caller).
-func Gin(v Verifier, public map[string]bool) gin.HandlerFunc {
+//
+// A DPoP-bound token (cnf.jkt) also needs a valid proof of its key in the
+// DPoP header (MS-024r 1.8); with dp nil, bound tokens are refused.
+func Gin(v Verifier, public map[string]bool, dp *DPoPBinding) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if public[c.Request.URL.Path] {
 			c.Next()
 			return
 		}
-		p, err := authenticate(c.Request.Context(), v, c.GetHeader("Authorization"))
+		header := c.GetHeader("Authorization")
+		p, err := authenticate(c.Request.Context(), v, header)
+		if err == nil && p.JKT != "" {
+			err = ErrDPoP
+			if dp != nil {
+				tok, _ := bearer(header)
+				err = dp.Check(c.Request.Context(), c.Request, p, tok)
+			}
+		}
 		if err != nil {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthenticated"})
 			return
@@ -135,7 +149,9 @@ func grpcAuth(ctx context.Context, v Verifier) (context.Context, error) {
 		}
 	}
 	p, err := authenticate(ctx, v, header)
-	if err != nil {
+	// DPoP proves an HTTP method and URI; gRPC has neither, so a DPoP-bound
+	// token is refused here rather than accepted as a bearer (MS-024r 1.8).
+	if err != nil || p.JKT != "" {
 		return nil, status.Error(codes.Unauthenticated, "unauthenticated")
 	}
 	return WithPrincipal(ctx, p), nil

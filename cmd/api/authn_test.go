@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/revenutech/exchangeos/internal/auth"
+	"github.com/revenutech/exchangeos/internal/auth/dpop"
 )
 
 func envOf(m map[string]string) func(string) string { return func(k string) string { return m[k] } }
@@ -91,4 +92,28 @@ func TestOwnedBy(t *testing.T) {
 	assert.True(t, ownedBy(ctx, a), "UUID compared by value, not by case")
 	assert.False(t, ownedBy(ctx, b), "another tenant's trade is not found")
 	assert.False(t, ownedBy(t.Context(), a), "no principal")
+}
+
+// MS-024r 1.8: the DPoP binding exists only with the public base; outside the
+// memory backend it needs the shared replay store.
+func TestDPoPBindingFor(t *testing.T) {
+	t.Parallel()
+	b, err := dpopBindingFor(envOf(nil), nil, "postgres")
+	require.NoError(t, err)
+	assert.Nil(t, b, "no base: bound tokens refused")
+
+	env := envOf(map[string]string{auth.DPoPHTUBaseEnv: "https://edge.example/mobile/v1/exchangeos", auth.DPoPStripPrefixEnv: "/v1"})
+	_, err = dpopBindingFor(env, nil, "postgres")
+	require.Error(t, err, "no process-local replay store outside the memory backend")
+
+	b, err = dpopBindingFor(env, nil, "memory")
+	require.NoError(t, err)
+	assert.NotNil(t, b)
+
+	b, err = dpopBindingFor(env, dpop.NewMemoryStore(), "postgres")
+	require.NoError(t, err)
+	assert.NotNil(t, b)
+
+	_, err = dpopBindingFor(envOf(map[string]string{auth.DPoPHTUBaseEnv: "http://edge.example"}), nil, "memory")
+	require.Error(t, err)
 }

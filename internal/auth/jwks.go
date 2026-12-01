@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -29,13 +30,22 @@ const keycloakDefaultClient = "account"
 var (
 	ErrTokenTenant  = errors.New("auth: token tenant_id missing or not a UUID")
 	ErrTokenSubject = errors.New("auth: token without subject")
+	// ErrTokenBinding: a cnf the module cannot verify (not a DPoP jkt), or an
+	// issuer that requires DPoP sending a token without cnf.jkt.
+	ErrTokenBinding = errors.New("auth: token binding missing or unsupported")
 )
+
+// DPoPRequiredIssuersEnv lists (comma-separated) the `issuer` values of the
+// trusted issuers whose tokens must be DPoP-bound (MS-024r 1.8: the
+// revenu-mobile realm). A plain bearer from them is refused.
+const DPoPRequiredIssuersEnv = "EXCHANGEOS_DPOP_REQUIRED_ISSUERS"
 
 // JWKSVerifier verifies bearer tokens against the trusted issuers of
 // revenu-common authn (signature, iss, aud, azp, exp, nbf) and maps the claims
 // to a Principal. The tenant comes from the `tenant_id` claim only.
 type JWKSVerifier struct {
-	v authn.Validator
+	v           authn.Validator
+	requireDPoP map[string]bool // by issuer
 }
 
 // NewJWKSVerifier wraps an authn validator.
@@ -57,7 +67,13 @@ func (j *JWKSVerifier) Verify(ctx context.Context, token string) (Principal, err
 	if c.Subject == "" {
 		return Principal{}, ErrTokenSubject
 	}
-	return Principal{TenantID: tid.String(), Subject: c.Subject, Scopes: slices.Clone(c.Scopes)}, nil
+	// A bound token is never accepted as a bearer: either it is DPoP-bound and
+	// the transport checks the proof, or it is refused (mTLS binding, RFC 8705,
+	// is not verified here). And an issuer that requires DPoP sends bound tokens only.
+	if (c.HasConfirmation && c.ConfirmationJKT == "") || (j.requireDPoP[c.Issuer] && c.ConfirmationJKT == "") {
+		return Principal{}, ErrTokenBinding
+	}
+	return Principal{TenantID: tid.String(), Subject: c.Subject, Scopes: slices.Clone(c.Scopes), JKT: c.ConfirmationJKT}, nil
 }
 
 // ParseTrustedIssuers decodes and validates the env value. Besides the
@@ -82,18 +98,30 @@ func ParseTrustedIssuers(raw string) ([]authn.TrustedIssuer, error) {
 	return list, nil
 }
 
-// NewJWKSVerifierFromEnv builds the verifier from the env value. Keys are
-// fetched lazily, on the first token of each issuer.
-func NewJWKSVerifierFromEnv(raw string, opts authn.MultiIssuerOptions, logger *slog.Logger) (*JWKSVerifier, error) {
+// NewJWKSVerifierFromEnv builds the verifier from the env values: the
+// trusted issuers and, in dpopIssuers, those that must send DPoP-bound tokens
+// (each must be one of the trusted issuers). Keys are fetched lazily, on the
+// first token of each issuer.
+func NewJWKSVerifierFromEnv(raw, dpopIssuers string, opts authn.MultiIssuerOptions, logger *slog.Logger) (*JWKSVerifier, error) {
 	list, err := ParseTrustedIssuers(raw)
 	if err != nil {
 		return nil, err
+	}
+	require := map[string]bool{}
+	for _, iss := range strings.Split(dpopIssuers, ",") {
+		if iss = strings.TrimSpace(iss); iss == "" {
+			continue
+		}
+		if !slices.ContainsFunc(list, func(ti authn.TrustedIssuer) bool { return ti.Issuer == iss }) {
+			return nil, fmt.Errorf("%s: %q is not a trusted issuer", DPoPRequiredIssuersEnv, iss)
+		}
+		require[iss] = true
 	}
 	v, err := authn.NewMultiIssuerValidator(list, opts, logger)
 	if err != nil {
 		return nil, err
 	}
-	return NewJWKSVerifier(v), nil
+	return &JWKSVerifier{v: v, requireDPoP: require}, nil
 }
 
 // JWKSCAFileEnv names a PEM bundle added to the system roots for the JWKS fetch: the IdentityOS STS serves its keys

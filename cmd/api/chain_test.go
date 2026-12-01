@@ -2,11 +2,18 @@ package main
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
@@ -18,6 +25,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"github.com/revenutech/exchangeos/internal/auth"
+	"github.com/revenutech/exchangeos/internal/auth/dpop"
 	"github.com/revenutech/exchangeos/internal/config"
 	"github.com/revenutech/exchangeos/internal/container"
 	pb "github.com/revenutech/exchangeos/proto/gen/exchangeos/v1"
@@ -105,7 +113,7 @@ func TestUnaryChain_DefaultDenyAndPublic(t *testing.T) {
 // MS-024r 1.7: every HTTP route of the server goes through the scope check.
 func TestNewRouter_ScopeOnEveryRoute(t *testing.T) {
 	t.Parallel()
-	r := newRouter(auth.DevVerifier{})
+	r := newRouter(auth.DevVerifier{}, nil)
 	ok := func(c *gin.Context) { c.Status(http.StatusOK) }
 	r.GET("/healthz", ok)
 	r.GET("/v1/trades/:id", ok)
@@ -143,7 +151,7 @@ func TestBuildHTTP_ScopeEnforced(t *testing.T) {
 		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/refdata/currencies", nil)
 		req.Header.Set("Authorization", "Bearer t")
 		w := httptest.NewRecorder()
-		buildHTTP(cfg, zap.NewNop(), di, false, v).Handler.ServeHTTP(w, req)
+		buildHTTP(cfg, zap.NewNop(), di, false, v, nil).Handler.ServeHTTP(w, req)
 		return w.Code
 	}
 	assert.Equal(t, http.StatusForbidden, do(noScopes{}))
@@ -168,4 +176,42 @@ func TestStreamChain_PublicWatch(t *testing.T) {
 		h = func(srv any, ss grpc.ServerStream) error { return ic(srv, ss, info, next) }
 	}
 	require.NoError(t, h(nil, stubStream{ctx: t.Context()}))
+}
+
+type boundDev struct{ jkt string }
+
+func (b boundDev) Verify(context.Context, string) (auth.Principal, error) {
+	return auth.Principal{TenantID: auth.DevTenantID, Subject: "s", Scopes: []string{auth.ScopeRead}, JKT: b.jkt}, nil
+}
+
+// MS-024r 1.8: the server router checks DPoP proofs with the binding it is given.
+func TestNewRouter_DPoPBinding(t *testing.T) {
+	t.Parallel()
+	k, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	require.NoError(t, err)
+	x := base64.RawURLEncoding.EncodeToString(k.X.FillBytes(make([]byte, 32)))
+	y := base64.RawURLEncoding.EncodeToString(k.Y.FillBytes(make([]byte, 32)))
+	sum := sha256.Sum256([]byte(`{"crv":"P-256","kty":"EC","x":"` + x + `","y":"` + y + `"}`))
+	jkt := base64.RawURLEncoding.EncodeToString(sum[:])
+
+	const base = "https://edge.example/mobile/v1/exchangeos"
+	dp, err := dpopBindingFor(envOf(map[string]string{auth.DPoPHTUBaseEnv: base, auth.DPoPStripPrefixEnv: "/v1"}), nil, "memory")
+	require.NoError(t, err)
+	r := newRouter(boundDev{jkt: jkt}, dp)
+	r.GET("/v1/trades/:id", func(c *gin.Context) { c.Status(http.StatusOK) })
+
+	pr := jwt.NewWithClaims(jwt.SigningMethodES256, jwt.MapClaims{
+		"jti": "j", "htm": "GET", "htu": base + "/trades/x", "iat": time.Now().Unix(), "ath": dpop.AccessTokenHash("t"),
+	})
+	pr.Header["typ"] = dpop.TypDPoP
+	pr.Header["jwk"] = map[string]any{"kty": "EC", "crv": "P-256", "x": x, "y": y}
+	proof, err := pr.SignedString(k)
+	require.NoError(t, err)
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/trades/x", nil)
+	req.Header.Set("Authorization", "Bearer t")
+	req.Header.Set("DPoP", proof)
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, req)
+	assert.Equal(t, http.StatusOK, w.Code)
 }

@@ -28,6 +28,7 @@ import (
 
 	"github.com/revenutech/exchangeos/internal/adminapi"
 	"github.com/revenutech/exchangeos/internal/auth"
+	"github.com/revenutech/exchangeos/internal/auth/dpop"
 	"github.com/revenutech/exchangeos/internal/config"
 	"github.com/revenutech/exchangeos/internal/container"
 	"github.com/revenutech/exchangeos/internal/devsurface"
@@ -117,7 +118,18 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("grpc: %w", err)
 	}
-	httpServer := buildHTTP(cfg, logger, di, adminAPI, verifier)
+	var replay dpop.ReplayStore
+	if di.Pool != nil {
+		replay = dpop.NewCRDBStore(di.Pool)
+	}
+	dp, err := dpopBindingFor(os.Getenv, replay, cfg.Repos.Backend)
+	if err != nil {
+		return fmt.Errorf("auth: %w", err)
+	}
+	if dp == nil {
+		logger.Info("DPoP binding not configured: DPoP-bound tokens are refused; set " + auth.DPoPHTUBaseEnv)
+	}
+	httpServer := buildHTTP(cfg, logger, di, adminAPI, verifier, dp)
 
 	errCh := make(chan error, 2)
 	go func() {
@@ -231,11 +243,34 @@ func verifierFor(d devSurfaces, getenv func(string) string, logger *slog.Logger)
 			return nil, err
 		}
 	}
-	v, err := auth.NewJWKSVerifierFromEnv(raw, opts, logger)
+	v, err := auth.NewJWKSVerifierFromEnv(raw, getenv(auth.DPoPRequiredIssuersEnv), opts, logger)
 	if err != nil {
 		return nil, err
 	}
 	return v, nil
+}
+
+// dpopBindingFor builds the DPoP binding of the HTTP surface (MS-024r 1.8).
+// Without EXCHANGEOS_DPOP_HTU_BASE it returns nil and every DPoP-bound token
+// is refused. The replay store is the shared CRDB table; only the memory
+// backend (one process, dev/test) falls back to a process-local store.
+func dpopBindingFor(getenv func(string) string, crdb dpop.ReplayStore, backend string) (*auth.DPoPBinding, error) {
+	base := getenv(auth.DPoPHTUBaseEnv)
+	if base == "" {
+		return nil, nil
+	}
+	store := crdb
+	if store == nil {
+		if backend != "memory" {
+			return nil, fmt.Errorf("%s set without a shared replay store", auth.DPoPHTUBaseEnv)
+		}
+		store = dpop.NewMemoryStore()
+	}
+	v, err := dpop.NewVerifier(store, 0)
+	if err != nil {
+		return nil, err
+	}
+	return auth.NewDPoPBinding(v, base, getenv(auth.DPoPStripPrefixEnv))
 }
 
 // grpcPublic is the set of methods reachable without a token.
@@ -304,20 +339,21 @@ func buildGRPC(cfg *config.Config, logger *zap.Logger, di *container.Container, 
 }
 
 // newRouter is the HTTP engine with the security chain every route goes
-// through: authentication, then the route's scope (default deny, MS-024r 1.7).
-func newRouter(v auth.Verifier) *gin.Engine {
+// through: authentication (with the DPoP proof of a bound token, MS-024r
+// 1.8), then the route's scope (default deny, MS-024r 1.7).
+func newRouter(v auth.Verifier, dp *auth.DPoPBinding) *gin.Engine {
 	r := gin.New()
 	r.Use(gin.Recovery())
-	r.Use(auth.Gin(v, auth.PublicHTTPPaths))
+	r.Use(auth.Gin(v, auth.PublicHTTPPaths, dp))
 	r.Use(auth.GinScope(auth.HTTPScopeRules, auth.PublicHTTPPaths))
 	return r
 }
 
-func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool, v auth.Verifier) *http.Server {
+func buildHTTP(cfg *config.Config, logger *zap.Logger, di *container.Container, adminAPI bool, v auth.Verifier, dp *auth.DPoPBinding) *http.Server {
 	if cfg.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
-	r := newRouter(v)
+	r := newRouter(v, dp)
 
 	r.GET("/healthz", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": serviceName, "version": serviceVersion})

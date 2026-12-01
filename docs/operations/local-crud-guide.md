@@ -71,6 +71,22 @@ records a compliance fact, `exchangeos:admin` for the admin API, the
 service stay open. The names are provisional until the IdentityOS scope
 catalogue.
 
+**DPoP-bound tokens (MS-024r 1.8).** A token with `cnf.jkt` (RFC 9449) is
+never accepted as a plain bearer. Over HTTP it needs exactly one `DPoP`
+header with a proof signed by that key, for this method and for the PUBLIC
+URI the client called at the edge, with `ath` of the token; each proof is
+accepted once (shared `dpop_replay` table, migration 000015). Over gRPC a
+bound token is refused. A `cnf` of another kind (mTLS) is refused too.
+
+| Env | Meaning |
+|-----|---------|
+| `EXCHANGEOS_DPOP_HTU_BASE` | public base of the module at the edge (https), e.g. `https://staging.revenu.api.br/mobile/v1/exchangeos`; unset = every bound token gets 401 |
+| `EXCHANGEOS_DPOP_STRIP_PREFIX` | module path prefix replaced by the base, e.g. `/v1` |
+| `EXCHANGEOS_DPOP_REQUIRED_ISSUERS` | comma-separated `issuer` values (each a trusted issuer) whose tokens must carry `cnf.jkt`, e.g. the revenu-mobile realm |
+
+The edge prefix is to be confirmed by the GatewayOS when the edge route is
+opened; until then leave the base unset.
+
 On gRPC, every `tenant_id` in the request (the `TenantContext` and nested copies such as `PayInInstruction.tenant_id`) is bound to the token: another tenant is refused with `PermissionDenied`, an empty one is filled, and `actor_id` becomes the token subject. Calls by id answer `NotFound` for another tenant's record, the same as for an absent one.
 
 gRPC reflection is off by default; `EXCHANGEOS_GRPC_REFLECTION=true` turns it

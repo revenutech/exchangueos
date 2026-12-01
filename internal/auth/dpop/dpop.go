@@ -1,0 +1,277 @@
+// Package dpop verifies DPoP proofs (RFC 9449) for tokens bound to a key by
+// `cnf.jkt` (RFC 7800), and computes the RFC 7638 key thumbprint the binding
+// is checked against (MS-024r 1.8, RTSK.024.2310.01).
+//
+// Adapted from identityos-revenu pkg/dpop (origin/develop 5f30aa3), the
+// platform's reference verifier, with two changes: the replay store takes a
+// context and returns an error, so a store that cannot answer refuses the
+// proof (fail closed) instead of letting it through; and the replay key is
+// the key thumbprint plus the jti, so one client cannot burn another's jti.
+// A common verifier in revenu-common is to be proposed; until then this copy
+// must follow the reference.
+//
+// The proof is a compact JWT whose public key travels in the `jwk` header. The
+// JWK is parsed by hand (EC P-256/384/521, RSA, OKP Ed25519) and the signature
+// is checked with the standard library through golang-jwt/v5.
+package dpop
+
+import (
+	"context"
+	"crypto"
+	"crypto/ecdsa"
+	"crypto/ed25519"
+	"crypto/elliptic"
+	"crypto/rsa"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"math/big"
+	"net/url"
+	"strings"
+	"time"
+
+	"github.com/golang-jwt/jwt/v5"
+)
+
+// TypDPoP is the mandatory `typ` of the proof header (RFC 9449 §4.2).
+const TypDPoP = "dpop+jwt"
+
+// Errors of a refused proof. The HTTP layer answers all of them the same way
+// (401, no detail), so they exist for logs and tests.
+var (
+	ErrMalformed   = errors.New("dpop: malformed proof")
+	ErrReplay      = errors.New("dpop: jti already used")
+	ErrStale       = errors.New("dpop: proof outside the time window")
+	ErrHTMMismatch = errors.New("dpop: htm does not match the request method")
+	ErrHTUMismatch = errors.New("dpop: htu does not match the request URI")
+	ErrATHMismatch = errors.New("dpop: ath does not match the access token")
+	ErrUnsupported = errors.New("dpop: unsupported key type")
+	ErrReplayStore = errors.New("dpop: replay store unavailable")
+)
+
+// ReplayStore records consumed proofs. Consume stores key until ttl elapses
+// and reports whether it was NOT there before (true = first use). It must be
+// atomic across every instance of the service.
+type ReplayStore interface {
+	Consume(ctx context.Context, key string, ttl time.Duration) (bool, error)
+}
+
+// Proof is a verified DPoP proof.
+type Proof struct {
+	JKT string    // RFC 7638 thumbprint of the proof's public key
+	JTI string    // unique id of the proof
+	HTM string    // proven HTTP method
+	HTU string    // proven URI, without query and fragment
+	IAT time.Time // issue time of the proof
+}
+
+// ValidAlgs is the closed list of proof algorithms: no `none`, no HS*.
+var ValidAlgs = []string{"ES256", "ES384", "ES512", "RS256", "PS256", "EdDSA"}
+
+// Verifier checks DPoP proofs. Build once and share.
+type Verifier struct {
+	// MaxAge is the oldest proof accepted; Leeway tolerates a client clock ahead.
+	MaxAge time.Duration
+	Leeway time.Duration
+	store  ReplayStore
+	now    func() time.Time
+}
+
+// NewVerifier builds a verifier over store. maxAge <= 0 means 60s.
+func NewVerifier(store ReplayStore, maxAge time.Duration) (*Verifier, error) {
+	if store == nil {
+		return nil, errors.New("dpop: replay store required")
+	}
+	if maxAge <= 0 {
+		maxAge = 60 * time.Second
+	}
+	return &Verifier{MaxAge: maxAge, Leeway: 5 * time.Second, store: store, now: time.Now}, nil
+}
+
+type jwkHeader struct {
+	Kty string `json:"kty"`
+	Crv string `json:"crv,omitempty"`
+	X   string `json:"x,omitempty"`
+	Y   string `json:"y,omitempty"`
+	N   string `json:"n,omitempty"`
+	E   string `json:"e,omitempty"`
+}
+
+// VerifyForToken checks a proof that accompanies accessToken on (method,
+// rawURL): signature by the key in its header, typ, iat window, htm, htu, ath
+// = base64url(sha256(accessToken)) (RFC 9449 §4.3), and finally the replay
+// store. The jti is consumed last, so a proof refused for another reason does
+// not burn it.
+func (v *Verifier) VerifyForToken(ctx context.Context, proofJWT, method, rawURL, accessToken string) (*Proof, error) {
+	if strings.TrimSpace(proofJWT) == "" || accessToken == "" {
+		return nil, fmt.Errorf("%w: empty proof or token", ErrMalformed)
+	}
+	var jkt string
+	claims := jwt.MapClaims{}
+	tok, err := jwt.ParseWithClaims(proofJWT, claims, func(t *jwt.Token) (any, error) {
+		if typ, _ := t.Header["typ"].(string); typ != TypDPoP {
+			return nil, fmt.Errorf("%w: typ %q", ErrMalformed, typ)
+		}
+		raw, ok := t.Header["jwk"]
+		if !ok {
+			return nil, fmt.Errorf("%w: no jwk header", ErrMalformed)
+		}
+		b, _ := json.Marshal(raw)
+		var h jwkHeader
+		if err := json.Unmarshal(b, &h); err != nil {
+			return nil, fmt.Errorf("%w: jwk: %v", ErrMalformed, err)
+		}
+		pub, tp, err := h.publicKeyAndThumbprint()
+		if err != nil {
+			return nil, err
+		}
+		jkt = tp
+		return pub, nil
+	}, jwt.WithValidMethods(ValidAlgs))
+	if err != nil {
+		if errors.Is(err, ErrMalformed) || errors.Is(err, ErrUnsupported) {
+			return nil, err
+		}
+		return nil, fmt.Errorf("%w: signature or parse: %v", ErrMalformed, err)
+	}
+	if !tok.Valid {
+		return nil, fmt.Errorf("%w: invalid", ErrMalformed)
+	}
+
+	jti, _ := claims["jti"].(string)
+	htm, _ := claims["htm"].(string)
+	htu, _ := claims["htu"].(string)
+	if jti == "" || htm == "" || htu == "" {
+		return nil, fmt.Errorf("%w: jti, htm and htu are required", ErrMalformed)
+	}
+	iatF, ok := claims["iat"].(float64)
+	if !ok {
+		return nil, fmt.Errorf("%w: no iat", ErrMalformed)
+	}
+	iat := time.Unix(int64(iatF), 0)
+	now := v.now()
+	if iat.After(now.Add(v.Leeway)) || iat.Before(now.Add(-v.MaxAge)) {
+		return nil, ErrStale
+	}
+	if !strings.EqualFold(htm, method) {
+		return nil, ErrHTMMismatch
+	}
+	if stripURI(htu) != stripURI(rawURL) {
+		return nil, ErrHTUMismatch
+	}
+	if ath, _ := claims["ath"].(string); ath == "" || ath != AccessTokenHash(accessToken) {
+		return nil, ErrATHMismatch
+	}
+
+	fresh, err := v.store.Consume(ctx, jkt+"|"+jti, v.MaxAge+v.Leeway)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrReplayStore, err)
+	}
+	if !fresh {
+		return nil, ErrReplay
+	}
+	return &Proof{JKT: jkt, JTI: jti, HTM: htm, HTU: stripURI(htu), IAT: iat}, nil
+}
+
+// publicKeyAndThumbprint builds the public key and its RFC 7638 thumbprint.
+func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
+	switch j.Kty {
+	case "EC":
+		if j.Crv != "P-256" && j.Crv != "P-384" && j.Crv != "P-521" {
+			return nil, "", fmt.Errorf("%w: EC curve %q", ErrUnsupported, j.Crv)
+		}
+		curve := ecCurve(j.Crv)
+		x, err1 := b64uToBig(j.X)
+		y, err2 := b64uToBig(j.Y)
+		if err1 != nil || err2 != nil {
+			return nil, "", fmt.Errorf("%w: EC coordinates", ErrMalformed)
+		}
+		size := (curve.Params().BitSize + 7) / 8
+		if x.BitLen() > size*8 || y.BitLen() > size*8 {
+			return nil, "", fmt.Errorf("%w: EC coordinates", ErrMalformed)
+		}
+		raw := make([]byte, 1+2*size)
+		raw[0] = 4
+		x.FillBytes(raw[1 : 1+size])
+		y.FillBytes(raw[1+size:])
+		pub, err := ecdsa.ParseUncompressedPublicKey(curve, raw) // refuses a point off the curve
+		if err != nil {
+			return nil, "", fmt.Errorf("%w: EC point off the curve", ErrMalformed)
+		}
+		// RFC 7638: required members in lexical order: crv, kty, x, y.
+		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, j.X, j.Y)), nil
+	case "RSA":
+		n, err1 := b64uToBig(j.N)
+		e, err2 := b64uToBig(j.E)
+		if err1 != nil || err2 != nil || !e.IsInt64() || e.Int64() < 3 || e.Int64() > 1<<31-1 || n.BitLen() < 2048 {
+			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
+		}
+		// RFC 7638: e, kty, n.
+		return &rsa.PublicKey{N: n, E: int(e.Int64())}, thumbprint(fmt.Sprintf(`{"e":%q,"kty":"RSA","n":%q}`, j.E, j.N)), nil
+	case "OKP":
+		if j.Crv != "Ed25519" {
+			return nil, "", fmt.Errorf("%w: OKP curve %q", ErrUnsupported, j.Crv)
+		}
+		x, err := base64.RawURLEncoding.DecodeString(j.X)
+		if err != nil || len(x) != ed25519.PublicKeySize {
+			return nil, "", fmt.Errorf("%w: Ed25519 key", ErrMalformed)
+		}
+		// RFC 7638 + RFC 8037 §2: crv, kty, x.
+		return ed25519.PublicKey(x), thumbprint(fmt.Sprintf(`{"crv":"Ed25519","kty":"OKP","x":%q}`, j.X)), nil
+	default:
+		return nil, "", fmt.Errorf("%w: kty %q", ErrUnsupported, j.Kty)
+	}
+}
+
+func ecCurve(crv string) elliptic.Curve {
+	switch crv {
+	case "P-384":
+		return elliptic.P384()
+	case "P-521":
+		return elliptic.P521()
+	default:
+		return elliptic.P256()
+	}
+}
+
+func thumbprint(canonicalJSON string) string {
+	sum := sha256.Sum256([]byte(canonicalJSON))
+	return base64.RawURLEncoding.EncodeToString(sum[:])
+}
+
+// AccessTokenHash is the RFC 9449 §4.3 `ath`: base64url(sha256(access token)).
+func AccessTokenHash(accessToken string) string {
+	sum := sha256.Sum256([]byte(accessToken))
+	return base64.RawURLEncoding.EncodeToString(sum[:])
+}
+
+// b64uToBig decodes an unpadded base64url integer (RFC 7518 §2). The
+// thumbprint is computed over the member as received, so a padded or
+// otherwise non-canonical encoding is refused rather than tolerated: two
+// spellings of one key would give two thumbprints.
+func b64uToBig(s string) (*big.Int, error) {
+	if s == "" {
+		return nil, errors.New("empty")
+	}
+	b, err := base64.RawURLEncoding.Strict().DecodeString(s)
+	if err != nil {
+		return nil, err
+	}
+	return new(big.Int).SetBytes(b), nil
+}
+
+// stripURI drops query and fragment and lower-cases scheme and host (RFC 9449
+// §4.3: htu is scheme, authority and path).
+func stripURI(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return "\x00invalid:" + raw // never equal to a parsed URI
+	}
+	u.RawQuery, u.Fragment, u.RawFragment = "", "", ""
+	u.ForceQuery = false
+	u.Scheme = strings.ToLower(u.Scheme)
+	u.Host = strings.ToLower(u.Host)
+	return u.String()
+}

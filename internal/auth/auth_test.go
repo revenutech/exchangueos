@@ -41,7 +41,7 @@ func (fakeVerifier) Verify(_ context.Context, tok string) (Principal, error) {
 func httpCall(t *testing.T, v Verifier, path, authz string) (*httptest.ResponseRecorder, string) {
 	t.Helper()
 	r := gin.New()
-	r.Use(Gin(v, PublicHTTPPaths))
+	r.Use(Gin(v, PublicHTTPPaths, nil))
 	var seen string
 	handler := func(c *gin.Context) {
 		p, _ := FromContext(c.Request.Context())
