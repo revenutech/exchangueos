@@ -221,7 +221,17 @@ func verifierFor(d devSurfaces, getenv func(string) string, logger *slog.Logger)
 	case raw == "":
 		return nil, nil
 	}
-	v, err := auth.NewJWKSVerifierFromEnv(raw, authn.MultiIssuerOptions{}, logger)
+	var opts authn.MultiIssuerOptions
+	if caFile := getenv(auth.JWKSCAFileEnv); caFile != "" {
+		pem, err := os.ReadFile(caFile) //nolint:gosec // path from the deployment's own env
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", auth.JWKSCAFileEnv, err)
+		}
+		if opts.HTTPClient, err = auth.JWKSHTTPClient(pem); err != nil {
+			return nil, err
+		}
+	}
+	v, err := auth.NewJWKSVerifierFromEnv(raw, opts, logger)
 	if err != nil {
 		return nil, err
 	}
