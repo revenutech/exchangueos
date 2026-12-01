@@ -60,6 +60,13 @@ func TestScopeUnaryInterceptor(t *testing.T) {
 	assert.True(t, denied(call(writer, get)), "write does not read")
 	assert.True(t, denied(call(writer, limit)), "limits are admin")
 	assert.True(t, denied(call(all, unknown)), "default deny: no rule, no call, whatever the scopes")
+	for _, m := range []string{
+		"/exchangeos.v1.TradeService/CreateTradeBatch",
+		"/exchangeos.v1.TradeService/GetTradeAudit",
+		"/exchangeos.v1.RiskService/CheckLimitAndReserve",
+	} {
+		assert.True(t, denied(call(all, m)), "%s must not inherit the rule of a method it starts with", m)
+	}
 
 	require.NoError(t, call(nil, healthCheck), "public methods skip the scope check")
 
@@ -133,6 +140,7 @@ func scopeRouter(p *Principal) *gin.Engine {
 	r.GET("/v1/admin/:table", ok)
 	r.POST("/v1/admin/:table", ok)
 	r.GET("/v1/no-rule", ok)
+	r.GET("/v1/trades/:id/settlement-instructions", ok)
 	return r
 }
 
@@ -154,5 +162,7 @@ func TestGinScope(t *testing.T) {
 	assert.Equal(t, http.StatusForbidden, do(reader, http.MethodGet, "/v1/admin/trades"))
 	assert.Equal(t, http.StatusOK, do(admin, http.MethodPost, "/v1/admin/trades"))
 	assert.Equal(t, http.StatusForbidden, do(all, http.MethodGet, "/v1/no-rule"), "default deny on a route without rule")
+	assert.Equal(t, http.StatusForbidden, do(all, http.MethodGet, "/v1/trades/x/settlement-instructions"),
+		"a sub-route does not inherit its parent's rule")
 	assert.Equal(t, http.StatusNotFound, do(reader, http.MethodGet, "/v1/nowhere"), "unmatched path stays 404")
 }

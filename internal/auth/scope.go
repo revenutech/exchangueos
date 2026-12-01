@@ -28,8 +28,11 @@ const (
 	ScopePlatform = "exchangeos:platform-admin"
 )
 
-// ScopeRule demands Scope for every method (or route) whose full name starts
-// with Prefix. An exact method name is a prefix of itself.
+// ScopeRule demands Scope for one method (or route). Prefix matches by
+// equality, except when it ends in "/": then it is an explicit wildcard for
+// every name under it (the AdminService, the admin API). A new RPC named
+// CreateTradeBatch therefore does NOT inherit CreateTrade's rule (IdentityOS T3
+// review of f486edb): it stays refused until it gets its own.
 type ScopeRule struct {
 	Prefix string
 	Scope  string
@@ -95,11 +98,18 @@ var HTTPScopeRules = []ScopeRule{
 // requiredScope returns the scope name needs, and false when no rule covers it.
 func requiredScope(rules []ScopeRule, name string) (string, bool) {
 	for _, r := range rules {
-		if strings.HasPrefix(name, r.Prefix) {
+		if r.matches(name) {
 			return r.Scope, true
 		}
 	}
 	return "", false
+}
+
+func (r ScopeRule) matches(name string) bool {
+	if strings.HasSuffix(r.Prefix, "/") {
+		return strings.HasPrefix(name, r.Prefix)
+	}
+	return name == r.Prefix
 }
 
 func checkScope(ctx context.Context, rules []ScopeRule, method string) error {
