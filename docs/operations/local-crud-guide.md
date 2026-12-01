@@ -43,11 +43,18 @@ optional `algs`): signature, `iss`, `aud`, `azp`,
 `exp` and `nbf` are checked, and the tenant is the token's `tenant_id` claim
 (a UUID; a header such as `X-Tenant-Id` is ignored). A malformed list, or a
 list that accepts Keycloak's `account` client or has an issuer without
-`azp_allowlist`, stops the process. Staging trusts two issuers, both with
-audience `exchangeos`: the Keycloak realm `ledgeros` (user and app tokens)
-and the IdentityOS M2M STS (RFC 8693 exchange, tenant fixed by its
-`m2m_tenant_clients` registry). The STS issuer is shared with the mobile token
-exchange, so its `azp_allowlist` names the calling service accounts only. Without the
+`azp_allowlist`, stops the process. Staging trusts three issuers, all with
+the platform audience `revenu-platform` (owner decision D4, 2026-08-13; the
+`azp_allowlist` of each issuer restricts which clients call the exchangeos):
+the Keycloak realm `ledgeros` (services), the Keycloak realm `revenu-mobile`
+(the iOS and Android app, for `POST /trades`) and the IdentityOS M2M STS
+(RFC 8693 exchange, tenant fixed by its `m2m_tenant_clients` registry). The
+STS issuer is shared with the mobile token exchange, so its `azp_allowlist`
+names the calling service accounts only. The STS serves its JWKS on the
+in-cluster port 8443 with a certificate of the internal CA:
+`EXCHANGEOS_JWKS_CA_FILE` points to that PEM bundle, added to the system roots
+(TLS 1.3 minimum); an unreadable file or one without a certificate stops the
+process. Without the
 list every call is refused (401 / `Unauthenticated`). The staging values live
 in the baremetal chart values. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
 accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked

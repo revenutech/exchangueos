@@ -4,8 +4,10 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/rsa"
+	"crypto/tls"
 	"encoding/base64"
 	"encoding/json"
+	"encoding/pem"
 	"fmt"
 	"math/big"
 	"net/http"
@@ -219,4 +221,38 @@ func TestJWKSVerifier_ErrorOrNilClaimsRefuse(t *testing.T) {
 	require.ErrorIs(t, err, authn.ErrInvalidToken)
 	_, err = NewJWKSVerifier(nilClaims{}).Verify(context.Background(), "t")
 	require.Error(t, err)
+}
+
+// The STS serves its JWKS over https with the internal CA: with the CA the token verifies, without it the fetch
+// fails and the token is refused (EXCHANGEOS_JWKS_CA_FILE).
+func TestJWKSHTTPClient_InternalCA(t *testing.T) {
+	t.Parallel()
+	idp := newFakeIdP(t)
+	tlsSrv := httptest.NewTLSServer(idp.srv.Config.Handler)
+	t.Cleanup(tlsSrv.Close)
+	caPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: tlsSrv.Certificate().Raw})
+	issuers := fmt.Sprintf(`[{"name":"sts","issuer":%q,"jwks_url":%q,"audiences":[%q],"azp_allowlist":[%q]}]`,
+		testIss, tlsSrv.URL+"/certs", testAud, testAZP)
+	tok := idp.sign(t, idp.key, validClaims())
+
+	client, err := JWKSHTTPClient(caPEM)
+	require.NoError(t, err)
+	v, err := NewJWKSVerifierFromEnv(issuers, authn.MultiIssuerOptions{HTTPClient: client}, nil)
+	require.NoError(t, err)
+	_, err = v.Verify(context.Background(), tok)
+	require.NoError(t, err, "internal CA trusted")
+
+	v, err = NewJWKSVerifierFromEnv(issuers, authn.MultiIssuerOptions{}, nil)
+	require.NoError(t, err)
+	_, err = v.Verify(context.Background(), tok)
+	require.Error(t, err, "without the CA the JWKS fetch fails")
+
+	_, err = JWKSHTTPClient([]byte("not a pem"))
+	require.Error(t, err)
+
+	c, err := JWKSHTTPClient(caPEM)
+	require.NoError(t, err)
+	tr, ok := c.Transport.(*http.Transport)
+	require.True(t, ok)
+	assert.Equal(t, uint16(tls.VersionTLS13), tr.TLSClientConfig.MinVersion)
 }

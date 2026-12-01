@@ -1,6 +1,8 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/google/uuid"
@@ -56,6 +58,14 @@ func TestVerifierFor_TrustedIssuers(t *testing.T) {
 
 	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: `[{"issuer":"x"}]`}), nil)
 	require.Error(t, err, "malformed list stops the process")
+
+	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON, auth.JWKSCAFileEnv: "/nonexistent/ca.pem"}), nil)
+	require.Error(t, err, "unreadable CA file stops the process")
+
+	bad := filepath.Join(t.TempDir(), "ca.pem")
+	require.NoError(t, os.WriteFile(bad, []byte("not a pem"), 0o600))
+	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON, auth.JWKSCAFileEnv: bad}), nil)
+	require.Error(t, err, "CA file without a certificate stops the process")
 
 	_, err = verifierFor(devSurfaces{authBypass: true}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}), nil)
 	require.Error(t, err, "bypass and issuers together")
