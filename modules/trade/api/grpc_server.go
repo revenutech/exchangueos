@@ -69,16 +69,17 @@ func (s *GRPCServer) CreateTrade(ctx context.Context, req *pb.CreateTradeRequest
 
 // GetTrade — pb.TradeServiceServer
 func (s *GRPCServer) GetTrade(ctx context.Context, req *pb.GetTradeRequest) (*pb.GetTradeResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
 	}
-	t, err := s.svc.GetTrade(ctx, id)
+	t, err := s.owned(ctx, tid, id)
 	if err != nil {
-		return nil, mapErr(err)
+		return nil, err
 	}
 	return &pb.GetTradeResponse{Trade: toPB(t)}, nil
 }
@@ -110,12 +111,16 @@ func (s *GRPCServer) ListTrades(ctx context.Context, req *pb.ListTradesRequest) 
 
 // CancelTrade — pb.TradeServiceServer
 func (s *GRPCServer) CancelTrade(ctx context.Context, req *pb.CancelTradeRequest) (*pb.CancelTradeResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+	}
+	if _, err := s.owned(ctx, tid, id); err != nil {
+		return nil, err
 	}
 	t, err := s.svc.CancelTrade(ctx, id, req.GetReason())
 	if err != nil {
@@ -126,12 +131,16 @@ func (s *GRPCServer) CancelTrade(ctx context.Context, req *pb.CancelTradeRequest
 
 // SettleTrade — pb.TradeServiceServer (transitions CONFIRMED → SETTLING → SETTLED in one call).
 func (s *GRPCServer) SettleTrade(ctx context.Context, req *pb.SettleTradeRequest) (*pb.SettleTradeResponse, error) {
-	if _, err := parseTenant(req.GetTenant()); err != nil {
+	tid, err := parseTenant(req.GetTenant())
+	if err != nil {
 		return nil, err
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+	}
+	if _, err := s.owned(ctx, tid, id); err != nil {
+		return nil, err
 	}
 	if _, err := s.svc.MarkSettling(ctx, id); err != nil {
 		return nil, mapErr(err)
@@ -141,6 +150,18 @@ func (s *GRPCServer) SettleTrade(ctx context.Context, req *pb.SettleTradeRequest
 		return nil, mapErr(err)
 	}
 	return &pb.SettleTradeResponse{Trade: toPB(t)}, nil
+}
+
+// owned loads trade id and returns it only when it belongs to tenant. Absent
+// and another tenant's trade give the same NotFound (no IDOR, no oracle;
+// MS-024r 1.2, IdentityOS T3 review of d0a3e29). The tenant is the token's:
+// auth.TenantUnaryInterceptor bound the request before this handler.
+func (s *GRPCServer) owned(ctx context.Context, tenant, id uuid.UUID) (*domain.FXTrade, error) {
+	t, err := s.svc.GetTrade(ctx, id)
+	if err != nil || t.TenantID() != tenant {
+		return nil, status.Error(codes.NotFound, "trade not found")
+	}
+	return t, nil
 }
 
 func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {

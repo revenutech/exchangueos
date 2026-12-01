@@ -16,6 +16,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
+
+	"github.com/revenutech/exchangeos/internal/auth"
 )
 
 const (
@@ -23,9 +25,9 @@ const (
 	maxLimit     = 500
 )
 
-// devTenantID is the deterministic tenant UUID from seeds/00_tenants_dev.sql.
-// Acts as the implicit X-Tenant-Id when the header is absent in local dev.
-const devTenantID = "00000000-0000-5000-8000-000000000001"
+// AdminScope is the scope the admin CRUD demands of the verified token
+// (MS-024r 1.2, RTSK.024.2302.01).
+const AdminScope = auth.ScopeAdmin
 
 // Handler holds the shared pgxpool. One instance per process.
 type Handler struct {
@@ -47,7 +49,7 @@ func NewHandler(pool *pgxpool.Pool, log *zap.Logger) *Handler {
 // Register attaches all admin routes to the given gin engine under /v1/admin.
 // Phase 2 = read-only; Phase 3 adds POST/PUT/DELETE.
 func (h *Handler) Register(r *gin.Engine) {
-	g := r.Group("/v1/admin")
+	g := r.Group("/v1/admin", RequireAdmin)
 	g.GET("/_schemas", h.listSchemas)
 	g.GET("/:table", h.list)
 	g.GET("/:table/:id", h.get)
@@ -85,7 +87,7 @@ func (h *Handler) list(c *gin.Context) {
 	}
 
 	limit, offset := parseLimitOffset(c)
-	tenantID := tenantFromHeader(c)
+	tenantID := tenantOf(c)
 
 	sql, args := buildSelectSQL(schema, tenantID, c.Request.URL.Query(), limit, offset)
 
@@ -112,7 +114,7 @@ func (h *Handler) get(c *gin.Context) {
 		return
 	}
 	id := c.Param("id")
-	tenantID := tenantFromHeader(c)
+	tenantID := tenantOf(c)
 
 	sql := fmt.Sprintf("SELECT * FROM %s WHERE %s = $1", schema.Table, schema.PK)
 	args := []any{id}
@@ -190,7 +192,7 @@ func (h *Handler) del(c *gin.Context) {
 		return
 	}
 	id := c.Param("id")
-	tenantID := tenantFromHeader(c)
+	tenantID := tenantOf(c)
 
 	sql := fmt.Sprintf("DELETE FROM %s WHERE %s = $1", schema.Table, schema.PK)
 	args := []any{id}
@@ -266,11 +268,43 @@ func parseLimitOffset(c *gin.Context) (int, int) {
 	return limit, offset
 }
 
-func tenantFromHeader(c *gin.Context) string {
-	if v := c.GetHeader("X-Tenant-Id"); v != "" {
-		return v
+// RequireAdmin refuses the call unless the auth middleware verified a token
+// carrying AdminScope: 401 without a principal, 403 without the scope. It is
+// the first handler of the group, so nothing below runs unauthenticated.
+func RequireAdmin(c *gin.Context) {
+	p, ok := auth.FromContext(c.Request.Context())
+	if !ok {
+		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthenticated"})
+		return
 	}
-	return devTenantID
+	if !p.HasScope(AdminScope) {
+		c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "forbidden"})
+		return
+	}
+	c.Next()
+}
+
+// tenantOf is the tenant of the verified token. X-Tenant-Id and any tenant in
+// the body are ignored (MS-024r 1.2): the tenant comes from the token only.
+// RequireAdmin guarantees the principal; an empty string never matches a row.
+func tenantOf(c *gin.Context) string {
+	p, _ := auth.FromContext(c.Request.Context())
+	return p.TenantID
+}
+
+// scopeInsertBody forces the tenant column to the caller's tenant, so a body
+// can never write a row into another tenant.
+func scopeInsertBody(body map[string]any, s Schema, tenant string) {
+	if s.TenantColumn != "" {
+		body[s.TenantColumn] = tenant
+	}
+}
+
+// updatable reports whether col may appear in an UPDATE's SET list: known,
+// not the primary key, and never the tenant column (no moving a row across
+// tenants).
+func updatable(col string, cols map[string]bool, s Schema) bool {
+	return cols[col] && col != s.PK && (s.TenantColumn == "" || col != s.TenantColumn)
 }
 
 func filterKeys(m map[string]string) []string {
@@ -394,13 +428,7 @@ func (h *Handler) insertViaJSON(ctx context.Context, s Schema, c *gin.Context) e
 	if err != nil {
 		return err
 	}
-	// Tenant scoping: if schema is tenant-scoped and caller didn't supply,
-	// default to the dev tenant for convenience.
-	if s.TenantColumn != "" {
-		if _, present := body[s.TenantColumn]; !present {
-			body[s.TenantColumn] = tenantFromHeader(c)
-		}
-	}
+	scopeInsertBody(body, s, tenantOf(c))
 	insertCols := make([]string, 0, len(body))
 	placeholders := make([]string, 0, len(body))
 	args := make([]any, 0, len(body))
@@ -438,7 +466,7 @@ func (h *Handler) updateViaJSON(ctx context.Context, s Schema, id string, c *gin
 	sets := make([]string, 0, len(body))
 	args := make([]any, 0, len(body)+2)
 	for col, val := range body {
-		if !cols[col] || col == s.PK {
+		if !updatable(col, cols, s) {
 			continue
 		}
 		sets = append(sets, fmt.Sprintf("%s = $%d", col, len(args)+1))
@@ -452,7 +480,7 @@ func (h *Handler) updateViaJSON(ctx context.Context, s Schema, id string, c *gin
 	args = append(args, id)
 	if s.TenantColumn != "" {
 		sql += fmt.Sprintf(" AND %s = $%d", s.TenantColumn, len(args)+1)
-		args = append(args, tenantFromHeader(c))
+		args = append(args, tenantOf(c))
 	}
 	tag, err := h.pool.Exec(ctx, sql, args...)
 	if err != nil {

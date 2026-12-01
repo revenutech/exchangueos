@@ -10,13 +10,14 @@ Stack up + admin API enabled:
 
 ```bash
 docker compose -f docker/compose/docker-compose.yml up -d
-# EXCHANGEOS_ENABLE_ADMIN_API=true is already set in the compose file.
+# EXCHANGEOS_ENABLE_ADMIN_API=true and EXCHANGEOS_AUTH_DEV_BYPASS=true are
+# already set in the compose file (dev only; see "Authentication" below).
 ```
 
 Verify:
 
 ```bash
-curl -s http://localhost:8084/v1/admin/_schemas | head -c 200
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/_schemas | head -c 200
 # → {"count":30,"schemas":[{...}]}
 ```
 
@@ -31,15 +32,40 @@ curl -s http://localhost:8084/v1/admin/_schemas | head -c 200
 | `PUT` | `/v1/admin/{table}/{id}` | UPDATE matching row. Body is partial; PK + unrecognised columns ignored |
 | `DELETE` | `/v1/admin/{table}/{id}` | DELETE row (refdata + runtime). `audit-events` + `outbox-archive` are read-only → 405 |
 
+### Authentication (MS-024r 1.2)
+
+Every HTTP route except `/healthz`, `/readyz` and `/version`, and every gRPC
+method except the health service, needs `Authorization: Bearer <token>`.
+Tokens are verified against `EXCHANGEOS_TRUSTED_ISSUERS`, a JSON list in the
+revenu-common `authn.TrustedIssuer` form (`issuer`, `jwks_url`, `audiences`,
+`azp_allowlist`, both required; `types: ["JWT"]` recommended for Keycloak;
+optional `algs`): signature, `iss`, `aud`, `azp`,
+`exp` and `nbf` are checked, and the tenant is the token's `tenant_id` claim
+(a UUID; a header such as `X-Tenant-Id` is ignored). A malformed list, or a
+list that accepts Keycloak's `account` client or has an issuer without
+`azp_allowlist`, stops the process. Staging trusts two issuers, both with
+audience `exchangeos`: the Keycloak realm `ledgeros` (user and app tokens)
+and the IdentityOS M2M STS (RFC 8693 exchange, tenant fixed by its
+`m2m_tenant_clients` registry). The STS issuer is shared with the mobile token
+exchange, so its `azp_allowlist` names the calling service accounts only. Without the
+list every call is refused (401 / `Unauthenticated`). The staging values live
+in the baremetal chart values. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
+accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked
+for outside dev/test, the process refuses to start. The admin API also
+demands the `exchangeos:admin` scope (403 without it).
+
+On gRPC, every `tenant_id` in the request (the `TenantContext` and nested copies such as `PayInInstruction.tenant_id`) is bound to the token: another tenant is refused with `PermissionDenied`, an empty one is filled, and `actor_id` becomes the token subject. Calls by id answer `NotFound` for another tenant's record, the same as for an absent one.
+
+gRPC reflection is off by default; `EXCHANGEOS_GRPC_REFLECTION=true` turns it
+on in dev/test only (refused elsewhere).
+
 ### Tenant scoping
 
-Tenant-scoped tables auto-filter by `tenant_id`. Default tenant = the dev one
-(`00000000-0000-5000-8000-000000000001`). Override with header:
-
-```bash
-curl -H 'X-Tenant-Id: 00000000-0000-5000-8000-000000000003' \
-  http://localhost:8084/v1/admin/fx-trades
-```
+Tenant-scoped tables auto-filter by the tenant of the verified token; with the
+dev bypass that is the dev tenant (`00000000-0000-5000-8000-000000000001`).
+`X-Tenant-Id` is ignored, and so is any `tenant_id` in a POST or PUT body: a
+row is always written to the caller's tenant and can never be moved to
+another one.
 
 ### Allowlisted filters
 
@@ -47,7 +73,7 @@ Each table exposes a small set of filter columns. Anything else is silently
 ignored. Inspect with:
 
 ```bash
-curl -s http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters}'
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters}'
 ```
 
 ## Examples
@@ -55,7 +81,7 @@ curl -s http://localhost:8084/v1/admin/_schemas | jq '.schemas[] | {url, filters
 ### LIST first 3 active currencies
 
 ```bash
-curl -s 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
+curl -s -H 'Authorization: Bearer dev' 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
 ```
 
 ```json
@@ -72,19 +98,19 @@ curl -s 'http://localhost:8084/v1/admin/currencies?active=true&limit=3' | jq
 ### LIST settled trades
 
 ```bash
-curl -s 'http://localhost:8084/v1/admin/fx-trades?status=SETTLED' | jq
+curl -s -H 'Authorization: Bearer dev' 'http://localhost:8084/v1/admin/fx-trades?status=SETTLED' | jq
 ```
 
 ### GET specific trade
 
 ```bash
-curl -s http://localhost:8084/v1/admin/fx-trades/33333333-0000-5000-8000-000000000001 | jq
+curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/fx-trades/33333333-0000-5000-8000-000000000001 | jq
 ```
 
 ### POST a new currency
 
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' \
+curl -s -X POST -H 'Authorization: Bearer dev' -H 'Content-Type: application/json' \
   -d '{"code":"XTS","name":"Test","minor_units":2,"cls_eligible":false,"cfets_eligible":false,"active":true}' \
   http://localhost:8084/v1/admin/currencies
 # → {"status":"created","table":"currencies"}
@@ -93,7 +119,7 @@ curl -s -X POST -H 'Content-Type: application/json' \
 ### PUT to flip status
 
 ```bash
-curl -s -X PUT -H 'Content-Type: application/json' \
+curl -s -X PUT -H 'Authorization: Bearer dev' -H 'Content-Type: application/json' \
   -d '{"active":false}' \
   http://localhost:8084/v1/admin/currencies/XTS
 # → {"status":"updated","table":"currencies","id":"XTS"}
@@ -102,14 +128,14 @@ curl -s -X PUT -H 'Content-Type: application/json' \
 ### DELETE refdata
 
 ```bash
-curl -s -X DELETE http://localhost:8084/v1/admin/currencies/XTS
+curl -s -X DELETE -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/currencies/XTS
 # → {"status":"deleted","table":"currencies","id":"XTS"}
 ```
 
 ### Read-only tables
 
 ```bash
-curl -s -X POST http://localhost:8084/v1/admin/audit-events
+curl -s -X POST -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/audit-events
 # → HTTP 405 — audit_events is read-only (regulatory)
 ```
 
@@ -189,7 +215,7 @@ enforcement + 404 mapping + filter correctness + pagination integrity.
 In production environments:
 
 - The compose file sets `EXCHANGEOS_ENABLE_ADMIN_API=true` for **local dev only**
-- The API **refuses to start** when `EXCHANGEOS_ENABLE_ADMIN_API=true` and `EXCHANGEOS_ENV` is not exactly `dev`, `development` or `test` (`internal/adminapi/guard.go`, MS-024r 1.1). Any flag value other than `true`, `false` or empty also stops the start.
+- The API **refuses to start** when `EXCHANGEOS_ENABLE_ADMIN_API=true` and `EXCHANGEOS_ENV` is not exactly `dev` or `test` (`internal/devsurface`, MS-024r 1.1 and 1.2; `development` is refused because the baremetal develop environment uses that name). Any flag value other than `true`, `false` or empty also stops the start.
 - Error bodies are generic (`internal error`, `conflict`, or the package's own bad-request message); SQL text and driver errors go only to the server log (MS-024r 1.3).
 - Production Helm values MUST set `--set api.adminApiEnabled=false`
 - Even if enabled, the production Helm template ADDs `oauth2-proxy` in front of `/v1/admin/*` requiring the `exchangeos:admin` scope

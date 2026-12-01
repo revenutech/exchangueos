@@ -232,6 +232,7 @@ services:
       EXCHANGEOS_DB_DSN: postgres://exchangeos_app@crdb:26257/exchangeos?sslmode=disable
       EXCHANGEOS_REPO_BACKEND: postgres
       EXCHANGEOS_ENABLE_ADMIN_API: "true"   # local dev only — production gates this off
+      EXCHANGEOS_AUTH_DEV_BYPASS: "true"    # dev only (MS-024r 1.2) — any bearer = dev tenant; refused outside dev/test
       OTEL_EXPORTER_OTLP_ENDPOINT: otel-collector:4317
       OTEL_EXPORTER_OTLP_INSECURE: "true"
     ports:

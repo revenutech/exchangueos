@@ -1,11 +1,10 @@
 package adminapi
 
-import "fmt"
+import (
+	"fmt"
 
-// allowedEnvs are the only EXCHANGEOS_ENV values where the admin CRUD may run.
-// Exact match on purpose: anything else (staging, production, the develop
-// context of DV 4427, an empty or mistyped value) is refused.
-var allowedEnvs = map[string]bool{"dev": true, "development": true, "test": true}
+	"github.com/revenutech/exchangeos/internal/devsurface"
+)
 
 // Enabled reports whether the admin API should be registered, given the
 // process environment and the EXCHANGEOS_ENABLE_ADMIN_API flag.
@@ -13,18 +12,12 @@ var allowedEnvs = map[string]bool{"dev": true, "development": true, "test": true
 // Fail closed (MS-024r 1.1, RTSK.024.2301.01; CIS-APP-01): when the flag asks
 // for the admin API outside dev/test, it returns an error so the process
 // refuses to start, instead of exposing an unauthenticated CRUD over the whole
-// schema or silently dropping it. Any flag value other than "", "false" or
-// "true" is also an error, so a typo never decides the outcome.
+// schema or silently dropping it. The rule lives in devsurface, shared with
+// gRPC reflection and the auth bypass.
 func Enabled(env, flag string) (bool, error) {
-	switch flag {
-	case "", "false":
-		return false, nil
-	case "true":
-	default:
-		return false, fmt.Errorf("adminapi: EXCHANGEOS_ENABLE_ADMIN_API=%q is not \"true\" or \"false\"", flag)
+	on, err := devsurface.Allowed(env, "EXCHANGEOS_ENABLE_ADMIN_API", flag)
+	if err != nil {
+		return false, fmt.Errorf("adminapi: %w", err)
 	}
-	if !allowedEnvs[env] {
-		return false, fmt.Errorf("adminapi: refusing to start the admin API with EXCHANGEOS_ENV=%q (only dev, development or test)", env)
-	}
-	return true, nil
+	return on, nil
 }

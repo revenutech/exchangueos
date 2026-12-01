@@ -258,3 +258,28 @@ func TestRFQ_FullFlow(t *testing.T) {
 		}
 	}
 }
+
+// MS-024r 1.2: another tenant cannot accept a quote; it gets ErrNotFound,
+// the same answer as for an absent quote.
+func TestAcceptQuote_OtherTenantIsNotFound(t *testing.T) {
+	eng := &stubEngine{mid: dec("1.0800"), half: dec("0.0002")}
+	svc, _, _, _ := newSvc(t, eng)
+	ctx := context.Background()
+	owner := uuid.New()
+	q, err := svc.GetQuote(ctx, application.GetQuoteRequest{
+		TenantID: owner, RequesterBIC: "CHASUS33", ProviderBIC: "DEUTDEFF",
+		Side: domain.SideBuy, BaseCCY: "EUR", QuoteCCY: "USD",
+		Notional: decimal.NewFromInt(1_000_000), NotionalCCY: "EUR",
+		Venue: "INTERNAL", TTL: 5 * time.Minute,
+	})
+	if err != nil {
+		t.Fatalf("setup GetQuote: %v", err)
+	}
+	_, err = svc.AcceptQuote(ctx, application.AcceptQuoteRequest{QuoteID: q.ID(), TenantID: uuid.New(), Actor: "intruder"})
+	if !errors.Is(err, application.ErrNotFound) {
+		t.Fatalf("want ErrNotFound for another tenant, got %v", err)
+	}
+	if _, err := svc.AcceptQuote(ctx, application.AcceptQuoteRequest{QuoteID: q.ID(), TenantID: owner, Actor: "trader-a"}); err != nil {
+		t.Fatalf("owner accept: %v", err)
+	}
+}
