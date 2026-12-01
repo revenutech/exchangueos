@@ -24,6 +24,7 @@
 //	                                    It may carry a credential (the EU FSF token), so it is never logged.
 //	EXCHANGEOS_SANCTIONS_SNAPSHOT_DIR   default for --snapshot-dir (/var/lib/exchangeos/sanctions)
 //	EXCHANGEOS_ENV                      logger format (internal/config)
+//	EXCHANGEOS_KAFKA_BROKERS            brokers of the xkyc.027 announcement (announce.go); empty → pending
 //
 // Freshness (MS-024d 1.8): after each list the run records sanctions_list_age_seconds{list}, the age of the snapshot
 // the list has on disk, and exports it over OTLP (internal/telemetry) before exiting. See freshness.go.
@@ -162,8 +163,36 @@ func run(args []string) error {
 		return err
 	}
 
-	r := &refresher{dir: *dir, stagger: *stagger, timeout: *timeout, now: time.Now, log: logger, age: age}
-	return r.run(ctx, jobs)
+	emitter, closeEmitter, err := newKafkaEmitter(os.Getenv, *timeout)
+	if err != nil {
+		return err
+	}
+	defer closeEmitter()
+
+	r := &refresher{dir: *dir, stagger: *stagger, timeout: *timeout, now: time.Now, log: logger, age: age, emitter: emitter}
+	return r.runAndAnnounce(ctx, jobs)
+}
+
+// runAndAnnounce refreshes the lists, then announces the platform snapshot the files now form (announce.go). The
+// announcement runs even after a list failed: the lists that were refreshed still form a new snapshot. Its failure
+// joins the run's, so the CronJob reports it and the next run resends the pending version.
+func (r *refresher) runAndAnnounce(ctx context.Context, jobs []job) error {
+	runErr := r.run(ctx, jobs)
+	st, err := sanctions.Announce(ctx, r.dir, r.now(), r.emitter)
+	switch {
+	case errors.Is(err, sanctions.ErrNoLists):
+		r.log.Warn("snapshot not announced: no list snapshot on disk")
+		return runErr
+	case err != nil:
+		r.log.Error("snapshot announcement failed", zap.Int32("version", st.Version), zap.Error(err))
+		return errors.Join(runErr, err)
+	case !st.Published:
+		r.log.Warn("snapshot announcement pending: no Kafka brokers configured ("+kafkaBrokersEnv+")",
+			zap.Int32("version", st.Version))
+	default:
+		r.log.Info("snapshot announced", zap.Int32("version", st.Version), zap.String("hash", st.Hash))
+	}
+	return runErr
 }
 
 // parseProviders turns --providers into targets: «all» alone, or distinct list names separated by commas.
@@ -327,7 +356,8 @@ type refresher struct {
 	timeout time.Duration // per list; zero means only the parent context bounds it
 	now     func() time.Time
 	log     *zap.Logger
-	age     *ageGauge // sanctions_list_age_seconds; nil records nothing
+	age     *ageGauge                 // sanctions_list_age_seconds; nil records nothing
+	emitter sanctions.SnapshotEmitter // xkyc.027 announcement; nil leaves the version pending
 }
 
 // outcome is the result of one list's refresh.
