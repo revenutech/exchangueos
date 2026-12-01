@@ -3,8 +3,8 @@
 //
 // The tenant and the subject come only from the verified token, never from a
 // header or the body. Without a configured Verifier every call is refused
-// (fail closed): the JWKS verifier is wired once IdentityOS publishes the
-// issuers and scopes (mirror line RTSK.080.917.01).
+// (fail closed). The production Verifier is JWKSVerifier (jwks.go), over the
+// trusted issuers of revenu-common authn (mirror line RTSK.080.917.01).
 package auth
 
 import (

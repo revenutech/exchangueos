@@ -36,9 +36,14 @@ curl -s -H 'Authorization: Bearer dev' http://localhost:8084/v1/admin/_schemas |
 
 Every HTTP route except `/healthz`, `/readyz` and `/version`, and every gRPC
 method except the health service, needs `Authorization: Bearer <token>`.
-Without a configured token verifier every call is refused (401 /
-`Unauthenticated`): that is the state outside dev until the JWKS verifier of
-`RTSK.080.917.01` lands. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
+Tokens are verified against `EXCHANGEOS_TRUSTED_ISSUERS`, a JSON list in the
+revenu-common `authn.TrustedIssuer` form (`issuer`, `jwks_url`, `audiences`,
+`azp_allowlist`, optional `algs`/`types`): signature, `iss`, `aud`, `azp`,
+`exp` and `nbf` are checked, and the tenant is the token's `tenant_id` claim
+(a UUID; a header such as `X-Tenant-Id` is ignored). A malformed list, or a
+list that accepts Keycloak's `account` client, stops the process. Without the
+list every call is refused (401 / `Unauthenticated`). The staging values live
+in the baremetal chart values. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
 accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked
 for outside dev/test, the process refuses to start. The admin API also
 demands the `exchangeos:admin` scope (403 without it).

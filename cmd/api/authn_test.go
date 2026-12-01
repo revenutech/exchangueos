@@ -23,7 +23,9 @@ func TestDevSurfacesFromEnv(t *testing.T) {
 	require.NoError(t, err)
 	assert.False(t, d.reflection, "reflection off by default")
 	assert.False(t, d.authBypass)
-	assert.Nil(t, verifierFor(d), "no verifier → every call refused")
+	v, err := verifierFor(d, envOf(nil))
+	require.NoError(t, err)
+	assert.Nil(t, v, "no verifier → every call refused")
 
 	for _, flag := range []string{"EXCHANGEOS_GRPC_REFLECTION", "EXCHANGEOS_AUTH_DEV_BYPASS"} {
 		for _, env := range []string{"", "staging", "production"} {
@@ -35,7 +37,28 @@ func TestDevSurfacesFromEnv(t *testing.T) {
 	d, err = devSurfacesFromEnv(envOf(map[string]string{"EXCHANGEOS_ENV": "dev", "EXCHANGEOS_GRPC_REFLECTION": on, "EXCHANGEOS_AUTH_DEV_BYPASS": on}))
 	require.NoError(t, err)
 	assert.True(t, d.reflection)
-	assert.IsType(t, auth.DevVerifier{}, verifierFor(d))
+	v, err = verifierFor(d, envOf(nil))
+	require.NoError(t, err)
+	assert.IsType(t, auth.DevVerifier{}, v)
+}
+
+const issuersJSON = `[{"name":"ledgeros","issuer":"https://kc.example/realms/ledgeros",` +
+	`"jwks_url":"http://keycloak-service.keycloakos-staging.svc.cluster.local:8080/realms/ledgeros/protocol/openid-connect/certs",` +
+	`"audiences":["exchangeos"],"azp_allowlist":["revenu-mobile-ios"]}]`
+
+// MS-024r 1.2: the trusted issuers yield the JWKS verifier; a bad list stops
+// the process; the dev bypass never shadows a configured list.
+func TestVerifierFor_TrustedIssuers(t *testing.T) {
+	t.Parallel()
+	v, err := verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}))
+	require.NoError(t, err)
+	assert.IsType(t, &auth.JWKSVerifier{}, v)
+
+	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: `[{"issuer":"x"}]`}))
+	require.Error(t, err, "malformed list stops the process")
+
+	_, err = verifierFor(devSurfaces{authBypass: true}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}))
+	require.Error(t, err, "bypass and issuers together")
 }
 
 func TestGRPCPublic_ReflectionOnlyWhenOn(t *testing.T) {

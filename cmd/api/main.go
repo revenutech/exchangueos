@@ -17,6 +17,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
+	"github.com/revenutech/revenu-common/authn"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/health"
@@ -102,9 +103,12 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	verifier := verifierFor(surf)
+	verifier, err := verifierFor(surf, os.Getenv)
+	if err != nil {
+		return fmt.Errorf("auth: %w", err)
+	}
 	if verifier == nil {
-		logger.Warn("no token verifier configured: every call outside the probes is refused (fail closed) until the JWKS verifier lands (RTSK.080.917.01)")
+		logger.Warn("no token verifier configured: every call outside the probes is refused (fail closed); set " + auth.TrustedIssuersEnv)
 	}
 
 	grpcServer, grpcLn, err := buildGRPC(cfg, logger, di, surf.reflection, verifier)
@@ -199,13 +203,26 @@ func devSurfacesFromEnv(getenv func(string) string) (devSurfaces, error) {
 	return d, nil
 }
 
-// verifierFor returns the token verifier. Until the JWKS verifier of
-// RTSK.080.917.01 lands, only the dev bypass yields one; nil refuses all.
-func verifierFor(d devSurfaces) auth.Verifier {
-	if d.authBypass {
-		return auth.DevVerifier{}
+// verifierFor returns the token verifier: the dev bypass (dev/test only), or
+// the JWKS verifier of the trusted issuers in EXCHANGEOS_TRUSTED_ISSUERS
+// (revenu-common authn, MS-024r 1.2). Neither → nil, which refuses every call
+// outside the probes. Both → error: the bypass must never shadow a configured
+// issuer list. A malformed list stops the process.
+func verifierFor(d devSurfaces, getenv func(string) string) (auth.Verifier, error) {
+	raw := getenv(auth.TrustedIssuersEnv)
+	switch {
+	case d.authBypass && raw != "":
+		return nil, fmt.Errorf("EXCHANGEOS_AUTH_DEV_BYPASS and %s are both set", auth.TrustedIssuersEnv)
+	case d.authBypass:
+		return auth.DevVerifier{}, nil
+	case raw == "":
+		return nil, nil
 	}
-	return nil
+	v, err := auth.NewJWKSVerifierFromEnv(raw, authn.MultiIssuerOptions{}, nil)
+	if err != nil {
+		return nil, err
+	}
+	return v, nil
 }
 
 // grpcPublic is the set of methods reachable without a token.
