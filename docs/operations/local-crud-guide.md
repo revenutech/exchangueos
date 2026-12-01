@@ -38,10 +38,14 @@ Every HTTP route except `/healthz`, `/readyz` and `/version`, and every gRPC
 method except the health service, needs `Authorization: Bearer <token>`.
 Tokens are verified against `EXCHANGEOS_TRUSTED_ISSUERS`, a JSON list in the
 revenu-common `authn.TrustedIssuer` form (`issuer`, `jwks_url`, `audiences`,
-`azp_allowlist`, optional `algs`/`types`): signature, `iss`, `aud`, `azp`,
+`azp_allowlist`, both required; `types: ["JWT"]` recommended for Keycloak;
+optional `algs`): signature, `iss`, `aud`, `azp`,
 `exp` and `nbf` are checked, and the tenant is the token's `tenant_id` claim
 (a UUID; a header such as `X-Tenant-Id` is ignored). A malformed list, or a
-list that accepts Keycloak's `account` client, stops the process. Without the
+list that accepts Keycloak's `account` client or has an issuer without
+`azp_allowlist`, stops the process. M2M callers use Keycloak
+`client_credentials` on the same realm issuer, and their token needs a
+`tenant_id` mapper like any other. Without the
 list every call is refused (401 / `Unauthenticated`). The staging values live
 in the baremetal chart values. In dev/test only, `EXCHANGEOS_AUTH_DEV_BYPASS=true`
 accepts any bearer as the dev tenant with the `exchangeos:admin` scope; asked

@@ -23,7 +23,7 @@ func TestDevSurfacesFromEnv(t *testing.T) {
 	require.NoError(t, err)
 	assert.False(t, d.reflection, "reflection off by default")
 	assert.False(t, d.authBypass)
-	v, err := verifierFor(d, envOf(nil))
+	v, err := verifierFor(d, envOf(nil), nil)
 	require.NoError(t, err)
 	assert.Nil(t, v, "no verifier → every call refused")
 
@@ -37,7 +37,7 @@ func TestDevSurfacesFromEnv(t *testing.T) {
 	d, err = devSurfacesFromEnv(envOf(map[string]string{"EXCHANGEOS_ENV": "dev", "EXCHANGEOS_GRPC_REFLECTION": on, "EXCHANGEOS_AUTH_DEV_BYPASS": on}))
 	require.NoError(t, err)
 	assert.True(t, d.reflection)
-	v, err = verifierFor(d, envOf(nil))
+	v, err = verifierFor(d, envOf(nil), nil)
 	require.NoError(t, err)
 	assert.IsType(t, auth.DevVerifier{}, v)
 }
@@ -50,14 +50,14 @@ const issuersJSON = `[{"name":"ledgeros","issuer":"https://kc.example/realms/led
 // the process; the dev bypass never shadows a configured list.
 func TestVerifierFor_TrustedIssuers(t *testing.T) {
 	t.Parallel()
-	v, err := verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}))
+	v, err := verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}), nil)
 	require.NoError(t, err)
 	assert.IsType(t, &auth.JWKSVerifier{}, v)
 
-	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: `[{"issuer":"x"}]`}))
+	_, err = verifierFor(devSurfaces{}, envOf(map[string]string{auth.TrustedIssuersEnv: `[{"issuer":"x"}]`}), nil)
 	require.Error(t, err, "malformed list stops the process")
 
-	_, err = verifierFor(devSurfaces{authBypass: true}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}))
+	_, err = verifierFor(devSurfaces{authBypass: true}, envOf(map[string]string{auth.TrustedIssuersEnv: issuersJSON}), nil)
 	require.Error(t, err, "bypass and issuers together")
 }
 

@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net"
 	"net/http"
 	"os"
@@ -19,6 +20,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/revenutech/revenu-common/authn"
 	"go.uber.org/zap"
+	"go.uber.org/zap/exp/zapslog"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/health"
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
@@ -103,7 +105,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	verifier, err := verifierFor(surf, os.Getenv)
+	verifier, err := verifierFor(surf, os.Getenv, slog.New(zapslog.NewHandler(logger.Core())))
 	if err != nil {
 		return fmt.Errorf("auth: %w", err)
 	}
@@ -207,8 +209,9 @@ func devSurfacesFromEnv(getenv func(string) string) (devSurfaces, error) {
 // the JWKS verifier of the trusted issuers in EXCHANGEOS_TRUSTED_ISSUERS
 // (revenu-common authn, MS-024r 1.2). Neither → nil, which refuses every call
 // outside the probes. Both → error: the bypass must never shadow a configured
-// issuer list. A malformed list stops the process.
-func verifierFor(d devSurfaces, getenv func(string) string) (auth.Verifier, error) {
+// issuer list. A malformed list stops the process. The validator logs (issuer
+// name and reason only) go through the module's zap core.
+func verifierFor(d devSurfaces, getenv func(string) string, logger *slog.Logger) (auth.Verifier, error) {
 	raw := getenv(auth.TrustedIssuersEnv)
 	switch {
 	case d.authBypass && raw != "":
@@ -218,7 +221,7 @@ func verifierFor(d devSurfaces, getenv func(string) string) (auth.Verifier, erro
 	case raw == "":
 		return nil, nil
 	}
-	v, err := auth.NewJWKSVerifierFromEnv(raw, authn.MultiIssuerOptions{}, nil)
+	v, err := auth.NewJWKSVerifierFromEnv(raw, authn.MultiIssuerOptions{}, logger)
 	if err != nil {
 		return nil, err
 	}

@@ -170,6 +170,7 @@ func TestParseTrustedIssuers(t *testing.T) {
 		"audience account":   fmt.Sprintf(`[{"issuer":%q,"jwks_url":%q,"audiences":["account"]}]`, testIss, idp.srv.URL),
 		"no audience":        fmt.Sprintf(`[{"issuer":%q,"jwks_url":%q,"audiences":[]}]`, testIss, idp.srv.URL),
 		"jwks over http out": fmt.Sprintf(`[{"issuer":%q,"jwks_url":"http://kc.example/certs","audiences":[%q]}]`, testIss, testAud),
+		"no azp allowlist":   fmt.Sprintf(`[{"issuer":%q,"jwks_url":%q,"audiences":[%q]}]`, testIss, idp.srv.URL, testAud),
 		"typo field":         fmt.Sprintf(`[{"issuer":%q,"jwks_url":%q,"audience":[%q]}]`, testIss, idp.srv.URL, testAud),
 	}
 	for name, raw := range bad {

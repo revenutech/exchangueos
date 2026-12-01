@@ -59,13 +59,18 @@ func (j *JWKSVerifier) Verify(ctx context.Context, token string) (Principal, err
 // ParseTrustedIssuers decodes and validates the env value. Besides the
 // revenu-common rules (https or in-cluster JWKS, at least one audience,
 // asymmetric algorithms only), it refuses Keycloak's default `account` client
-// as audience or azp.
+// as audience or azp, and an issuer without azp_allowlist: in authn an empty
+// list means "azp not checked", which would let any client of the realm that
+// gets the audience mapper in (IdentityOS review, 2026-12-01).
 func ParseTrustedIssuers(raw string) ([]authn.TrustedIssuer, error) {
 	list, err := authn.ParseTrustedIssuersJSON(raw)
 	if err != nil {
 		return nil, err
 	}
 	for _, ti := range list {
+		if len(ti.AuthorizedParties) == 0 {
+			return nil, fmt.Errorf("%s: issuer %q has no azp_allowlist", TrustedIssuersEnv, ti.Issuer)
+		}
 		if slices.Contains(ti.Audiences, keycloakDefaultClient) || slices.Contains(ti.AuthorizedParties, keycloakDefaultClient) {
 			return nil, fmt.Errorf("%s: issuer %q accepts the Keycloak %q client", TrustedIssuersEnv, ti.Issuer, keycloakDefaultClient)
 		}
