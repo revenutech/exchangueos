@@ -7,6 +7,7 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/base64"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -59,7 +60,7 @@ func TestUnaryChain_BindsTenantAfterAuth(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, auth.DevTenantID, req.GetTenant().GetTenantId())
 
-	assert.Len(t, streamChain(nil, nil), 3, "auth + scope + tenant binding on streams")
+	assert.Len(t, streamChain(nil, nil), 4, "auth + scope + tenant binding + error guard on streams")
 
 	// The dev token carries exchangeos:admin, not the platform scope.
 	emit := &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.AdminService/EmitSystemEvent"}
@@ -214,4 +215,18 @@ func TestNewRouter_DPoPBinding(t *testing.T) {
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 	assert.Equal(t, http.StatusOK, w.Code)
+}
+
+// MS-024r 1.9 (IdentityOS T3 of 8bf3d78): the server chain ends in the error
+// guard, so a handler's bare error never leaves with its text.
+func TestUnaryChain_GuardsRawErrors(t *testing.T) {
+	t.Parallel()
+	chain := unaryChain(auth.DevVerifier{}, grpcPublic(false))
+	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs("authorization", "Bearer dev"))
+	info := &grpc.UnaryServerInfo{FullMethod: "/exchangeos.v1.TradeService/GetTrade"}
+	h := func(context.Context, any) (any, error) { return nil, errors.New("SELECT doc FROM t WHERE cpf = '1'") }
+	_, err := runUnary(ctx, chain, &pb.GetTradeRequest{Tenant: &pb.TenantContext{}}, info, h)
+	st, _ := status.FromError(err)
+	assert.Equal(t, codes.Internal, st.Code())
+	assert.Equal(t, "internal error", st.Message())
 }

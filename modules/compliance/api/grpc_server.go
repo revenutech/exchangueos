@@ -186,7 +186,11 @@ func payloadHash(payload []byte) string {
 
 // errRules map the application and domain sentinels to gRPC codes; the response
 // carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+// The composite sentinels (literal text, no value) come before the
+// ErrInvalidInput they wrap: Map takes the first rule that matches.
 var errRules = []grpcerr.Rule{
+	{Err: domain.ErrSelfApproval, Code: codes.InvalidArgument},
+	{Err: domain.ErrDuplicateApprover, Code: codes.InvalidArgument},
 	{Err: application.ErrNotFound, Code: codes.NotFound},
 	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
 	{Err: domain.ErrInvalidInput, Code: codes.InvalidArgument},

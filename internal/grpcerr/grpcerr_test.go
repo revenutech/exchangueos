@@ -1,6 +1,7 @@
 package grpcerr
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -13,6 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -98,4 +100,39 @@ func TestNoEchoInGRPCAPIs(t *testing.T) {
 	assert.True(t, echo.MatchString(`status.Error(codes.Internal, err.Error())`))
 	assert.True(t, echo.MatchString(`status.Errorf(codes.InvalidArgument, "x: %v", err)`))
 	assert.False(t, echo.MatchString(`status.Error(codes.NotFound, "not found")`))
+}
+
+type rootErr struct{}
+
+func (rootErr) Error() string { return leaky }
+
+// Not t.Parallel: SetLogger is process-wide.
+func TestGuardInterceptors(t *testing.T) {
+	core, logs := observer.New(zap.WarnLevel)
+	SetLogger(zap.New(core))
+	t.Cleanup(func() { SetLogger(zap.NewNop()) })
+
+	ui := UnaryServerInterceptor()
+	call := func(err error) error {
+		_, e := ui(t.Context(), nil, &grpc.UnaryServerInfo{FullMethod: "/x.S/M"}, func(context.Context, any) (any, error) { return nil, err })
+		return e
+	}
+	require.NoError(t, call(nil))
+	st, _ := status.FromError(call(fmt.Errorf("repo: %w", rootErr{})))
+	assert.Equal(t, codes.Internal, st.Code(), "a bare handler error never goes out as Unknown with its text")
+	assert.Equal(t, InternalMessage, st.Message())
+	ctx := logs.All()[0].ContextMap()
+	assert.Equal(t, "grpcerr.rootErr", ctx["error_type"], "the innermost type, not *fmt.wrapError")
+	assert.Equal(t, "/x.S/M", ctx["method"])
+	assert.Equal(t, zap.ErrorLevel, logs.All()[0].Level)
+
+	nf := status.Error(codes.NotFound, "x-app: not found")
+	assert.Equal(t, nf, call(nf), "a status passes untouched")
+
+	si := StreamServerInterceptor()
+	err := si(nil, nil, &grpc.StreamServerInfo{FullMethod: "/x.S/St"}, func(any, grpc.ServerStream) error { return errors.New(leaky) })
+	st, _ = status.FromError(err)
+	assert.Equal(t, InternalMessage, st.Message())
+	assert.Equal(t, "/x.S/St", logs.All()[1].ContextMap()["method"])
+	require.NoError(t, si(nil, nil, &grpc.StreamServerInfo{}, func(any, grpc.ServerStream) error { return nil }))
 }

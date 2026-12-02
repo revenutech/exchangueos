@@ -6,12 +6,14 @@
 package grpcerr
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"sync/atomic"
 
 	"github.com/jackc/pgx/v5/pgconn"
 	"go.uber.org/zap"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -51,10 +53,28 @@ func Map(err error, rules ...Rule) error {
 	return Internal(err)
 }
 
-// Internal logs err's type (and, for a database error, its SQLSTATE,
-// constraint and table) and returns codes.Internal with InternalMessage.
-func Internal(err error) error {
-	fields := []zap.Field{zap.String("error_type", fmt.Sprintf("%T", err))}
+// Internal logs err's innermost type (and, for a database error, its
+// SQLSTATE, constraint and table) and returns codes.Internal with
+// InternalMessage.
+func Internal(err error) error { return internal(err, "") }
+
+// rootType is the type of the innermost error: %T of a wrapped error is
+// *fmt.wrapError, which tells the operator nothing (IdentityOS T3 of 8bf3d78).
+func rootType(err error) string {
+	for {
+		next := errors.Unwrap(err)
+		if next == nil {
+			return fmt.Sprintf("%T", err)
+		}
+		err = next
+	}
+}
+
+func internal(err error, method string) error {
+	fields := []zap.Field{zap.String("error_type", rootType(err))}
+	if method != "" {
+		fields = append(fields, zap.String("method", method))
+	}
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) {
 		fields = append(fields,
@@ -62,8 +82,38 @@ func Internal(err error) error {
 			zap.String("constraint", pgErr.ConstraintName),
 			zap.String("table", pgErr.TableName))
 	}
-	logger.Load().Warn("grpc request failed", fields...)
+	logger.Load().Error("grpc request failed", fields...)
 	return status.Error(codes.Internal, InternalMessage)
+}
+
+// guard turns an error that is not a gRPC status into Internal: grpc-go
+// would otherwise send it as Unknown with err.Error() as the message, so a
+// handler's bare `return nil, err` would leak the error text again.
+func guard(err error, method string) error {
+	if err == nil {
+		return nil
+	}
+	if _, ok := status.FromError(err); ok {
+		return err
+	}
+	return internal(err, method)
+}
+
+// UnaryServerInterceptor is the last link of the server chain: whatever a
+// handler returns, the caller never gets a raw error's text (defense in
+// depth, IdentityOS T3 review of 8bf3d78).
+func UnaryServerInterceptor() grpc.UnaryServerInterceptor {
+	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, h grpc.UnaryHandler) (any, error) {
+		resp, err := h(ctx, req)
+		return resp, guard(err, info.FullMethod)
+	}
+}
+
+// StreamServerInterceptor is UnaryServerInterceptor for streams.
+func StreamServerInterceptor() grpc.StreamServerInterceptor {
+	return func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, h grpc.StreamHandler) error {
+		return guard(h(srv, ss), info.FullMethod)
+	}
 }
 
 // Invalid is the InvalidArgument of a field that did not parse. It names the

@@ -27,6 +27,8 @@ func TestMapErr_NoEcho(t *testing.T) {
 		err  error
 		code codes.Code
 	}{
+		{domain.ErrSelfApproval, codes.InvalidArgument},
+		{domain.ErrDuplicateApprover, codes.InvalidArgument},
 		{application.ErrNotFound, codes.NotFound},
 		{application.ErrInvalidInput, codes.InvalidArgument},
 		{domain.ErrInvalidInput, codes.InvalidArgument},
@@ -48,4 +50,14 @@ func TestMapErr_NoEcho(t *testing.T) {
 	assert.Equal(t, codes.Internal, st.Code())
 	assert.Equal(t, "internal error", st.Message())
 	assert.NoError(t, mapErr(nil))
+}
+
+// IdentityOS T3 of 8bf3d78: a composite sentinel keeps its own reason; its
+// rule must come before the generic ErrInvalidInput it wraps.
+func TestMapErr_CompositeBeforeGeneric(t *testing.T) {
+	t.Parallel()
+	st, _ := status.FromError(mapErr(domain.ErrSelfApproval))
+	assert.Equal(t, "compliance: invalid input: creator cannot approve own COS case", st.Message())
+	st, _ = status.FromError(mapErr(fmt.Errorf("svc: %w", domain.ErrDuplicateApprover)))
+	assert.Equal(t, "compliance: invalid input: approver already recorded", st.Message())
 }
