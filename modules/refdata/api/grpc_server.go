@@ -4,8 +4,9 @@ package api
 
 import (
 	"context"
-	"errors"
 	"time"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
@@ -87,7 +88,7 @@ func (s *GRPCServer) GetSSI(ctx context.Context, req *pb.GetSSIRequest) (*pb.Get
 	}
 	tid, err := uuid.Parse(req.GetTenant().GetTenantId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return nil, grpcerr.Invalid("tenant_id")
 	}
 	var at time.Time
 	if req.GetAtTime() != nil {
@@ -111,13 +112,11 @@ func (s *GRPCServer) GetSSI(ctx context.Context, req *pb.GetSSIRequest) (*pb.Get
 }
 
 // mapErr converts application sentinels to canonical gRPC codes.
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput):
-		return status.Error(codes.InvalidArgument, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }

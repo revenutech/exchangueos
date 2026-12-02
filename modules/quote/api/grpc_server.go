@@ -4,7 +4,8 @@ package api
 
 import (
 	"context"
-	"errors"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
@@ -37,7 +38,7 @@ func (s *GRPCServer) GetQuote(ctx context.Context, req *pb.GetQuoteRequest) (*pb
 	}
 	notional, err := decimal.NewFromString(req.GetNotional().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "notional.amount: %v", err)
+		return nil, grpcerr.Invalid("notional.amount")
 	}
 
 	// Counterparties, side and venue are required — the domain rejects a quote
@@ -76,7 +77,7 @@ func (s *GRPCServer) AcceptQuote(ctx context.Context, req *pb.AcceptQuoteRequest
 	}
 	qid, err := uuid.Parse(req.GetQuoteId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "quote_id: %v", err)
+		return nil, grpcerr.Invalid("quote_id")
 	}
 	q, err := s.svc.AcceptQuote(ctx, application.AcceptQuoteRequest{
 		QuoteID:  qid,
@@ -108,7 +109,7 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
@@ -127,17 +128,13 @@ func toPBQuote(q *domain.Quote) *pb.Quote {
 	}
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, domain.ErrQuoteExpired):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	case errors.Is(err, domain.ErrInvalidTransition):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrQuoteExpired, Code: codes.FailedPrecondition},
+	{Err: domain.ErrInvalidTransition, Code: codes.FailedPrecondition},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }

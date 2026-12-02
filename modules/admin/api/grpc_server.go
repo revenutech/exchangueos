@@ -4,8 +4,9 @@ package api
 
 import (
 	"context"
-	"errors"
 	"time"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
@@ -87,22 +88,19 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput), errors.Is(err, domain.ErrInvalidInput):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, application.ErrConflict):
-		return status.Error(codes.AlreadyExists, err.Error())
-	case errors.Is(err, domain.ErrInvalidTransition):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: application.ErrConflict, Code: codes.AlreadyExists},
+	{Err: domain.ErrInvalidTransition, Code: codes.FailedPrecondition},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }

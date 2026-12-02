@@ -7,6 +7,8 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/revenutech/exchangeos/internal/grpcerr"
+
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 	"google.golang.org/grpc/codes"
@@ -34,7 +36,7 @@ func (s *GRPCServer) CheckLimit(ctx context.Context, req *pb.CheckLimitRequest) 
 	}
 	exposure, err := decimal.NewFromString(req.GetProposedExposure().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "proposed_exposure.amount: %v", err)
+		return nil, grpcerr.Invalid("proposed_exposure.amount")
 	}
 	// limit_type and scope used to be hardcoded to LimitCounterparty and the
 	// trade_id. A trade id is not a limit scope — limits are configured per
@@ -97,7 +99,7 @@ func (s *GRPCServer) UpdateLimit(ctx context.Context, req *pb.UpdateLimitRequest
 	}
 	cap, err := decimal.NewFromString(in.GetCap().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "cap.amount: %v", err)
+		return nil, grpcerr.Invalid("cap.amount")
 	}
 	l, err := s.svc.CreateLimit(ctx, domain.NewLimitInput{
 		TenantID: tid,
@@ -125,23 +127,21 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput), errors.Is(err, domain.ErrInvalidInput):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, domain.ErrBreached):
-		return status.Error(codes.ResourceExhausted, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrBreached, Code: codes.ResourceExhausted},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }
 
 // parseLimitType maps the wire value onto a domain LimitType. An unrecognised
 // value is rejected rather than defaulted: silently checking the wrong limit is
@@ -162,6 +162,6 @@ func parseLimitType(v string) (domain.LimitType, error) {
 		return "", status.Error(codes.InvalidArgument,
 			"limit_type is required (COUNTERPARTY, CURRENCY, TENOR, DV01 or VAR)")
 	default:
-		return "", status.Errorf(codes.InvalidArgument, "unknown limit_type %q", v)
+		return "", status.Error(codes.InvalidArgument, "unknown limit_type")
 	}
 }

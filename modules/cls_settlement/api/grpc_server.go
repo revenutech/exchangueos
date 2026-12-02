@@ -2,9 +2,10 @@ package api
 
 import (
 	"context"
-	"errors"
 	"strings"
 	"time"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
@@ -57,11 +58,11 @@ func (s *GRPCServer) SubmitPayIn(ctx context.Context, req *pb.SubmitPayInRequest
 	}
 	amt, err := decimal.NewFromString(in.GetAmount().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "amount: %v", err)
+		return nil, grpcerr.Invalid("amount")
 	}
 	cycleID, err := uuid.Parse(in.GetCycleId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "cycle_id: %v", err)
+		return nil, grpcerr.Invalid("cycle_id")
 	}
 	// The pay-in belongs to the caller's tenant (the request's TenantContext,
 	// bound to the token by auth.TenantUnaryInterceptor), never to a tenant_id
@@ -106,7 +107,7 @@ func (s *GRPCServer) GetNetReport(ctx context.Context, req *pb.GetNetReportReque
 	}
 	cycleID, err := uuid.Parse(req.GetCycleId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "cycle_id: %v", err)
+		return nil, grpcerr.Invalid("cycle_id")
 	}
 	memberBIC := strings.ToUpper(strings.TrimSpace(req.GetMemberBic()))
 	if l := len(memberBIC); l != 8 && l != 11 {
@@ -122,12 +123,12 @@ func (s *GRPCServer) GetNetReport(ctx context.Context, req *pb.GetNetReportReque
 		return nil, mapErr(err)
 	}
 	if len(reports) == 0 {
-		return nil, status.Errorf(codes.NotFound, "no net report lines for cycle %s", cycleID)
+		return nil, status.Error(codes.NotFound, "no net report lines for the cycle")
 	}
 
 	body, err := renderNetReportV03(cycle, reports, memberBIC)
 	if err != nil {
-		return nil, status.Error(codes.Internal, err.Error())
+		return nil, grpcerr.Internal(err)
 	}
 	return &pb.GetNetReportResponse{
 		ReportXml:   body,
@@ -143,7 +144,7 @@ func (s *GRPCServer) CloseCycle(ctx context.Context, req *pb.CloseCycleRequest) 
 	}
 	cycleID, err := uuid.Parse(req.GetCycleId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "cycle_id: %v", err)
+		return nil, grpcerr.Invalid("cycle_id")
 	}
 	if _, err := s.ownedCycle(ctx, tid, cycleID); err != nil {
 		return nil, err
@@ -177,7 +178,7 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
@@ -222,19 +223,18 @@ func toPBPayIn(p *paydomain.PayInInstruction) *pb.PayInInstruction {
 	return out
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, clsapp.ErrNotFound), errors.Is(err, payapp.ErrNotFound), errors.Is(err, netapp.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, clsapp.ErrInvalidInput), errors.Is(err, payapp.ErrInvalidInput), errors.Is(err, netapp.ErrInvalidInput):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, clsapp.ErrConflict):
-		return status.Error(codes.AlreadyExists, err.Error())
-	case errors.Is(err, clsdomain.ErrInvalidTransition):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	case errors.Is(err, paydomain.ErrDeadlineMissed):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: clsapp.ErrNotFound, Code: codes.NotFound},
+	{Err: payapp.ErrNotFound, Code: codes.NotFound},
+	{Err: netapp.ErrNotFound, Code: codes.NotFound},
+	{Err: clsapp.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: payapp.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: netapp.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: clsapp.ErrConflict, Code: codes.AlreadyExists},
+	{Err: clsdomain.ErrInvalidTransition, Code: codes.FailedPrecondition},
+	{Err: paydomain.ErrDeadlineMissed, Code: codes.FailedPrecondition},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }

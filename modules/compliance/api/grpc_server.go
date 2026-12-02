@@ -6,9 +6,10 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"strings"
 	"time"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
@@ -39,7 +40,7 @@ func (s *GRPCServer) ClassifyOperation(ctx context.Context, req *pb.ClassifyOper
 	}
 	trid, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+		return nil, grpcerr.Invalid("trade_id")
 	}
 	hint := strings.TrimSpace(req.GetCodeOrHint())
 	if hint == "" {
@@ -68,7 +69,7 @@ func (s *GRPCServer) ComputeIOF(ctx context.Context, req *pb.ComputeIOFRequest) 
 	}
 	trid, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+		return nil, grpcerr.Invalid("trade_id")
 	}
 
 	// IOF is a tax. Every input previously carried a hardcoded default —
@@ -89,7 +90,7 @@ func (s *GRPCServer) ComputeIOF(ctx context.Context, req *pb.ComputeIOFRequest) 
 	}
 	notional, err := decimal.NewFromString(strings.TrimSpace(money.GetAmount()))
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "notional.amount: %v", err)
+		return nil, grpcerr.Invalid("notional.amount")
 	}
 	if !notional.IsPositive() {
 		return nil, status.Error(codes.InvalidArgument, "notional.amount must be greater than zero")
@@ -167,7 +168,7 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
@@ -183,20 +184,17 @@ func payloadHash(payload []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput),
-		errors.Is(err, domain.ErrInvalidInput),
-		errors.Is(err, bacen.ErrUnknown):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, domain.ErrInvalidTransition):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: bacen.ErrUnknown, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidTransition, Code: codes.FailedPrecondition},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }
 
 // Force time import (used by upstream marshalling in proto adapters).
 var _ = time.Now

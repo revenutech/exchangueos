@@ -4,7 +4,8 @@ package api
 
 import (
 	"context"
-	"errors"
+
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
@@ -35,15 +36,15 @@ func (s *GRPCServer) CreateTrade(ctx context.Context, req *pb.CreateTradeRequest
 	}
 	boughtAmt, err := decimal.NewFromString(pt.GetBoughtAmount().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "bought_amount: %v", err)
+		return nil, grpcerr.Invalid("bought_amount")
 	}
 	soldAmt, err := decimal.NewFromString(pt.GetSoldAmount().GetAmount())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "sold_amount: %v", err)
+		return nil, grpcerr.Invalid("sold_amount")
 	}
 	rate, err := decimal.NewFromString(pt.GetDealRate().GetRate())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "deal_rate: %v", err)
+		return nil, grpcerr.Invalid("deal_rate")
 	}
 
 	t, err := s.svc.BookTrade(ctx, application.BookTradeRequest{
@@ -75,7 +76,7 @@ func (s *GRPCServer) GetTrade(ctx context.Context, req *pb.GetTradeRequest) (*pb
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+		return nil, grpcerr.Invalid("trade_id")
 	}
 	t, err := s.owned(ctx, tid, id)
 	if err != nil {
@@ -117,7 +118,7 @@ func (s *GRPCServer) CancelTrade(ctx context.Context, req *pb.CancelTradeRequest
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+		return nil, grpcerr.Invalid("trade_id")
 	}
 	if _, err := s.owned(ctx, tid, id); err != nil {
 		return nil, err
@@ -137,7 +138,7 @@ func (s *GRPCServer) SettleTrade(ctx context.Context, req *pb.SettleTradeRequest
 	}
 	id, err := uuid.Parse(req.GetTradeId())
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "trade_id: %v", err)
+		return nil, grpcerr.Invalid("trade_id")
 	}
 	if _, err := s.owned(ctx, tid, id); err != nil {
 		return nil, err
@@ -170,7 +171,7 @@ func parseTenant(t *pb.TenantContext) (uuid.UUID, error) {
 	}
 	tid, err := uuid.Parse(t.GetTenantId())
 	if err != nil {
-		return uuid.Nil, status.Errorf(codes.InvalidArgument, "tenant_id: %v", err)
+		return uuid.Nil, grpcerr.Invalid("tenant_id")
 	}
 	return tid, nil
 }
@@ -193,17 +194,14 @@ func toPB(t *domain.FXTrade) *pb.Trade {
 	}
 }
 
-func mapErr(err error) error {
-	switch {
-	case errors.Is(err, application.ErrNotFound):
-		return status.Error(codes.NotFound, err.Error())
-	case errors.Is(err, application.ErrInvalidInput),
-		errors.Is(err, domain.ErrInvalidInput),
-		errors.Is(err, domain.ErrCancelReasonRequired):
-		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, domain.ErrInvalidTransition):
-		return status.Error(codes.FailedPrecondition, err.Error())
-	default:
-		return status.Error(codes.Internal, err.Error())
-	}
+// errRules map the application and domain sentinels to gRPC codes; the response
+// carries the sentinel's fixed text, never the wrapped error (MS-024r 1.9).
+var errRules = []grpcerr.Rule{
+	{Err: application.ErrNotFound, Code: codes.NotFound},
+	{Err: application.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidInput, Code: codes.InvalidArgument},
+	{Err: domain.ErrCancelReasonRequired, Code: codes.InvalidArgument},
+	{Err: domain.ErrInvalidTransition, Code: codes.FailedPrecondition},
 }
+
+func mapErr(err error) error { return grpcerr.Map(err, errRules...) }

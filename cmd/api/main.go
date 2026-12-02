@@ -32,6 +32,7 @@ import (
 	"github.com/revenutech/exchangeos/internal/config"
 	"github.com/revenutech/exchangeos/internal/container"
 	"github.com/revenutech/exchangeos/internal/devsurface"
+	"github.com/revenutech/exchangeos/internal/grpcerr"
 	"github.com/revenutech/exchangeos/internal/telemetry"
 )
 
@@ -59,6 +60,7 @@ func run() error {
 		return fmt.Errorf("logger: %w", err)
 	}
 	defer func() { _ = logger.Sync() }()
+	grpcerr.SetLogger(logger) // internal gRPC errors: logged here, never sent (MS-024r 1.9)
 
 	logger.Info("exchangeos-api starting",
 		zap.String("env", cfg.Env),
