@@ -62,7 +62,9 @@ func (b *DPoPBinding) Check(ctx context.Context, r *http.Request, p Principal, t
 	if len(proofs) != 1 { // RFC 9449 §4.3: exactly one
 		return ErrDPoP
 	}
-	htu, ok := b.htu(r.URL.Path)
+	// The escaped path, as the client sent it: RFC 9449 §4.3 compares the htu
+	// with the request URI, and a decoded %2F would not be the URI signed.
+	htu, ok := b.htu(r.URL.EscapedPath())
 	if !ok {
 		return ErrDPoP
 	}

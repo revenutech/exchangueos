@@ -64,32 +64,48 @@ func FromContext(ctx context.Context) (Principal, bool) {
 	return p, ok
 }
 
-// bearer extracts the token from an "Authorization: Bearer <t>" value.
-func bearer(v string) (string, bool) {
-	scheme, tok, ok := strings.Cut(strings.TrimSpace(v), " ")
-	if !ok || !strings.EqualFold(scheme, "bearer") {
-		return "", false
+// credential extracts the token from an "Authorization: Bearer <t>" or
+// "Authorization: DPoP <t>" value (RFC 9449 §7.1); dpopScheme reports the latter.
+func credential(v string) (tok string, dpopScheme, ok bool) {
+	scheme, tok, found := strings.Cut(strings.TrimSpace(v), " ")
+	switch {
+	case !found:
+		return "", false, false
+	case strings.EqualFold(scheme, "bearer"):
+	case strings.EqualFold(scheme, "dpop"):
+		dpopScheme = true
+	default:
+		return "", false, false
 	}
 	tok = strings.TrimSpace(tok)
-	return tok, tok != ""
+	return tok, dpopScheme, tok != ""
 }
 
-func authenticate(ctx context.Context, v Verifier, header string) (Principal, error) {
+// errDPoPSchemeUnbound: the DPoP scheme with a token that is not DPoP-bound.
+var errDPoPSchemeUnbound = errors.New("auth: DPoP scheme with an unbound token")
+
+// authenticate returns the principal and the raw token. The DPoP scheme is
+// accepted only for a token bound by cnf.jkt (IdentityOS T3 review of
+// 2ec6fa3): it never turns a plain bearer into something else.
+func authenticate(ctx context.Context, v Verifier, header string) (Principal, string, error) {
 	if v == nil {
-		return Principal{}, ErrNoVerifier
+		return Principal{}, "", ErrNoVerifier
 	}
-	tok, ok := bearer(header)
+	tok, dpopScheme, ok := credential(header)
 	if !ok {
-		return Principal{}, ErrNoToken
+		return Principal{}, "", ErrNoToken
 	}
 	p, err := v.Verify(ctx, tok)
 	if err != nil {
-		return Principal{}, err
+		return Principal{}, "", err
 	}
 	if p.TenantID == "" {
-		return Principal{}, errors.New("auth: token without tenant")
+		return Principal{}, "", errors.New("auth: token without tenant")
 	}
-	return p, nil
+	if dpopScheme && p.JKT == "" {
+		return Principal{}, "", errDPoPSchemeUnbound
+	}
+	return p, tok, nil
 }
 
 // ─── HTTP ──────────────────────────────────────────────────────────────────
@@ -109,11 +125,10 @@ func Gin(v Verifier, public map[string]bool, dp *DPoPBinding) gin.HandlerFunc {
 			return
 		}
 		header := c.GetHeader("Authorization")
-		p, err := authenticate(c.Request.Context(), v, header)
+		p, tok, err := authenticate(c.Request.Context(), v, header)
 		if err == nil && p.JKT != "" {
 			err = ErrDPoP
 			if dp != nil {
-				tok, _ := bearer(header)
 				err = dp.Check(c.Request.Context(), c.Request, p, tok)
 			}
 		}
@@ -148,7 +163,7 @@ func grpcAuth(ctx context.Context, v Verifier) (context.Context, error) {
 			header = vals[0]
 		}
 	}
-	p, err := authenticate(ctx, v, header)
+	p, _, err := authenticate(ctx, v, header)
 	// DPoP proves an HTTP method and URI; gRPC has neither, so a DPoP-bound
 	// token is refused here rather than accepted as a bearer (MS-024r 1.8).
 	if err != nil || p.JKT != "" {

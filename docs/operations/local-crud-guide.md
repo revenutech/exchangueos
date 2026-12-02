@@ -75,8 +75,10 @@ catalogue.
 never accepted as a plain bearer. Over HTTP it needs exactly one `DPoP`
 header with a proof signed by that key, for this method and for the PUBLIC
 URI the client called at the edge, with `ath` of the token; each proof is
-accepted once (shared `dpop_replay` table, migration 000015). Over gRPC a
-bound token is refused. A `cnf` of another kind (mTLS) is refused too.
+accepted once (shared `dpop_replay` table, migration 000015). The `Authorization` scheme may be `Bearer` (what the edge
+forwards) or `DPoP` (RFC 9449), the latter only for a bound token. The htu
+is compared with the escaped path as sent. Over gRPC a bound token is
+refused. A `cnf` of another kind (mTLS) is refused too.
 
 | Env | Meaning |
 |-----|---------|

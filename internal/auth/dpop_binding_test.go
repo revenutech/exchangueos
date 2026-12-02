@@ -202,3 +202,42 @@ func TestNewJWKSVerifierFromEnv_DPoPIssuers(t *testing.T) {
 	_, err = NewJWKSVerifierFromEnv(idp.issuersJSON(testAZP), "https://unknown", authn.MultiIssuerOptions{}, nil)
 	require.Error(t, err, "required issuer must be trusted")
 }
+
+// IdentityOS T3 review of 2ec6fa3: the RFC 9449 "DPoP" scheme is accepted, but
+// only for a bound token; it never carries a plain bearer.
+func TestGin_DPoPScheme(t *testing.T) {
+	t.Parallel()
+	key := newDPoPKey(t)
+	v := boundVerifier{jkt: key.jkt}
+	dp := newBinding(t, "/v1")
+	htu := htuBase + "/trades/x"
+	assert.Equal(t, http.StatusOK, dpopCall(t, v, dp, http.MethodGet, "DPoP "+boundTok, key.proof(t, "s1", "GET", htu, boundTok)))
+	assert.Equal(t, http.StatusUnauthorized, dpopCall(t, v, dp, http.MethodGet, "DPoP "+plainTok), "DPoP scheme with an unbound token")
+	assert.Equal(t, http.StatusUnauthorized, dpopCall(t, v, dp, http.MethodGet, "Basic "+plainTok), "other schemes")
+
+	ic := UnaryInterceptor(v, nil)
+	ctx := metadata.NewIncomingContext(t.Context(), metadata.Pairs("authorization", "DPoP "+plainTok))
+	_, err := ic(ctx, nil, &grpc.UnaryServerInfo{FullMethod: "/x/Y"}, func(context.Context, any) (any, error) { return nil, nil })
+	assert.Equal(t, codes.Unauthenticated, status.Code(err))
+}
+
+// The htu is built from the escaped path the client sent (RFC 9449 §4.3).
+func TestGin_DPoPEscapedPath(t *testing.T) {
+	t.Parallel()
+	key := newDPoPKey(t)
+	dp := newBinding(t, "/v1")
+	r := gin.New()
+	r.UseRawPath = true
+	r.Use(Gin(boundVerifier{jkt: key.jkt}, PublicHTTPPaths, dp))
+	r.GET("/v1/trades/:id", func(c *gin.Context) { c.Status(http.StatusOK) })
+	call := func(htu, jti string) int {
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/trades/a%2Fb", nil)
+		req.Header.Set("Authorization", "Bearer "+boundTok)
+		req.Header.Set("DPoP", key.proof(t, jti, "GET", htu, boundTok))
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w.Code
+	}
+	assert.Equal(t, http.StatusOK, call(htuBase+"/trades/a%2Fb", "e1"), "signed as sent")
+	assert.Equal(t, http.StatusUnauthorized, call(htuBase+"/trades/a/b", "e2"), "decoded path is another URI")
+}

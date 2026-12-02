@@ -203,6 +203,20 @@ func TestJWKSVerifier_ThroughGin(t *testing.T) {
 	assert.JSONEq(t, `{"error":"unauthenticated"}`, w.Body.String())
 }
 
+// GatewayOS, 2026-12-01: app tokens carry aud ["revenu-mobile", <service>];
+// the configured audience must be present, not the only one.
+func TestJWKSVerifier_AudienceAmongOthers(t *testing.T) {
+	t.Parallel()
+	idp := newFakeIdP(t)
+	c := validClaims()
+	c["aud"] = []string{"revenu-mobile", testAud}
+	_, err := idp.verifier(t).Verify(t.Context(), idp.sign(t, idp.key, c))
+	require.NoError(t, err)
+	c["aud"] = []string{"revenu-mobile"}
+	_, err = idp.verifier(t).Verify(t.Context(), idp.sign(t, idp.key, c))
+	require.Error(t, err, "without the service audience")
+}
+
 // claimsAndError returns usable claims together with an error; the verifier
 // must refuse on the error alone.
 type claimsAndError struct{}
