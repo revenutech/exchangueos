@@ -128,6 +128,9 @@ func TestGuardInterceptors(t *testing.T) {
 
 	nf := status.Error(codes.NotFound, "x-app: not found")
 	assert.Equal(t, nf, call(nf), "a status passes untouched")
+	st, _ = status.FromError(call(fmt.Errorf("%s: %w", leaky, nf)))
+	assert.Equal(t, codes.NotFound, st.Code())
+	assert.Equal(t, "x-app: not found", st.Message(), "a wrapped status loses the wrapper's text")
 
 	si := StreamServerInterceptor()
 	err := si(nil, nil, &grpc.StreamServerInfo{FullMethod: "/x.S/St"}, func(any, grpc.ServerStream) error { return errors.New(leaky) })

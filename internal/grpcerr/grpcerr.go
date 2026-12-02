@@ -93,8 +93,16 @@ func guard(err error, method string) error {
 	if err == nil {
 		return nil
 	}
-	if _, ok := status.FromError(err); ok {
-		return err
+	if _, ok := err.(interface{ GRPCStatus() *status.Status }); ok {
+		return err // a status itself passes untouched
+	}
+	// A status wrapped by fmt.Errorf: status.FromError would accept it and the
+	// server would send the whole err.Error(), prefix included. Keep the inner
+	// status's code and message only (IdentityOS T3 of 0f5e063).
+	var gs interface{ GRPCStatus() *status.Status }
+	if errors.As(err, &gs) {
+		inner := gs.GRPCStatus()
+		return status.Error(inner.Code(), inner.Message())
 	}
 	return internal(err, method)
 }
