@@ -16,7 +16,7 @@
     "COMPOSE_DOCKER_CLI_BUILD": "1"
   },
   "permissions": {
-    "defaultMode": "acceptEdits",
+    "defaultMode": "auto",
     "additionalDirectories": [
       "../ledgeros",
       "../paymentos",
