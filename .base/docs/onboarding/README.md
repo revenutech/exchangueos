@@ -70,7 +70,7 @@ Spend 30 min in each section:
 | `.base/docs/operations/` | Runbooks: go-live, canary, performance, CRDB hub PR | `.base/docs/operations/runbook-index.md` |
 | `.base/docs/security/` | ISO 27001 mapping + threat model + SoD + IR + DR | `.base/docs/security/iso27001-controls-mapping.md` |
 | `.base/docs/integrations/` | Sibling module contracts | `.base/docs/integrations/README.md` |
-| `.base/docs/adr/` | Architecture Decision Records (8+) | `.base/docs/adr/README.md` |
+| `.base/adrs/legacy/` | Architecture Decision Records (8+) | `.base/adrs/legacy/README.md` |
 
 ## Day 30 — own a bounded context
 
@@ -107,7 +107,7 @@ Goal: drive design decisions + on-call duty.
 | "How do I do X?" | Slack `#exchangeos` |
 | "Is X broken?" | Slack `#exchangeos-incidents` (read-only unless escalating) |
 | "Should we do X?" | Open an ADR draft PR; tag for review |
-| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `.base/docs/adr/` |
+| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `.base/adrs/legacy/` |
 
 ## What "good" looks like
 
