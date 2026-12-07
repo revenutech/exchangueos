@@ -1,5 +1,5 @@
 # 000010 archive_policy + archive_manifest (MS-024b 1.1). Each query must return t.
-# 24 policies: one per table with an archival rule in docs/security/data-lifecycle/README.md.
+# 24 policies: one per table with an archival rule in .base/docs/security/data-lifecycle/README.md.
 SELECT count(*) = 24 FROM archive_policy
 # the five «Never» tables have no policy
 SELECT count(*) = 0 FROM archive_policy WHERE table_name IN ('currencies','calendars','currency_pairs','netting_cutoffs','bic_records')

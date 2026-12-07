@@ -54,7 +54,7 @@ AnalysisTemplate checks at each pause:
 ### Mitigations
 
 - For zero-traffic regions (first prod deploy), the AnalysisTemplate starts at step 2 (`startingStep: 2`) — gating only kicks in after the 30% step where there's enough signal
-- Operator runbook (`docs/operations/canary-runbook.md`) documents manual gates
+- Operator runbook (`.base/docs/operations/canary-runbook.md`) documents manual gates
 
 ## Alternatives considered
 

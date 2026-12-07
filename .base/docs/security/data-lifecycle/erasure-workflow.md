@@ -54,9 +54,9 @@ with `[REDACTED PER LGPD ART 18 IV LGPD-2026-0001]`).
 
 ## Stage 3 — Execution (within 12 days)
 
-The executor is [`cmd/erasure-worker/`](../../../cmd/erasure-worker/main.go).
+The executor is [`cmd/erasure-worker/`](../../../../cmd/erasure-worker/main.go).
 Contract for `--plan` input is the JSON Schema at
-[`schemas/erasure-plan-v1.json`](../../../schemas/erasure-plan-v1.json) —
+[`schemas/erasure-plan-v1.json`](../../../../schemas/erasure-plan-v1.json) —
 plans are JSON, not YAML, to avoid an external parser in the security path.
 The DPO console may render YAML for human review and convert before signing.
 
@@ -108,15 +108,15 @@ Every operation:
   `exchangeos.lgpd.erasure.events.v1`) atomically in one tx so downstream
   (LedgerOS, ComplOS) consumers can apply equivalent erasure.
 
-Production deploy: [`erasure-worker-cronjob.yaml`](../../../deploy/helm/exchangeos/templates/erasure-worker-cronjob.yaml)
+Production deploy: [`erasure-worker-cronjob.yaml`](../../../../deploy/helm/exchangeos/templates/erasure-worker-cronjob.yaml)
 ships a permanently-suspended CronJob; on-call triggers it via
 `kubectl create job --from=cronjob/erasure-worker`. See the runbook entry in
-[`docs/operations/runbook-index.md`](../../operations/runbook-index.md) under
+[`.base/docs/operations/runbook-index.md`](../../operations/runbook-index.md) under
 **Security & compliance** for the full invocation.
 
 Each request's evidence (intake form, eligibility report, signed plan,
 executor logs, completion proof) lands under
-[`.audit-bundles/lgpd-requests/<ticket>/`](../../../.audit-bundles/lgpd-requests/README.md) —
+[`.audit-bundles/lgpd-requests/<ticket>/`](../../../../.audit-bundles/lgpd-requests/README.md) —
 7-year retention per regulatory baseline.
 
 ## Stage 4 — Response to subject (within 15 days)
@@ -169,6 +169,6 @@ Annual to ANPD per regulator request (Art. 38 LGPD).
 ## Cross-references
 
 - `README.md` (data classification + retention)
-- `docs/security/iso27001-controls-mapping.md` controls 5.34, 8.10
-- `docs/security/incident-response.md` § S-3 PII breach
+- `.base/docs/security/iso27001-controls-mapping.md` controls 5.34, 8.10
+- `.base/docs/security/incident-response.md` § S-3 PII breach
 - `.base/plans/00-governance/lgpd-backlog.md` for `cmd/erasure-worker` implementation tracking

@@ -61,7 +61,7 @@ benchstat baseline.txt current.txt
 
 ## SLO linkage
 
-These benchmarks underpin the user-facing SLOs in `docs/operations/sli-slo-definitions.md`:
+These benchmarks underpin the user-facing SLOs in `.base/docs/operations/sli-slo-definitions.md`:
 
 - `p99 quote response < 100ms` — depends on `BenchmarkForward_360` headroom (3µs gives 30,000× margin)
 - `p99 trade book < 200ms` — depends on `BenchmarkNewFXTrade` + DB write + outbox insert

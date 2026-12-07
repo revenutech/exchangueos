@@ -19,9 +19,9 @@ Scope: ExchangeOS module + its hosting (GKE Autopilot / GCP / shared CRDB hub).
 | # | Control | Status | Evidence |
 |---|---------|--------|----------|
 | A.5.1 | Information security policies | 🟡 | `CLAUDE.md` + per-workstream READMEs; formal ISMS policy doc deferred (cert engagement) |
-| A.5.2 | Information security roles + responsibilities | ✅ | `.base/plans/milestones/*` Owner field + `docs/operations/oncall-rotation.md` (placeholder) |
-| A.5.3 | Segregation of duties | ✅ | `docs/security/sod-matrix.md` |
-| A.5.4 | Management responsibilities | 🟡 | Delivered milestones sign-off via `docs/operations/go-live-checklist.md` |
+| A.5.2 | Information security roles + responsibilities | ✅ | `.base/plans/milestones/*` Owner field + `.base/docs/operations/oncall-rotation.md` (placeholder) |
+| A.5.3 | Segregation of duties | ✅ | `.base/docs/security/sod-matrix.md` |
+| A.5.4 | Management responsibilities | 🟡 | Delivered milestones sign-off via `.base/docs/operations/go-live-checklist.md` |
 | A.5.7 | Threat intelligence | 🟡 | `.github/workflows/security.yml` (govulncheck + trivy + CodeQL weekly cron) |
 | A.5.8 | Information security in project management | ✅ | Every milestone has dependencies + security review gate |
 | A.5.10 | Acceptable use of information + assets | 🟡 | Cited in CLAUDE.md; formal AUP doc deferred |
@@ -31,11 +31,11 @@ Scope: ExchangeOS module + its hosting (GKE Autopilot / GCP / shared CRDB hub).
 | A.5.17 | Authentication information | ✅ | Secrets in Vault (NEVER in code) — `scripts/vault-seed.sh` + External Secrets Operator |
 | A.5.18 | Access rights | ✅ | WIF (zero JSON keys) + 6 least-privilege roles in `deploy/terraform/modules/exchangeos-iam` |
 | A.5.19..A.5.23 | Supplier relationships | ⏳ | Procurement + DPA reviews (separate compliance work) |
-| A.5.24..A.5.30 | Incident management | ✅ | `docs/security/incident-response.md` |
+| A.5.24..A.5.30 | Incident management | ✅ | `.base/docs/security/incident-response.md` |
 | A.5.31..A.5.34 | Legal / regulatory | ✅ | BACEN coverage (`pkg/bacen`) + ISO 20022 (`pkg/iso20022`) + ISO 4217 / 9362 / 17442 validation |
 | A.5.35 | Independent review | ⏳ | Annual ISO 27001 audit (Sprint 16 target) |
 | A.5.36 | Compliance with policies | ✅ | golangci-lint `forbidigo` + lefthook 3-tier HARD enforcement |
-| A.5.37 | Documented operating procedures | ✅ | `docs/operations/` (canary runbook + go-live checklist + dr-runbook) |
+| A.5.37 | Documented operating procedures | ✅ | `.base/docs/operations/` (canary runbook + go-live checklist + dr-runbook) |
 
 ## A.6 — People Controls (8)
 
@@ -106,4 +106,4 @@ All physical controls are inherited from **GCP us-east1** (SOC 2 + ISO 27001 cer
 - N/A: **3** (3%)
 
 Target: ≥ 90% Implemented + Evidenced before cert audit. Gap-close work tracked in
-`docs/security/` companion documents.
+`.base/docs/security/` companion documents.

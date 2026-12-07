@@ -38,7 +38,7 @@ Construir 4 adaptadores outbound em `pkg/bacen/submission/` (um por tipo de fili
 ### Etapa 1.4 — Observabilidade + runbook
 
 - **1.12** `RTSK.024.1312.01` ✏️ Métricas `bacen_submission_total{type,status}`, `bacen_submission_duration_seconds{type}`, `bacen_submission_failed_total{type,reason}`. *Aceite:* 3 métricas expostas, series por tipo. *Entrega:* instrumentação em `client.go`. *Escopo:* `pkg/bacen/submission/`. *Depende:* `RTSK.024.1305.01`. *Espera:* sessão dona — implementação. [registro](../registro/README.md)
-- **1.13** `RTSK.024.1313.01` ✏️ Runbook: rejeições comuns + como emendar + resubmeter. *Aceite:* runbook cobre os 5 motivos de rejeição mais citados pela BACEN. *Entrega:* `docs/operations/bacen-runbook.md`. *Escopo:* `docs/operations/`. *Depende:* `RTSK.024.1310.01`. *Espera:* jurídico — validação do procedimento de emenda. [registro](../registro/README.md)
+- **1.13** `RTSK.024.1313.01` ✏️ Runbook: rejeições comuns + como emendar + resubmeter. *Aceite:* runbook cobre os 5 motivos de rejeição mais citados pela BACEN. *Entrega:* `.base/docs/operations/bacen-runbook.md`. *Escopo:* `.base/docs/operations/`. *Depende:* `RTSK.024.1310.01`. *Espera:* jurídico — validação do procedimento de emenda. [registro](../registro/README.md)
 
 ### Etapa 1.5 — Testes
 

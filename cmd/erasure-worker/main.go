@@ -17,7 +17,7 @@
 // `lgpd.erasure_completed.v1` after the final commit so downstream modules
 // (LedgerOS, ComplOS) can apply equivalent erasure to their own datasets.
 //
-// Full reference: docs/security/data-lifecycle/erasure-workflow.md.
+// Full reference: .base/docs/security/data-lifecycle/erasure-workflow.md.
 package main
 
 import (

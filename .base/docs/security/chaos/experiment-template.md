@@ -1,6 +1,6 @@
 # Chaos Experiment — CHAOS-NN — YYYY-MM-DD
 
-> Copy to `docs/security/chaos/runs/YYYY-Qn/CHAOS-NN-<short>.md` per experiment run.
+> Copy to `.base/docs/security/chaos/runs/YYYY-Qn/CHAOS-NN-<short>.md` per experiment run.
 
 ## Metadata
 
@@ -61,11 +61,11 @@
 
 ## Artefacts updated
 
-- [ ] `docs/security/dr-runbook.md`
-- [ ] `docs/security/incident-response.md`
-- [ ] `docs/operations/canary-runbook.md`
-- [ ] `docs/operations/sli-slo-definitions.md` (if SLO needs re-baseline)
-- [ ] `docs/security/iso27001-gap-tracker.md`
+- [ ] `.base/docs/security/dr-runbook.md`
+- [ ] `.base/docs/security/incident-response.md`
+- [ ] `.base/docs/operations/canary-runbook.md`
+- [ ] `.base/docs/operations/sli-slo-definitions.md` (if SLO needs re-baseline)
+- [ ] `.base/docs/security/iso27001-gap-tracker.md`
 
 ## Sign-off
 

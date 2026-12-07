@@ -256,14 +256,14 @@ In production environments:
 - Even if enabled, the production Helm template ADDs `oauth2-proxy` in front of `/v1/admin/*` requiring the `exchangeos:admin` scope
 - The `exchangeos_app` runtime DB role has SELECT/INSERT/UPDATE/DELETE but the admin operator should bind a **separate** DB role (`exchangeos_admin_ro` for inspection, `exchangeos_admin_rw` for mutations) gated by RBAC
 
-See `docs/security/iso27001-controls-mapping.md` § 5.15 (access control) for the
+See `.base/docs/security/iso27001-controls-mapping.md` § 5.15 (access control) for the
 full production hardening requirements before enabling.
 
 ## Cross-references
 
-- [`scripts/smoke-crud.sh`](../../scripts/smoke-crud.sh) — count assertion smoke
-- [`tests/integration/admin_crud_test.go`](../../tests/integration/admin_crud_test.go) — round-trip
-- [`internal/adminapi/registry.go`](../../internal/adminapi/registry.go) — 30-table source of truth
-- [`internal/adminapi/handler.go`](../../internal/adminapi/handler.go) — CRUD impl
-- [`seeds/`](../../seeds/) — 14 SQL seed files
-- [`migrations/`](../../migrations/) — 9 CRDB migrations
+- [`scripts/smoke-crud.sh`](../../../scripts/smoke-crud.sh) — count assertion smoke
+- [`tests/integration/admin_crud_test.go`](../../../tests/integration/admin_crud_test.go) — round-trip
+- [`internal/adminapi/registry.go`](../../../internal/adminapi/registry.go) — 30-table source of truth
+- [`internal/adminapi/handler.go`](../../../internal/adminapi/handler.go) — CRUD impl
+- [`seeds/`](../../../seeds/) — 14 SQL seed files
+- [`migrations/`](../../../migrations/) — 9 CRDB migrations

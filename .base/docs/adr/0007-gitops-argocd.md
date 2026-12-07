@@ -46,7 +46,7 @@ Production deploys need:
 
 ### Mitigations
 
-- Operator onboarding covered in `docs/onboarding/README.md`
+- Operator onboarding covered in `.base/docs/onboarding/README.md`
 - ArgoCD itself deployed via Helm + GitOps from a bootstrap repo (not chicken-and-egg in this module)
 - RBAC denies most users `kubectl edit` capability on the `exchangeos` namespace
 

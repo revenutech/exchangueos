@@ -60,7 +60,7 @@ For each scenario:
 
 7. **Writeup (15 min):**
    - Fill `experiment-template.md` per scenario
-   - Save to `docs/security/chaos/runs/YYYY-Qn-CHAOS-NN.md`
+   - Save to `.base/docs/security/chaos/runs/YYYY-Qn-CHAOS-NN.md`
 
 ## Stop-the-day criteria
 
@@ -72,10 +72,10 @@ Halt the entire chaos day if any of:
 
 ## Outputs
 
-- `docs/security/chaos/runs/YYYY-Qn/` — one MD per scenario + summary
+- `.base/docs/security/chaos/runs/YYYY-Qn/` — one MD per scenario + summary
 - Action items in `.base/plans/00-governance/post-chaos-actions.md` with owners + ETA
 - Slack `#exchangeos` retro thread with TL;DR + dashboard links
-- Update `docs/security/iso27001-gap-tracker.md` if a resilience gap surfaced
+- Update `.base/docs/security/iso27001-gap-tracker.md` if a resilience gap surfaced
 
 ## Annual escalation
 
@@ -87,4 +87,4 @@ After 4 quarterly drills in staging, schedule a chaos day in **production canary
 
 ## Cite
 
-This runbook is referenced from `docs/security/dr-runbook.md` + `docs/security/incident-response.md` + the ISO 27001 controls mapping (control 5.30 ICT readiness for business continuity).
+This runbook is referenced from `.base/docs/security/dr-runbook.md` + `.base/docs/security/incident-response.md` + the ISO 27001 controls mapping (control 5.30 ICT readiness for business continuity).

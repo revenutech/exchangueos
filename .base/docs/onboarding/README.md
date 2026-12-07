@@ -40,7 +40,7 @@ task test:e2e        # 4 E2E scenarios against the local stack
 
 Goal: surface yourself in `git log`.
 
-1. Read [CLAUDE.md](../../CLAUDE.md) — project rules. Non-negotiables.
+1. Read [CLAUDE.md](../../../CLAUDE.md) — project rules. Non-negotiables.
 2. Pick a "good first issue" labelled PR — typically a missing test case or doc typo.
 3. Branch: `git checkout -b yourname/first-pr`
 4. Make change → `task hooks:pre-commit` will run (HARD enforcement; see ADR 0004).
@@ -59,7 +59,7 @@ Spend 30 min in each section:
 | `.base/plans/` | Master plan, 26 milestones (all delivered), CHANGELOG | `.base/plans/index.md` |
 | `.base/aasc/ontology/core/` | 9 OWL 2 DL ontologies | `trade.ttl` |
 | `.base/flows/` | 8 Mermaid sequence diagrams | `trade/RFLW.024.001.01.md` |
-| `.base/erds/` | 5 Mermaid erDiagram + sync rule | `erd-trade-domain.md` |
+| `.base/dictionary/` | 5 Mermaid erDiagram + sync rule | `erd-trade-domain.md` |
 | `.base/plans/01-architecture/patterns/` | 6 pattern catalogs (27 docs) | `README.md` |
 | `cmd/` | 7 binaries (api/worker/migrator/cls-cycle/eod/mq-bridge/cred-rotator) | `cmd/api/main.go` |
 | `modules/` | 14 bounded contexts × {domain, application, infrastructure, api} | `modules/trade/` (canonical template) |
@@ -67,10 +67,10 @@ Spend 30 min in each section:
 | `internal/` | Cross-cutting: config, container, db, eventbus, telemetry | `internal/container/container.go` |
 | `migrations/` | 9 numbered SQL pairs | `migrations/README.md` |
 | `deploy/` | Helm + Terraform + Argo Rollouts + cert-manager + Kafka topics | `deploy/helm/exchangeos/Chart.yaml` |
-| `docs/operations/` | Runbooks: go-live, canary, performance, CRDB hub PR | `docs/operations/runbook-index.md` |
-| `docs/security/` | ISO 27001 mapping + threat model + SoD + IR + DR | `docs/security/iso27001-controls-mapping.md` |
-| `docs/integrations/` | Sibling module contracts | `docs/integrations/README.md` |
-| `docs/adr/` | Architecture Decision Records (8+) | `docs/adr/README.md` |
+| `.base/docs/operations/` | Runbooks: go-live, canary, performance, CRDB hub PR | `.base/docs/operations/runbook-index.md` |
+| `.base/docs/security/` | ISO 27001 mapping + threat model + SoD + IR + DR | `.base/docs/security/iso27001-controls-mapping.md` |
+| `.base/docs/integrations/` | Sibling module contracts | `.base/docs/integrations/README.md` |
+| `.base/docs/adr/` | Architecture Decision Records (8+) | `.base/docs/adr/README.md` |
 
 ## Day 30 — own a bounded context
 
@@ -87,9 +87,9 @@ Goal: be able to make changes to any BC without supervision.
 Goal: drive design decisions + on-call duty.
 
 - [ ] First on-call rotation week (shadowed first time, solo after)
-- [ ] Run one tabletop drill as IC (see `docs/security/drills/template.md`)
+- [ ] Run one tabletop drill as IC (see `.base/docs/security/drills/template.md`)
 - [ ] Author one ADR (any decision worth recording)
-- [ ] Lead one production canary deploy (`task canary:*` + `docs/operations/canary-runbook.md`)
+- [ ] Lead one production canary deploy (`task canary:*` + `.base/docs/operations/canary-runbook.md`)
 
 ## Key conventions (cited from CLAUDE.md)
 
@@ -107,7 +107,7 @@ Goal: drive design decisions + on-call duty.
 | "How do I do X?" | Slack `#exchangeos` |
 | "Is X broken?" | Slack `#exchangeos-incidents` (read-only unless escalating) |
 | "Should we do X?" | Open an ADR draft PR; tag for review |
-| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `docs/adr/` |
+| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `.base/docs/adr/` |
 
 ## What "good" looks like
 

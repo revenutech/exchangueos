@@ -6,7 +6,7 @@ synchronised with `migrations/*.sql` and `.base/aasc/ontology/core/*.ttl`.
 ## Layout
 
 ```
-.base/erds/
+.base/dictionary/
 ├── README.md
 ├── domain/
 │   ├── erd-trade-domain.md            ✅ representative

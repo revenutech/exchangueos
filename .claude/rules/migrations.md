@@ -21,5 +21,5 @@ glob: "migrations/*.sql"
 - Toda tabela exceto refdata: `tenant_id UUID NOT NULL`
 
 ## Sync with ERDs
-- Update `.base/erds/sql/NN-<bc>-ddl.sql` em paralelo
-- Update Mermaid ERD em `.base/erds/domain/erd-<bc>-domain.md`
+- Update `.base/dictionary/sql/NN-<bc>-ddl.sql` em paralelo
+- Update Mermaid ERD em `.base/dictionary/domain/erd-<bc>-domain.md`

@@ -12,7 +12,7 @@
 | `actor-model.md` | TODO | Entity Relationship & Actor Model (CLS Bank + Settlement Members + CFETS + Counterparties) — §2.2 monolitico |
 | `folder-structure.md` | TODO | Estrutura de pastas (padrao PaymentOS/AuthorityOS) — §3 monolitico |
 | `flows-suite.md` | TODO | Flows Suite Master Index — `.base/flows/` (85 flows RFLW.024.NNN.NN) — §12 monolitico |
-| `erds-suite.md` | TODO | ERDs Suite Master Index — `.base/erds/` (23 ERDs + 16 SQL DDL) — §13 monolitico |
+| `erds-suite.md` | TODO | ERDs Suite Master Index — `.base/dictionary/` (23 ERDs + 16 SQL DDL) — §13 monolitico |
 | `legacy-swift-mt-bridge.md` | TODO | Legacy SWIFT MT Bridge (MT300/MT304/MT202) — §2.4 monolitico |
 | `ddd-implementation-plan.md` | TODO | DDD implementation per BC |
 | `context-map.md` | TODO | Bounded Context Map (14 BCs) |

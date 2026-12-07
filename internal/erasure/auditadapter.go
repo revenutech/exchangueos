@@ -28,7 +28,7 @@ const (
 )
 
 // PgxAudit implements AuditEmitter against a pgxpool.Pool. Operator tenant
-// owns the audit trail and the outbox event — see docs/security/data-
+// owns the audit trail and the outbox event — see .base/docs/security/data-
 // lifecycle/erasure-workflow.md Stage 3 for the rationale.
 type PgxAudit struct {
 	pool           *pgxpool.Pool

@@ -41,8 +41,8 @@ Implementar 4 providers por trás de uma interface comum `SanctionsProvider` + c
 
 ### Etapa 1.5 — Documentação + ameaça
 
-- **1.13** `RTSK.024.1213.01` ✏️ Documentar vendor + URL + método de auth por lista. *Aceite:* `docs/security/sanctions-sources.md` com 4 seções e credencial em Vault path. *Entrega:* `docs/security/sanctions-sources.md`. *Escopo:* `docs/security/`. *Depende:* `RTSK.024.1203.01`, `RTSK.024.1204.01`, `RTSK.024.1205.01`, `RTSK.024.1206.01`. *Espera:* dono — definição de contratos com vendors. [registro](../registro/README.md)
-- **1.14** `RTSK.024.1214.01` ✏️ STRIDE: adicionar ameaça de list-poisoning + verificação (fontes assinadas). *Aceite:* modelo atualizado com mitigação (checksum ou signature verify). *Entrega:* `docs/security/threat-model.md`. *Escopo:* `docs/security/`. *Depende:* `RTSK.024.1213.01`. *Espera:* dono — definição de signatário confiável. [registro](../registro/README.md)
+- **1.13** `RTSK.024.1213.01` ✏️ Documentar vendor + URL + método de auth por lista. *Aceite:* `.base/docs/security/sanctions-sources.md` com 4 seções e credencial em Vault path. *Entrega:* `.base/docs/security/sanctions-sources.md`. *Escopo:* `.base/docs/security/`. *Depende:* `RTSK.024.1203.01`, `RTSK.024.1204.01`, `RTSK.024.1205.01`, `RTSK.024.1206.01`. *Espera:* dono — definição de contratos com vendors. [registro](../registro/README.md)
+- **1.14** `RTSK.024.1214.01` ✏️ STRIDE: adicionar ameaça de list-poisoning + verificação (fontes assinadas). *Aceite:* modelo atualizado com mitigação (checksum ou signature verify). *Entrega:* `.base/docs/security/threat-model.md`. *Escopo:* `.base/docs/security/`. *Depende:* `RTSK.024.1213.01`. *Espera:* dono — definição de signatário confiável. [registro](../registro/README.md)
 - **1.15** `RTSK.024.1215.01` ✏️ Integração com fixtures sintéticas no formato oficial, nomes inventados. *Aceite:* 4 providers parseiam a fixture e Match acha entrada conhecida. *Entrega:* `tests/integration/sanctions_test.go`. *Escopo:* `tests/integration/`. *Depende:* `RTSK.024.1203.01`, `RTSK.024.1204.01`, `RTSK.024.1205.01`, `RTSK.024.1206.01`, `RTSK.024.1212.01`. *Espera:* gate — testes sem banco. [registro](../registro/README.md)
 - **1.16** `RTSK.024.1218.01` ✅ `GoString()` e JSON redigido no `MatchQuery`. *Aceite:* `%#v` e `json.Marshal` não imprimem o Name; teste com controle negativo. *Entrega:* `pkg/sanctions/provider.go` + teste. *Escopo:* `pkg/sanctions/`. [registro](../registro/ms-024d/2026-11-21-gostring-provada-8850.md)
 - **1.17** `RTSK.024.1219.01` ✅ Zera os 46 achados novos do golangci-lint (ratchet) no código da MS-024d, sem mudar comportamento (dono, 21/11). *Aceite:* lint 0; testes verdes; revisão IdentityOS (pii); `mudanca` (N1) e `run.sh` verdes. *Entrega:* ramo. *Escopo:* `pkg/sanctions/`, `cmd/sanctions-refresher/`. [registro](../registro/ms-024d/2026-11-21-lint-ratchet-provada-70cb.md)
@@ -63,7 +63,7 @@ Implementar 4 providers por trás de uma interface comum `SanctionsProvider` + c
 
 ## Referências
 
-- `docs/integrations/complos.md` — substituição eventual por ComplOS
+- `.base/docs/integrations/complos.md` — substituição eventual por ComplOS
 - `modules/compliance/domain/screening.go` — RN_FX_039 SISCOAF COS
 - ISO 27001 controle 5.7 (threat intelligence)
 - BACEN Circ 3.978 (CCS PLD-FT)

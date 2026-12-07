@@ -61,7 +61,7 @@ jobs:
           BASELINE=.bench/$(echo "${{ matrix.pkg }}" | tr './' '_').baseline.txt
           benchstat "${BASELINE}" "${CURRENT}" | tee .bench/diff.txt
           # Warn-only — don't fail the build on small regressions.
-          # Threshold tuning lives in docs/operations/performance-baseline.md.
+          # Threshold tuning lives in .base/docs/operations/performance-baseline.md.
 
       - name: promote current → baseline (on success)
         run: |

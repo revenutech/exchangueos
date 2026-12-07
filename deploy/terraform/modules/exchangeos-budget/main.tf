@@ -3,7 +3,7 @@
 // Creates 3 budgets per environment with progressive alert thresholds (50/80/100%).
 // Alerts route via Pub/Sub → Cloud Function → Slack #exchangeos-finops channel.
 // Cost-allocation labels (module=exchangeos + env + bc) are enforced via Helm
-// values + Terraform module conventions — see docs/operations/cost-allocation.md.
+// values + Terraform module conventions — see .base/docs/operations/cost-allocation.md.
 
 terraform {
   required_providers {

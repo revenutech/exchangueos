@@ -38,11 +38,11 @@ Each module registers under `cockroachdb/modules/<name>/` (cross-repo) with:
 
 - **Blast radius** — a CRDB cluster issue takes down all 13+ modules at once
 - **Schema-change coordination** — large schema changes across multiple modules need careful sequencing
-- **Cross-repo PR friction** — every new module must land a PR in the `cockroachdb` repo before its production deploy (see `docs/operations/crdb-hub-tls-pr.md`)
+- **Cross-repo PR friction** — every new module must land a PR in the `cockroachdb` repo before its production deploy (see `.base/docs/operations/crdb-hub-tls-pr.md`)
 
 ### Mitigations
 
-- **Blast radius** addressed by multi-region replication + 5-min RPO target (see `docs/security/dr-runbook.md`)
+- **Blast radius** addressed by multi-region replication + 5-min RPO target (see `.base/docs/security/dr-runbook.md`)
 - **Schema changes** queued through DBA team + per-module migration runners (ExchangeOS = `cmd/migrator`)
 - **PR friction** addressed by the spec doc making the cross-repo PR routine
 

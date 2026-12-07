@@ -110,7 +110,7 @@ work in `.base/plans/00-governance/lgpd-backlog.md`).
 ## Cross-references
 
 - ISO 27001 controls: 5.34 (privacy + PII protection), 8.10 (deletion), 8.11 (masking), 8.12 (DLP)
-- `docs/security/iso27001-controls-mapping.md`
-- `docs/security/incident-response.md` § PII breach scenario (S-3)
-- `docs/security/dr-runbook.md` § restore-from-archive
-- `docs/operations/cost-allocation.md` (archive bucket cost)
+- `.base/docs/security/iso27001-controls-mapping.md`
+- `.base/docs/security/incident-response.md` § PII breach scenario (S-3)
+- `.base/docs/security/dr-runbook.md` § restore-from-archive
+- `.base/docs/operations/cost-allocation.md` (archive bucket cost)

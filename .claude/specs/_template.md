@@ -49,4 +49,4 @@ func TestXxx_ValidationErrors(t *testing.T) { ... }
 - Patterns: FX-DDD-NNN, FX-EDA-NNN
 - Ontology: .base/aasc/ontology/core/<bc>.ttl
 - Flows: RFLW.024.NNN.NN
-- ERDs: .base/erds/domain/erd-<bc>-domain.md
+- ERDs: .base/dictionary/domain/erd-<bc>-domain.md

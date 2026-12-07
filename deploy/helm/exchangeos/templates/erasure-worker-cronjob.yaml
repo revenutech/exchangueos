@@ -11,7 +11,7 @@
 #         --plan /etc/erasure-plan/plan.json --execute
 #
 # Plan + approvals are mounted from a per-request Secret (created by DPO ops
-# during Stage 3 of docs/security/data-lifecycle/erasure-workflow.md).
+# during Stage 3 of .base/docs/security/data-lifecycle/erasure-workflow.md).
 {{- $binaryName := "erasure-worker" -}}
 apiVersion: batch/v1
 kind: CronJob

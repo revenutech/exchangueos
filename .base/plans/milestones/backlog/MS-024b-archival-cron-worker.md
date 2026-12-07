@@ -7,7 +7,7 @@
 
 ## Por quê
 
-`docs/security/data-lifecycle/archival-cron.md` especifica `cmd/archiver` (02:00 SP nightly) + tabela `archive_policy` + escrita em GCS Coldline com manifesto SHA256, mas sem código. Até construir, o CRDB retém tudo para sempre.
+`.base/docs/security/data-lifecycle/archival-cron.md` especifica `cmd/archiver` (02:00 SP nightly) + tabela `archive_policy` + escrita em GCS Coldline com manifesto SHA256, mas sem código. Até construir, o CRDB retém tudo para sempre.
 
 ## Descrição
 
@@ -57,7 +57,7 @@ Implementar `cmd/archiver/main.go` como CronJob Kubernetes que envelhece linhas 
 
 ## Referências
 
-- `docs/security/data-lifecycle/archival-cron.md` — especificação original
-- `docs/security/data-lifecycle/README.md` — cronograma de retenção por tabela
-- `docs/operations/cost-allocation.md` — rotulagem do bucket GCS
+- `.base/docs/security/data-lifecycle/archival-cron.md` — especificação original
+- `.base/docs/security/data-lifecycle/README.md` — cronograma de retenção por tabela
+- `.base/docs/operations/cost-allocation.md` — rotulagem do bucket GCS
 - ISO 27001 controles 8.10, 8.13

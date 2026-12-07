@@ -7,7 +7,7 @@
 
 ## Por quê
 
-`cmd/cred-rotator/` tem esqueleto + catálogo de 14 secrets documentado em `docs/integrations/identityos.md`. O loop mensal real contra Vault (gerar `client_secret`, empurrar ao Vault, empurrar à IdentityOS/KeycloakOS, sinalizar pods para recarga via SIGHUP ou rolling restart, alertar em falha) não está implementado.
+`cmd/cred-rotator/` tem esqueleto + catálogo de 14 secrets documentado em `.base/docs/integrations/identityos.md`. O loop mensal real contra Vault (gerar `client_secret`, empurrar ao Vault, empurrar à IdentityOS/KeycloakOS, sinalizar pods para recarga via SIGHUP ou rolling restart, alertar em falha) não está implementado.
 
 ## Descrição
 
@@ -42,7 +42,7 @@ Construir o rotator real dirigido por cron que orquestra rotação mensal de `cl
 
 - **1.12** `RTSK.024.1112.01` ✏️ Helm CronJob `cred-rotator-cronjob.yaml` agendado mensal (dia 1, 03:00 UTC). *Aceite:* manifesto renderiza, agenda aplica. *Entrega:* `deploy/helm/exchangeos/templates/cred-rotator-cronjob.yaml`. *Escopo:* `deploy/helm/exchangeos/`. *Depende:* `RTSK.024.1103.01`. *Espera:* Baremetal — pipeline do Helm. [registro](../registro/README.md)
 - **1.13** `RTSK.024.1113.01` ✏️ Script `scripts/cred-rollback.sh <secret>` para rollback emergencial. *Aceite:* script restaura versão anterior em < 1 min. *Entrega:* `scripts/cred-rollback.sh`. *Escopo:* `scripts/`. *Depende:* `RTSK.024.1105.01`. *Espera:* sessão dona — implementação; revisor: IdentityOS (credencial M2M). [registro](../registro/README.md)
-- **1.14** `RTSK.024.1114.01` ✏️ Entrada de runbook cobrindo rollback emergencial. *Aceite:* runbook aponta para 1.13 e explica fluxo 4-eyes. *Entrega:* seção em `docs/operations/runbook-cred-rotator.md`. *Escopo:* `docs/operations/`. *Depende:* `RTSK.024.1113.01`. *Espera:* jurídico — revisão de procedimento emergencial. [registro](../registro/README.md)
+- **1.14** `RTSK.024.1114.01` ✏️ Entrada de runbook cobrindo rollback emergencial. *Aceite:* runbook aponta para 1.13 e explica fluxo 4-eyes. *Entrega:* seção em `.base/docs/operations/runbook-cred-rotator.md`. *Escopo:* `.base/docs/operations/`. *Depende:* `RTSK.024.1113.01`. *Espera:* jurídico — revisão de procedimento emergencial. [registro](../registro/README.md)
 
 ### Etapa 1.6 — Testes
 
@@ -58,6 +58,6 @@ Construir o rotator real dirigido por cron que orquestra rotação mensal de `cl
 
 ## Referências
 
-- `docs/integrations/identityos.md` — catálogo dos 14 secrets
-- `docs/security/iso27001-controls-mapping.md` controles 5.16, 5.17, 8.5
-- `docs/security/sod-matrix.md` — papel do ator de rotação automática
+- `.base/docs/integrations/identityos.md` — catálogo dos 14 secrets
+- `.base/docs/security/iso27001-controls-mapping.md` controles 5.16, 5.17, 8.5
+- `.base/docs/security/sod-matrix.md` — papel do ator de rotação automática

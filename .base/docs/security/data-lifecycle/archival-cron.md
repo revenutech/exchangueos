@@ -138,5 +138,5 @@ Drill writeup: `.audit-bundles/restore-drills/YYYY-Qn.md`.
 
 - `README.md` (data classification + retention schedule)
 - `erasure-workflow.md` (LGPD interaction with archival)
-- `docs/security/dr-runbook.md` § restore-from-archive
+- `.base/docs/security/dr-runbook.md` § restore-from-archive
 - ISO 27001 control 8.10 (information deletion) + 8.13 (information backup)

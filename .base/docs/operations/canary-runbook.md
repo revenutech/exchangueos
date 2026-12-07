@@ -70,10 +70,10 @@ strategy default).
 
 - Page: PagerDuty service `exchangeos-api-prod`
 - Slack: `#exchangeos-incidents`
-- DRI (rotating): see `docs/operations/oncall-rotation.md`
+- DRI (rotating): see `.base/docs/operations/oncall-rotation.md`
 
 ## Related
 
 - `deploy/k8s/argo-rollouts/api-rollout.yaml` — canary spec
-- `docs/security/incident-response.md` — IR playbook
-- `docs/security/dr-runbook.md` — regional failover
+- `.base/docs/security/incident-response.md` — IR playbook
+- `.base/docs/security/dr-runbook.md` — regional failover

@@ -69,7 +69,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 |-------|----------------|
 | Domain rules | `modules/<bc>/domain/specifications/` (50 RN_FX_*) |
 | Ontology | `.base/aasc/ontology/core/<bc>.ttl` (OWL 2 DL + SHACL) |
-| ERDs | `.base/erds/domain/erd-<bc>-domain.md` |
+| ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
 | Flows | `.base/flows/<subdomain>/RFLW.024.NNN.NN.md` (Mermaid) |
 | Patterns | `.base/plans/01-architecture/patterns/NNN-fx-<topic>-patterns.md` |
 | API contracts | `proto/exchangeos/v1/*.proto`, `api/openapi/exchangeos-v1.yaml`, `api/asyncapi/exchangeos-v1.yaml` |

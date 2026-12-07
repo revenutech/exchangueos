@@ -14,8 +14,8 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 ## Core Files & Paths
 
 - `migrations/000001_*.up.sql` + `*.down.sql`
-- `.base/erds/sql/01-14_*-ddl.sql` (per BC DDL)
-- `.base/erds/sql/exchangeos-ddl-cockroachdb.sql` (master)
+- `.base/dictionary/sql/01-14_*-ddl.sql` (per BC DDL)
+- `.base/dictionary/sql/exchangeos-ddl-cockroachdb.sql` (master)
 - `cmd/migrator/main.go` (golang-migrate)
 - `cockroachdb/modules/exchangeos/` (no shared hub repo)
 - `seeds/01-10_*.sql` (tenants, currency_pairs, calendars, SSI, etc)
@@ -38,7 +38,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 
 ## Workflows
 
-- Adicionar tabela: 1) ERD em .base/erds/, 2) migration up + down, 3) DDL standalone, 4) FK matrix update, 5) tests integration
+- Adicionar tabela: 1) ERD em .base/dictionary/, 2) migration up + down, 3) DDL standalone, 4) FK matrix update, 5) tests integration
 - CDC config: CREATE CHANGEFEED FOR TABLE → Kafka (Avro + Schema Registry + resolved 1s)
 - Migration policy: dev auto; staging auto; prod manual + 2 approvers
 

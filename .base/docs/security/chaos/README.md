@@ -4,7 +4,7 @@
 >
 > We don't trust resilience claims that haven't been exercised in production-like
 > environments. Each scenario below has a Litmus YAML manifest, a runbook, and
-> a quarterly drill cadence. Cross-referenced from `docs/security/dr-runbook.md`.
+> a quarterly drill cadence. Cross-referenced from `.base/docs/security/dr-runbook.md`.
 
 ## Principles
 

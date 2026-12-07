@@ -1,7 +1,7 @@
 # LGPD Erasure Request Audit Bundles
 
 > Evidence root for every LGPD Art. 18 IV right-to-erasure request handled
-> through [`docs/security/data-lifecycle/erasure-workflow.md`](../../docs/security/data-lifecycle/erasure-workflow.md).
+> through [`.base/docs/security/data-lifecycle/erasure-workflow.md`](../../.base/docs/security/data-lifecycle/erasure-workflow.md).
 > 7-year retention per regulatory baseline (Art. 19 + ISO 27001 control 5.34).
 
 ## Layout per request
@@ -72,8 +72,8 @@ completes and `completion-proof.json` is populated.
 
 ## Related
 
-- Workflow: [`docs/security/data-lifecycle/erasure-workflow.md`](../../docs/security/data-lifecycle/erasure-workflow.md)
+- Workflow: [`.base/docs/security/data-lifecycle/erasure-workflow.md`](../../.base/docs/security/data-lifecycle/erasure-workflow.md)
 - Executor: [`cmd/erasure-worker/main.go`](../../cmd/erasure-worker/main.go)
 - Plan schema: [`schemas/erasure-plan-v1.json`](../../schemas/erasure-plan-v1.json)
-- Runbook: [`docs/operations/runbook-index.md`](../../docs/operations/runbook-index.md)
+- Runbook: [`.base/docs/operations/runbook-index.md`](../../.base/docs/operations/runbook-index.md)
 - ISO 27001 controls: 5.34 (privacy), 8.10 (information deletion), 8.15 (logging)

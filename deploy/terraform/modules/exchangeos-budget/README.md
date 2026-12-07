@@ -18,7 +18,7 @@ GCP resource ExchangeOS creates **must** carry these labels via Terraform module
 defaults or Helm `commonLabels`. Without them, spend escapes the budget filter
 and we get blind-sided.
 
-See `docs/operations/cost-allocation.md` for the labeling policy.
+See `.base/docs/operations/cost-allocation.md` for the labeling policy.
 
 ## Usage
 
@@ -49,5 +49,5 @@ scope for this repo). Pub/Sub topic name is exposed via `pubsub_topic` output.
 
 ## Quarterly review
 
-See `docs/operations/cost-review-template.md` — one filled instance per quarter
+See `.base/docs/operations/cost-review-template.md` — one filled instance per quarter
 under `.audit-bundles/cost-reviews/`.

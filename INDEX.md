@@ -40,7 +40,7 @@
 | `k8s/` | Helm charts + Kustomize overlays + NetworkPolicies + OPA |
 | `infra/` | Terraform (GCP modules + environments) |
 | `scripts/` | Bash POSIX scripts + `scripts/win/` PowerShell mirror |
-| `docs/` | Markdown docs (onboarding, troubleshooting, runbooks) |
+| `.base/docs/` | Markdown docs (onboarding, troubleshooting, runbooks) |
 | `specs/` | Spec-Driven Development specs (feature contracts) |
 | `bin/` | Built binaries (gitignored) |
 | `certs/` | Symlink para `cockroachdb/modules/exchangeos/certs/` |
@@ -52,7 +52,7 @@
 | `.base/plans/` | 12 workstreams + 26 milestones + roadmap + versionamento SemVer |
 | `.base/aasc/ontology/` | 35 TTL v1.2.0 (core + bridges + shapes + compliance + domains) |
 | `.base/flows/` | 85 flows individuais RFLW.024.NNN.NN |
-| `.base/erds/` | 23 ERDs (14 BC + 5 cross-BC + 4 common) + 16 SQL DDL |
+| `.base/dictionary/` | 23 ERDs (14 BC + 5 cross-BC + 4 common) + 16 SQL DDL |
 | `.base/docs/` | Architecture docs auxiliares |
 
 ## .claude/ (Claude Code Configuration)

@@ -1,6 +1,6 @@
 # Tabletop Drill — <SCENARIO NAME> — <YYYY-Qn>
 
-> Copy this file to `docs/security/drills/YYYY-Qn-<short-scenario>.md` for each drill run.
+> Copy this file to `.base/docs/security/drills/YYYY-Qn-<short-scenario>.md` for each drill run.
 
 ## Metadata
 
@@ -53,10 +53,10 @@ Example: "At 14:32 UTC the api SLO dashboard shows http_5xx_rate climbing throug
 
 ## Updates to artefacts
 
-- [ ] `docs/security/incident-response.md` — add/update scenario steps
-- [ ] `docs/security/threat-model-stride.md` — add new threat row if surfaced
-- [ ] `docs/operations/canary-runbook.md` — refine mitigation steps
-- [ ] `docs/security/iso27001-gap-tracker.md` — update if a control gap exposed
+- [ ] `.base/docs/security/incident-response.md` — add/update scenario steps
+- [ ] `.base/docs/security/threat-model-stride.md` — add new threat row if surfaced
+- [ ] `.base/docs/operations/canary-runbook.md` — refine mitigation steps
+- [ ] `.base/docs/security/iso27001-gap-tracker.md` — update if a control gap exposed
 
 ## Sign-off
 

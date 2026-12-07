@@ -12,7 +12,7 @@ Target date: TBD (post-MS-023a..x delivery confirmation in production environmen
 
 ## ⬜ Infrastructure prerequisites
 
-- [x] Cross-repo PR prepared: `cockroachdb/modules/exchangeos/` — branch `feat/exchangeos-module` commit `b3d0689` (see `docs/operations/crdb-hub-tls-pr.md`). Awaiting cockroachdb remote configuration → push → review → merge.
+- [x] Cross-repo PR prepared: `cockroachdb/modules/exchangeos/` — branch `feat/exchangeos-module` commit `b3d0689` (see `.base/docs/operations/crdb-hub-tls-pr.md`). Awaiting cockroachdb remote configuration → push → review → merge.
 - [ ] CRDB production cluster bootstrapped + cert issued
 - [ ] Kafka cluster reachable from GKE Autopilot (cross-VPC peering or PSC)
 - [ ] GCP project provisioned: `revenu-platform-prod`
@@ -54,10 +54,10 @@ Target date: TBD (post-MS-023a..x delivery confirmation in production environmen
 - [ ] `Certificate/exchangeos-api-tls` reaches Ready state
 - [ ] All container images SLSA L3 attested + cosign-signed
 - [ ] `cosign verify` chain validated in deploy pipeline
-- [ ] ISO 27001 Annex A controls mapping reviewed (`docs/security/iso27001-controls-mapping.md`)
-- [ ] Threat model reviewed (`docs/security/threat-model-stride.md`)
-- [ ] Segregation of Duties matrix approved (`docs/security/sod-matrix.md`)
-- [ ] Incident Response playbook tabletop-tested (`docs/security/incident-response.md`)
+- [ ] ISO 27001 Annex A controls mapping reviewed (`.base/docs/security/iso27001-controls-mapping.md`)
+- [ ] Threat model reviewed (`.base/docs/security/threat-model-stride.md`)
+- [ ] Segregation of Duties matrix approved (`.base/docs/security/sod-matrix.md`)
+- [ ] Incident Response playbook tabletop-tested (`.base/docs/security/incident-response.md`)
 
 ## ⬜ GitOps
 
@@ -68,7 +68,7 @@ Target date: TBD (post-MS-023a..x delivery confirmation in production environmen
 
 ## ⬜ Canary deploy
 
-- [ ] Follow `docs/operations/canary-runbook.md` step-by-step
+- [ ] Follow `.base/docs/operations/canary-runbook.md` step-by-step
 - [ ] Sign off after T+24h observation period
 
 ## ⬜ Day 2 operations
@@ -76,7 +76,7 @@ Target date: TBD (post-MS-023a..x delivery confirmation in production environmen
 - [ ] On-call rotation populated
 - [ ] Runbooks linked from PagerDuty service
 - [ ] Cost monitoring dashboard (Grafana) reviewed
-- [ ] Backup + DR drill scheduled within 30 days (`docs/security/dr-runbook.md`)
+- [ ] Backup + DR drill scheduled within 30 days (`.base/docs/security/dr-runbook.md`)
 - [ ] First post-mortem template ready for unexpected incidents
 
 ## Sign-off

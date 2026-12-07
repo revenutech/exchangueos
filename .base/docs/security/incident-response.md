@@ -1,7 +1,7 @@
 # ExchangeOS Incident Response Playbook
 
 > ISO 27001 A.5.24..A.5.30 compliance evidence
-> On-call: see `docs/operations/oncall-rotation.md`
+> On-call: see `.base/docs/operations/oncall-rotation.md`
 > Communication channels: PagerDuty `exchangeos-api-prod` + Slack `#exchangeos-incidents`
 
 ## Severity classification
@@ -23,7 +23,7 @@
    - `dashboard.observability/d/exchangeos-api-slo` — error budget burn
 5. **Mitigation OR rollback decision** — within 5 min of assessment
    - **Mitigate:** scale up HPA, restart pods, adjust circuit breaker
-   - **Rollback:** `kubectl argo rollouts abort + undo exchangeos-api` (see `docs/operations/canary-runbook.md`)
+   - **Rollback:** `kubectl argo rollouts abort + undo exchangeos-api` (see `.base/docs/operations/canary-runbook.md`)
 6. **Stabilise** — confirm 5xx rate < 1% + p99 < 500ms via Grafana
 7. **Communicate** — status update every 15 min in incident channel; customer comms via marketing lead
 
@@ -43,8 +43,8 @@
 2. **Root cause analysis** — Five Whys + Ishikawa diagram for complex incidents
 3. **Action items** — assigned to owners with target dates
 4. **Public post-mortem** — for Sev1 customer-impacting, within 7 days
-5. **Update threat model** — `docs/security/threat-model-stride.md` if new threat surfaced
-6. **Update runbook** — `docs/operations/canary-runbook.md` if mitigation pattern changed
+5. **Update threat model** — `.base/docs/security/threat-model-stride.md` if new threat surfaced
+6. **Update runbook** — `.base/docs/operations/canary-runbook.md` if mitigation pattern changed
 
 ## Common scenarios
 
@@ -87,7 +87,7 @@
 
 - Quarterly drill scheduled by Security team
 - Scenarios rotated from S-1..S-5 + bespoke chaos scenarios
-- Drill notes filed in `docs/security/drills/YYYY-Qn.md`
+- Drill notes filed in `.base/docs/security/drills/YYYY-Qn.md`
 
 ## Contacts
 

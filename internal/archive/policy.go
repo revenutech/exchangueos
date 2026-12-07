@@ -1,5 +1,5 @@
 // Package archive ages CockroachDB rows out to GCS per the data-driven archive_policy table
-// (docs/security/data-lifecycle/archival-cron.md, MS-024b).
+// (.base/docs/security/data-lifecycle/archival-cron.md, MS-024b).
 //
 // This file is the policy loader and cache (MS-024b 1.2, RTSK.024.1002.01): migration 000010 seeds one policy per
 // table with an archival rule (24); operators may UPDATE them, and the cache picks the change up on its next

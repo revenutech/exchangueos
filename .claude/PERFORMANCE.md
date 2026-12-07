@@ -101,7 +101,7 @@ Use `@path/to/file` imports em CLAUDE.md para split de memory:
 ```markdown
 # CLAUDE.md
 
-@docs/quick-rules.md
+@.base/docs/quick-rules.md
 @.base/plans/index.md
 @.claude/context/glossary.md
 ```

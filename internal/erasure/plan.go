@@ -3,7 +3,7 @@
 // Plan parsing + validation. The executor (executor.go) consumes a Plan
 // and applies it transactionally per-table with audit emission.
 //
-// Reference workflow: docs/security/data-lifecycle/erasure-workflow.md.
+// Reference workflow: .base/docs/security/data-lifecycle/erasure-workflow.md.
 package erasure
 
 import (
