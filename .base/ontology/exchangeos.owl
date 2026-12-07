@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Template da ontologia de módulo (MS-003 3.1, RTSK.091.306.01; ADR-005; IRI da O10).
+
+  No repo, o arquivo chama-se `.base/ontology/<modulo>.owl` (DV 6734, Anexo U § 11 do ledgeros:RPLN.050.001.01),
+  com <modulo> = nome do repo sem `-revenu`
+  (o mesmo nome do indivíduo core:Modulo e do RvModulo). Troque exchangeos pelo nome do módulo; quem gera do
+  código é `extract/ontologia/gera.py` (cognee-revenu), que também preenche o bloco __INDIVIDUOS__.
+
+  Regras do padrão:
+  - RDF/XML, único formato que o Cognee lê; um resolver por chamada, por isso tudo se funde depois em
+    build/revenu-core-merged.owl (MS-003 3.4);
+  - importa revenu-core (owl:imports) e não copia classe dele: usa core:EstadoDoAgregado, core:transitaPara…;
+  - o Cognee só lê owl:Class, rdf:type, rdfs:subClassOf e owl:ObjectProperty, e casa uma Entity com um
+    indivíduo pelo nome local do IRI em minúsculas: o nome local de cada indivíduo é único no módulo
+    (<Tipo>_<VALOR>), e o rótulo guarda o valor como está no código;
+  - um termo que é campo de dados liga-se ao RDIC do dicionário por skos:exactMatch (README desta pasta).
+-->
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:core="https://ontology.revenu.com.br/core/"
+>
+  <owl:Ontology rdf:about="https://ontology.revenu.com.br/exchangeos/">
+    <owl:imports rdf:resource="https://ontology.revenu.com.br/core/"/>
+    <owl:versionInfo>0.1.0</owl:versionInfo>
+    <dcterms:title xml:lang="pt">Ontologia do módulo exchangeos</dcterms:title>
+    <dcterms:source>wt-canon@e38cfe6 (e38cfe6): modules/admin/domain/doc.go, modules/admin/domain/eod.go, modules/admin/domain/errors.go, modules/admin/domain/event.go, modules/admin/domain/reconstitute.go, modules/cfets_capture/domain/capture.go, modules/cfets_capture/domain/doc.go, modules/cfets_capture/domain/errors.go, modules/cfets_capture/domain/events.go, modules/cfets_capture/domain/reconstitute.go, modules/cfets_confirmation/domain/confirmation.go, modules/cfets_confirmation/domain/doc.go, modules/cfets_confirmation/domain/errors.go, modules/cfets_confirmation/domain/events.go, modules/cfets_confirmation/domain/reconstitute.go, modules/cls_settlement/domain/cycle.go, modules/cls_settlement/domain/doc.go, modules/cls_settlement/domain/errors.go, modules/cls_settlement/domain/events.go, modules/cls_settlement/domain/reconstitute.go, modules/compliance/domain/bacen_report.go, modules/compliance/domain/classification.go, modules/compliance/domain/cos_case.go, modules/compliance/domain/doc.go, modules/compliance/domain/errors.go, modules/compliance/domain/iof.go, modules/compliance/domain/reconstitute.go, modules/compliance/domain/screening.go, modules/netreport/domain/doc.go, modules/netreport/domain/errors.go, modules/netreport/domain/netreport.go, modules/netreport/domain/reconstitute.go, modules/payin/domain/doc.go, modules/payin/domain/errors.go, modules/payin/domain/events.go, modules/payin/domain/payin.go, modules/payin/domain/reconstitute.go, modules/position/domain/doc.go, modules/position/domain/errors.go, modules/position/domain/position.go, modules/position/domain/reconstitute.go, modules/quote/domain/doc.go, modules/quote/domain/errors.go, modules/quote/domain/events.go, modules/quote/domain/quote.go, modules/quote/domain/reconstitute.go, modules/quote/domain/rfq.go, modules/refdata/domain/bic.go, modules/refdata/domain/calendar.go, modules/refdata/domain/currency.go, modules/refdata/domain/doc.go, modules/refdata/domain/errors.go, modules/refdata/domain/reconstitute.go, modules/refdata/domain/spot_rate.go, modules/refdata/domain/ssi.go, modules/risk/domain/doc.go, modules/risk/domain/errors.go, modules/risk/domain/limit.go, modules/risk/domain/reconstitute.go, modules/trade/domain/doc.go, modules/trade/domain/errors.go, modules/trade/domain/events.go, modules/trade/domain/fxtrade.go, modules/trade/domain/input.go, modules/trade/domain/reconstitute.go; extract/ontologia/gera.py</dcterms:source>
+    <rdfs:comment xml:lang="pt">Camada de módulo do padrão revenu-core (ADR-005, MS-003 3.1). IRI base O10: https://ontology.revenu.com.br/exchangeos/.</rdfs:comment>
+  </owl:Ontology>
+  <!-- o próprio módulo: o mesmo indivíduo do revenu-core (no merge é duplicado exato e conta uma vez) -->
+  <core:Modulo rdf:about="https://ontology.revenu.com.br/core/modulo/exchangeos">
+    <rdfs:label>exchangeos</rdfs:label>
+  </core:Modulo>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/EODStatus">
+    <rdfs:label>EODStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `EODStatus` (4 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EODStatus_PENDING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EODStatus"/>
+    <rdfs:label>PENDING</rdfs:label>
+    <skos:notation>EODPending</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EODStatus_RUNNING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EODStatus"/>
+    <rdfs:label>RUNNING</rdfs:label>
+    <skos:notation>EODRunning</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EODStatus_COMPLETED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EODStatus"/>
+    <rdfs:label>COMPLETED</rdfs:label>
+    <skos:notation>EODCompleted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EODStatus_FAILED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EODStatus"/>
+    <rdfs:label>FAILED</rdfs:label>
+    <skos:notation>EODFailed</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode">
+    <rdfs:label>EventCode</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `EventCode` (8 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_STARTUP">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>STARTUP</rdfs:label>
+    <skos:notation>EventStartup</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_SHUTDOWN">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>SHUTDOWN</rdfs:label>
+    <skos:notation>EventShutdown</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_DEGRADED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>DEGRADED</rdfs:label>
+    <skos:notation>EventDegraded</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_RECOVERED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>RECOVERED</rdfs:label>
+    <skos:notation>EventRecovered</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_CYCLE_OPEN">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>CYCLE_OPEN</rdfs:label>
+    <skos:notation>EventCycleOpen</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_CYCLE_CLOSE">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>CYCLE_CLOSE</rdfs:label>
+    <skos:notation>EventCycleClose</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_EOD_STARTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>EOD_STARTED</rdfs:label>
+    <skos:notation>EventEODStarted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/EventCode_EOD_COMPLETED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/EventCode"/>
+    <rdfs:label>EOD_COMPLETED</rdfs:label>
+    <skos:notation>EventEODCompleted</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus">
+    <rdfs:label>CaptureStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `CaptureStatus` (5 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus_DRAFT">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CaptureStatus"/>
+    <rdfs:label>DRAFT</rdfs:label>
+    <skos:notation>StatusDraft</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus_SUBMITTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CaptureStatus"/>
+    <rdfs:label>SUBMITTED</rdfs:label>
+    <skos:notation>StatusSubmitted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus_ACK">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CaptureStatus"/>
+    <rdfs:label>ACK</rdfs:label>
+    <skos:notation>StatusAck</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CaptureStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>StatusRejected</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CaptureStatus_NOTIFIED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CaptureStatus"/>
+    <rdfs:label>NOTIFIED</rdfs:label>
+    <skos:notation>StatusNotified</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus">
+    <rdfs:label>ConfirmationStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `ConfirmationStatus` (4 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus_CONFIRMING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus"/>
+    <rdfs:label>CONFIRMING</rdfs:label>
+    <skos:notation>StatusConfirming</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus_CONFIRMED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus"/>
+    <rdfs:label>CONFIRMED</rdfs:label>
+    <skos:notation>StatusConfirmed</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus_UNPAIRED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus"/>
+    <rdfs:label>UNPAIRED</rdfs:label>
+    <skos:notation>StatusUnpaired</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ConfirmationStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>StatusRejected</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus">
+    <rdfs:label>CycleStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `CycleStatus` (5 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus_OPEN">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CycleStatus"/>
+    <rdfs:label>OPEN</rdfs:label>
+    <skos:notation>StatusOpen</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus_PAY_IN_WINDOW">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CycleStatus"/>
+    <rdfs:label>PAY_IN_WINDOW</rdfs:label>
+    <skos:notation>StatusPayInWindow</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus_SETTLING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CycleStatus"/>
+    <rdfs:label>SETTLING</rdfs:label>
+    <skos:notation>StatusSettling</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus_CLOSED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CycleStatus"/>
+    <rdfs:label>CLOSED</rdfs:label>
+    <skos:notation>StatusClosed</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/CycleStatus_FAILED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/CycleStatus"/>
+    <rdfs:label>FAILED</rdfs:label>
+    <skos:notation>StatusFailed</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/ReportStatus">
+    <rdfs:label>ReportStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `ReportStatus` (4 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportStatus_PENDING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportStatus"/>
+    <rdfs:label>PENDING</rdfs:label>
+    <skos:notation>StatusPending</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportStatus_SUBMITTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportStatus"/>
+    <rdfs:label>SUBMITTED</rdfs:label>
+    <skos:notation>StatusSubmitted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportStatus_ACCEPTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportStatus"/>
+    <rdfs:label>ACCEPTED</rdfs:label>
+    <skos:notation>StatusAccepted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>StatusRejected</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/ReportType">
+    <rdfs:label>ReportType</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `ReportType` (3 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportType_SISBACEN">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportType"/>
+    <rdfs:label>SISBACEN</rdfs:label>
+    <skos:notation>ReportSISBACEN</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportType_BCB-CCS">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportType"/>
+    <rdfs:label>BCB-CCS</rdfs:label>
+    <skos:notation>ReportCCS</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ReportType_BCB-CAMBIO">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ReportType"/>
+    <rdfs:label>BCB-CAMBIO</rdfs:label>
+    <skos:notation>ReportCambio</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/Nature">
+    <rdfs:label>Nature</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `Nature` (3 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/Nature_REMESSA">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/Nature"/>
+    <rdfs:label>REMESSA</rdfs:label>
+    <skos:notation>NatureRemessa</skos:notation>
+    <rdfs:comment xml:lang="pt">outflow (BRL → foreign CCY)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/Nature_INGRESSO">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/Nature"/>
+    <rdfs:label>INGRESSO</rdfs:label>
+    <skos:notation>NatureIngresso</skos:notation>
+    <rdfs:comment xml:lang="pt">inflow (foreign CCY → BRL)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/Nature_CONVERSAO">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/Nature"/>
+    <rdfs:label>CONVERSAO</rdfs:label>
+    <skos:notation>NatureConversao</skos:notation>
+    <rdfs:comment xml:lang="pt">FX between two foreign CCYs</rdfs:comment>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus">
+    <rdfs:label>COSStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `COSStatus` (6 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_DRAFT">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>DRAFT</rdfs:label>
+    <skos:notation>COSDraft</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_UNDER_REVIEW">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>UNDER_REVIEW</rdfs:label>
+    <skos:notation>COSUnderReview</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_APPROVED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>APPROVED</rdfs:label>
+    <skos:notation>COSApproved</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_SUBMITTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>SUBMITTED</rdfs:label>
+    <skos:notation>COSSubmitted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_ACCEPTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>ACCEPTED</rdfs:label>
+    <skos:notation>COSAccepted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/COSStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/COSStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>COSRejected</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/RiskLevel">
+    <rdfs:label>RiskLevel</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `RiskLevel` (3 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RiskLevel_LOW">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RiskLevel"/>
+    <rdfs:label>LOW</rdfs:label>
+    <skos:notation>RiskLow</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RiskLevel_MEDIUM">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RiskLevel"/>
+    <rdfs:label>MEDIUM</rdfs:label>
+    <skos:notation>RiskMedium</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RiskLevel_HIGH">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RiskLevel"/>
+    <rdfs:label>HIGH</rdfs:label>
+    <skos:notation>RiskHigh</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/PayInStatus">
+    <rdfs:label>PayInStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `PayInStatus` (4 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/PayInStatus_PENDING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/PayInStatus"/>
+    <rdfs:label>PENDING</rdfs:label>
+    <skos:notation>StatusPending</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/PayInStatus_SUBMITTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/PayInStatus"/>
+    <rdfs:label>SUBMITTED</rdfs:label>
+    <skos:notation>StatusSubmitted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/PayInStatus_CONFIRMED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/PayInStatus"/>
+    <rdfs:label>CONFIRMED</rdfs:label>
+    <skos:notation>StatusConfirmed</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/PayInStatus_FAILED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/PayInStatus"/>
+    <rdfs:label>FAILED</rdfs:label>
+    <skos:notation>StatusFailed</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/DeadlineBand">
+    <rdfs:label>DeadlineBand</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `DeadlineBand` (3 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/DeadlineBand_PIN1">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/DeadlineBand"/>
+    <rdfs:label>PIN1</rdfs:label>
+    <skos:notation>BandPIN1</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/DeadlineBand_PIN2">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/DeadlineBand"/>
+    <rdfs:label>PIN2</rdfs:label>
+    <skos:notation>BandPIN2</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/DeadlineBand_PIN3">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/DeadlineBand"/>
+    <rdfs:label>PIN3</rdfs:label>
+    <skos:notation>BandPIN3</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide">
+    <rdfs:label>ModulesPositionDomainSide</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `domain.Side` (2 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide_BUY">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide"/>
+    <rdfs:label>BUY</rdfs:label>
+    <skos:notation>SideBuy</skos:notation>
+    <rdfs:comment xml:lang="pt">increases long</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide_SELL">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide"/>
+    <rdfs:label>SELL</rdfs:label>
+    <skos:notation>SideSell</skos:notation>
+    <rdfs:comment xml:lang="pt">increases short</rdfs:comment>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide">
+    <rdfs:label>ModulesQuoteDomainSide</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `domain.Side` (2 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide_BUY">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide"/>
+    <rdfs:label>BUY</rdfs:label>
+    <skos:notation>SideBuy</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide_SELL">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide"/>
+    <rdfs:label>SELL</rdfs:label>
+    <skos:notation>SideSell</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus">
+    <rdfs:label>RFQStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `RFQStatus` (5 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus_REQUESTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RFQStatus"/>
+    <rdfs:label>REQUESTED</rdfs:label>
+    <skos:notation>RFQRequested</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus_QUOTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RFQStatus"/>
+    <rdfs:label>QUOTED</rdfs:label>
+    <skos:notation>RFQQuoted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus_ACCEPTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RFQStatus"/>
+    <rdfs:label>ACCEPTED</rdfs:label>
+    <skos:notation>RFQAccepted</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RFQStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>RFQRejected</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/RFQStatus_EXPIRED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/RFQStatus"/>
+    <rdfs:label>EXPIRED</rdfs:label>
+    <skos:notation>RFQExpired</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType">
+    <rdfs:label>LimitType</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `LimitType` (5 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType_COUNTERPARTY">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/LimitType"/>
+    <rdfs:label>COUNTERPARTY</rdfs:label>
+    <skos:notation>LimitCounterparty</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType_CURRENCY">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/LimitType"/>
+    <rdfs:label>CURRENCY</rdfs:label>
+    <skos:notation>LimitCurrency</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType_TENOR">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/LimitType"/>
+    <rdfs:label>TENOR</rdfs:label>
+    <skos:notation>LimitTenor</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType_DV01">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/LimitType"/>
+    <rdfs:label>DV01</rdfs:label>
+    <skos:notation>LimitDV01</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/LimitType_VAR">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/LimitType"/>
+    <rdfs:label>VAR</rdfs:label>
+    <skos:notation>LimitVaR</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/TradeType">
+    <rdfs:label>TradeType</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `TradeType` (4 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeType_SPOT">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeType"/>
+    <rdfs:label>SPOT</rdfs:label>
+    <skos:notation>TradeTypeSpot</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeType_FORWARD">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeType"/>
+    <rdfs:label>FORWARD</rdfs:label>
+    <skos:notation>TradeTypeForward</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeType_NDF">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeType"/>
+    <rdfs:label>NDF</rdfs:label>
+    <skos:notation>TradeTypeNDF</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeType_SWAP">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeType"/>
+    <rdfs:label>SWAP</rdfs:label>
+    <skos:notation>TradeTypeSwap</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus">
+    <rdfs:label>TradeStatus</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://ontology.revenu.com.br/core/EstadoDoAgregado"/>
+    <rdfs:comment xml:lang="pt">Enumeração Go `TradeStatus` (6 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_PENDING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>PENDING</rdfs:label>
+    <skos:notation>StatusPending</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_CONFIRMED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>CONFIRMED</rdfs:label>
+    <skos:notation>StatusConfirmed</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_SETTLING">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>SETTLING</rdfs:label>
+    <skos:notation>StatusSettling</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_SETTLED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>SETTLED</rdfs:label>
+    <skos:notation>StatusSettled</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_CANCELLED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>CANCELLED</rdfs:label>
+    <skos:notation>StatusCancelled</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/TradeStatus_REJECTED">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/TradeStatus"/>
+    <rdfs:label>REJECTED</rdfs:label>
+    <skos:notation>StatusRejected</skos:notation>
+  </rdf:Description>
+  <owl:Class rdf:about="https://ontology.revenu.com.br/exchangeos/SettlementVenue">
+    <rdfs:label>SettlementVenue</rdfs:label>
+    <rdfs:comment xml:lang="pt">Enumeração Go `SettlementVenue` (3 valores).</rdfs:comment>
+  </owl:Class>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/SettlementVenue_CLS">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/SettlementVenue"/>
+    <rdfs:label>CLS</rdfs:label>
+    <skos:notation>VenueCLS</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/SettlementVenue_BILATERAL">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/SettlementVenue"/>
+    <rdfs:label>BILATERAL</rdfs:label>
+    <skos:notation>VenueBilateral</skos:notation>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://ontology.revenu.com.br/exchangeos/SettlementVenue_CFETS">
+    <rdf:type rdf:resource="https://ontology.revenu.com.br/exchangeos/SettlementVenue"/>
+    <rdfs:label>CFETS</rdfs:label>
+    <skos:notation>VenueCFETS</skos:notation>
+  </rdf:Description>
+</rdf:RDF>
