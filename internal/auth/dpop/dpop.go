@@ -11,7 +11,7 @@
 // must follow the reference.
 //
 // The proof is a compact JWT whose public key travels in the `jwk` header. The
-// JWK is parsed by hand (EC P-256/384/521, RSA, OKP Ed25519) and the signature
+// JWK is parsed by hand (EC P-256/384/521, OKP Ed25519; RSA is refused) and the signature
 // is checked with the standard library through golang-jwt/v5.
 package dpop
 
@@ -21,7 +21,6 @@ import (
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/elliptic"
-	"crypto/rsa"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
@@ -68,8 +67,9 @@ type Proof struct {
 	IAT time.Time // issue time of the proof
 }
 
-// ValidAlgs is the closed list of proof algorithms: no `none`, no HS*.
-var ValidAlgs = []string{"ES256", "ES384", "ES512", "RS256", "PS256", "EdDSA"}
+// ValidAlgs is the closed list of proof algorithms: no `none`, no HS*, and
+// no RSA (MS-024r 1.11, DV 7852/7856: no real client signs proofs with RSA).
+var ValidAlgs = []string{"ES256", "ES384", "ES512", "EdDSA"}
 
 // Verifier checks DPoP proofs. Build once and share.
 type Verifier struct {
@@ -214,19 +214,6 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 		}
 		// RFC 7638: required members in lexical order: crv, kty, x, y.
 		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, b64u(x), b64u(y))), nil
-	case "RSA":
-		nb, err1 := b64uCanonical(j.N)
-		eb, err2 := b64uCanonical(j.E)
-		// RFC 7518 §2 Base64urlUInt and §6.3.1: the minimal octets, so no leading zero byte.
-		if err1 != nil || err2 != nil || nb[0] == 0 || eb[0] == 0 {
-			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
-		}
-		n, e := new(big.Int).SetBytes(nb), new(big.Int).SetBytes(eb)
-		if !e.IsInt64() || e.Int64() < 3 || e.Int64() > 1<<31-1 || n.BitLen() < 2048 {
-			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
-		}
-		// RFC 7638: e, kty, n.
-		return &rsa.PublicKey{N: n, E: int(e.Int64())}, thumbprint(fmt.Sprintf(`{"e":%q,"kty":"RSA","n":%q}`, b64u(eb), b64u(nb))), nil
 	case "OKP":
 		if j.Crv != "Ed25519" {
 			return nil, "", fmt.Errorf("%w: OKP curve %q", ErrUnsupported, j.Crv)
@@ -317,7 +304,7 @@ func AccessTokenHash(accessToken string) string {
 var errNonCanonical = errors.New("non-canonical base64url")
 
 // b64uCanonical decodes an unpadded base64url JWK member (RFC 7515 §2, RFC
-// 4648 §5; for RSA integers also RFC 7518 §2 Base64urlUInt) and
+// 4648 §5) and
 // refuses every other spelling of the same bytes (MS-024r 1.10). The
 // thumbprint is computed over the member as received, so two spellings of
 // one key would give two thumbprints. The decoder alone is not enough (it

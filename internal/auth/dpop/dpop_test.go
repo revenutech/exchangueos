@@ -76,13 +76,13 @@ func newV(t *testing.T) (*Verifier, *MemoryStore) {
 	return v, st
 }
 
-// RFC 7638 §3.1 example key and thumbprint.
-func TestThumbprint_RFC7638Example(t *testing.T) {
+// MS-024r 1.11: an RSA key is refused as unsupported, even a valid one (the
+// RFC 7638 §3.1 example key).
+func TestPublicKeyAndThumbprint_RSARefused(t *testing.T) {
 	t.Parallel()
 	n := "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw"
-	_, tp, err := jwkHeader{Kty: "RSA", N: n, E: "AQAB"}.publicKeyAndThumbprint()
-	require.NoError(t, err)
-	assert.Equal(t, "NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs", tp)
+	_, _, err := jwkHeader{Kty: "RSA", N: n, E: "AQAB"}.publicKeyAndThumbprint()
+	require.ErrorIs(t, err, ErrUnsupported)
 }
 
 func TestVerifyForToken(t *testing.T) {
@@ -170,19 +170,11 @@ func TestVerifyForToken_KeyTypes(t *testing.T) {
 	rk, err := rsa.GenerateKey(rand.Reader, 2048)
 	require.NoError(t, err)
 	rjwk := map[string]any{"kty": "RSA", "n": b64(rk.N.Bytes()), "e": b64(big.NewInt(int64(rk.E)).Bytes())}
-	v, _ = newV(t)
-	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodRS256, rk, rjwk, defaults()), "GET", htu, tok)
-	require.NoError(t, err)
-
-	v, _ = newV(t)
-	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodRS512, rk, rjwk, defaults()), "GET", htu, tok)
-	require.ErrorIs(t, err, ErrMalformed, "RS512 is outside the closed algorithm list")
-
-	small, err := rsa.GenerateKey(rand.Reader, 1024)
-	require.NoError(t, err)
-	v, _ = newV(t)
-	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodRS256, small, map[string]any{"kty": "RSA", "n": b64(small.N.Bytes()), "e": "AQAB"}, defaults()), "GET", htu, tok)
-	require.ErrorIs(t, err, ErrMalformed, "RSA below 2048 bits")
+	for _, m := range []jwt.SigningMethod{jwt.SigningMethodRS256, jwt.SigningMethodPS256, jwt.SigningMethodRS512} {
+		v, _ = newV(t)
+		_, err = v.VerifyForToken(ctx, sign(t, m, rk, rjwk, defaults()), "GET", htu, tok)
+		require.ErrorIs(t, err, ErrMalformed, "%s is outside the closed algorithm list (MS-024r 1.11)", m.Alg())
+	}
 
 	p384, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 	require.NoError(t, err)
@@ -268,8 +260,7 @@ func TestCRDBStore(t *testing.T) {
 }
 
 // MS-024r 1.10: a JWK member has one spelling. Line breaks (which the Go
-// decoder skips even in strict mode), padding, a short EC coordinate and a
-// leading zero in an RSA integer all name the same key with another
+// decoder skips even in strict mode), padding and a short EC coordinate all name the same key with another
 // thumbprint, so each is refused.
 func TestPublicKeyAndThumbprint_CanonicalMembers(t *testing.T) {
 	t.Parallel()
@@ -287,12 +278,6 @@ func TestPublicKeyAndThumbprint_CanonicalMembers(t *testing.T) {
 	_, _, err := ok.publicKeyAndThumbprint()
 	require.NoError(t, err, "the full-length coordinate is accepted")
 
-	rk, err := rsa.GenerateKey(rand.Reader, 2048)
-	require.NoError(t, err)
-	n := b64(rk.N.Bytes())
-	_, _, err = jwkHeader{Kty: "RSA", N: n, E: "AQAB"}.publicKeyAndThumbprint()
-	require.NoError(t, err)
-
 	// The same 64 bytes cut in another place: x takes the first byte of Y.
 	// Concatenated they still form the valid point, so without the length
 	// check this spelling would pass with another thumbprint.
@@ -309,10 +294,6 @@ func TestPublicKeyAndThumbprint_CanonicalMembers(t *testing.T) {
 		"EC x padded":             {Kty: "EC", Crv: "P-256", X: x + "=", Y: y},
 		"EC x short":              {Kty: "EC", Crv: "P-256", X: b64(k.X.Bytes()), Y: y},
 		"EC x long":               {Kty: "EC", Crv: "P-256", X: b64(append([]byte{0}, k.X.FillBytes(make([]byte, 32))...)), Y: y},
-		"RSA n with LF":           {Kty: "RSA", N: n[:20] + "\n" + n[20:], E: "AQAB"},
-		"RSA n leading zero":      {Kty: "RSA", N: b64(append([]byte{0}, rk.N.Bytes()...)), E: "AQAB"},
-		"RSA e leading zero":      {Kty: "RSA", N: n, E: b64([]byte{0, 1, 0, 1})},
-		"RSA e with CR":           {Kty: "RSA", N: n, E: "AQ\rAB"},
 		"OKP x with LF":           {Kty: "OKP", Crv: "Ed25519", X: okp[:5] + "\n" + okp[5:]},
 		"OKP x padded":            {Kty: "OKP", Crv: "Ed25519", X: okp + "="},
 		"EC split shifted":        shifted,
