@@ -262,3 +262,86 @@ func TestCRDBStore(t *testing.T) {
 	require.Error(t, err, "no tenant: refused")
 	assert.Empty(t, f.sql, "and nothing is written")
 }
+
+// MS-024r 1.10: a JWK member has one spelling. Line breaks (which the Go
+// decoder skips even in strict mode), padding, a short EC coordinate and a
+// leading zero in an RSA integer all name the same key with another
+// thumbprint, so each is refused.
+func TestPublicKeyAndThumbprint_CanonicalMembers(t *testing.T) {
+	t.Parallel()
+	// An EC key whose X has a leading zero byte: its canonical x is 32 bytes
+	// with that zero kept; the 31-byte spelling is the same integer.
+	var k *ecdsa.PrivateKey
+	for k == nil || k.X.BitLen() > 248 {
+		var err error
+		k, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+		require.NoError(t, err)
+	}
+	jwk := ecJWK(k)
+	x, y := jwk["x"].(string), jwk["y"].(string)
+	ok := jwkHeader{Kty: "EC", Crv: "P-256", X: x, Y: y}
+	_, _, err := ok.publicKeyAndThumbprint()
+	require.NoError(t, err, "the full-length coordinate is accepted")
+
+	rk, err := rsa.GenerateKey(rand.Reader, 2048)
+	require.NoError(t, err)
+	n := b64(rk.N.Bytes())
+	_, _, err = jwkHeader{Kty: "RSA", N: n, E: "AQAB"}.publicKeyAndThumbprint()
+	require.NoError(t, err)
+
+	// The same 64 bytes cut in another place: x takes the first byte of Y.
+	// Concatenated they still form the valid point, so without the length
+	// check this spelling would pass with another thumbprint.
+	xb, yb := k.X.FillBytes(make([]byte, 32)), k.Y.FillBytes(make([]byte, 32))
+	shifted := jwkHeader{Kty: "EC", Crv: "P-256", X: b64(append(append([]byte{}, xb...), yb[0])), Y: b64(yb[1:])}
+
+	pub, _, err := ed25519.GenerateKey(rand.Reader)
+	require.NoError(t, err)
+	okp := b64(pub)
+
+	cases := map[string]jwkHeader{
+		"EC x with CRLF":          {Kty: "EC", Crv: "P-256", X: x[:10] + "\r\n" + x[10:], Y: y},
+		"EC y with LF":            {Kty: "EC", Crv: "P-256", X: x, Y: y[:10] + "\n" + y[10:]},
+		"EC x padded":             {Kty: "EC", Crv: "P-256", X: x + "=", Y: y},
+		"EC x short":              {Kty: "EC", Crv: "P-256", X: b64(k.X.Bytes()), Y: y},
+		"EC x long":               {Kty: "EC", Crv: "P-256", X: b64(append([]byte{0}, k.X.FillBytes(make([]byte, 32))...)), Y: y},
+		"RSA n with LF":           {Kty: "RSA", N: n[:20] + "\n" + n[20:], E: "AQAB"},
+		"RSA n leading zero":      {Kty: "RSA", N: b64(append([]byte{0}, rk.N.Bytes()...)), E: "AQAB"},
+		"RSA e leading zero":      {Kty: "RSA", N: n, E: b64([]byte{0, 1, 0, 1})},
+		"RSA e with CR":           {Kty: "RSA", N: n, E: "AQ\rAB"},
+		"OKP x with LF":           {Kty: "OKP", Crv: "Ed25519", X: okp[:5] + "\n" + okp[5:]},
+		"OKP x padded":            {Kty: "OKP", Crv: "Ed25519", X: okp + "="},
+		"EC split shifted":        shifted,
+		"EC x spare bits nonzero": {Kty: "EC", Crv: "P-256", X: x[:len(x)-1] + flipSpare(x[len(x)-1]), Y: y},
+	}
+	for name, h := range cases {
+		_, _, err := h.publicKeyAndThumbprint()
+		require.ErrorIs(t, err, ErrMalformed, name)
+	}
+}
+
+// flipSpare returns the base64url digit after c with the same top 4 bits:
+// for a 32-byte value the last digit carries 2 spare bits, so this changes
+// a spare bit and leaves the decoded bytes alone.
+func flipSpare(c byte) string {
+	const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+	for i := range len(alpha) {
+		if alpha[i] == c {
+			return string(alpha[i^1])
+		}
+	}
+	return string(c)
+}
+
+func TestB64uCanonical(t *testing.T) {
+	t.Parallel()
+	b, err := b64uCanonical("AQAB")
+	require.NoError(t, err)
+	assert.Equal(t, []byte{1, 0, 1}, b)
+	_, err = b64uCanonical("AQ\nAB")
+	require.ErrorIs(t, err, errNonCanonical)
+	_, err = b64uCanonical("")
+	require.Error(t, err)
+	_, err = b64uCanonical("AQAB=")
+	require.Error(t, err)
+}

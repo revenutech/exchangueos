@@ -183,19 +183,15 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 			return nil, "", fmt.Errorf("%w: EC curve %q", ErrUnsupported, j.Crv)
 		}
 		curve := ecCurve(j.Crv)
-		x, err1 := b64uToBig(j.X)
-		y, err2 := b64uToBig(j.Y)
-		if err1 != nil || err2 != nil {
-			return nil, "", fmt.Errorf("%w: EC coordinates", ErrMalformed)
-		}
 		size := (curve.Params().BitSize + 7) / 8
-		if x.BitLen() > size*8 || y.BitLen() > size*8 {
+		x, err1 := b64uCanonical(j.X)
+		y, err2 := b64uCanonical(j.Y)
+		// RFC 7518 §6.2.1.2/3: each coordinate is the full-length octet string of the curve, leading zeros kept.
+		if err1 != nil || err2 != nil || len(x) != size || len(y) != size {
 			return nil, "", fmt.Errorf("%w: EC coordinates", ErrMalformed)
 		}
-		raw := make([]byte, 1+2*size)
-		raw[0] = 4
-		x.FillBytes(raw[1 : 1+size])
-		y.FillBytes(raw[1+size:])
+		raw := make([]byte, 0, 1+2*size)
+		raw = append(append(append(raw, 4), x...), y...)
 		pub, err := ecdsa.ParseUncompressedPublicKey(curve, raw) // refuses a point off the curve
 		if err != nil {
 			return nil, "", fmt.Errorf("%w: EC point off the curve", ErrMalformed)
@@ -203,9 +199,14 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 		// RFC 7638: required members in lexical order: crv, kty, x, y.
 		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, j.X, j.Y)), nil
 	case "RSA":
-		n, err1 := b64uToBig(j.N)
-		e, err2 := b64uToBig(j.E)
-		if err1 != nil || err2 != nil || !e.IsInt64() || e.Int64() < 3 || e.Int64() > 1<<31-1 || n.BitLen() < 2048 {
+		nb, err1 := b64uCanonical(j.N)
+		eb, err2 := b64uCanonical(j.E)
+		// RFC 7518 §2 Base64urlUInt and §6.3.1: the minimal octets, so no leading zero byte.
+		if err1 != nil || err2 != nil || nb[0] == 0 || eb[0] == 0 {
+			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
+		}
+		n, e := new(big.Int).SetBytes(nb), new(big.Int).SetBytes(eb)
+		if !e.IsInt64() || e.Int64() < 3 || e.Int64() > 1<<31-1 || n.BitLen() < 2048 {
 			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
 		}
 		// RFC 7638: e, kty, n.
@@ -214,7 +215,7 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 		if j.Crv != "Ed25519" {
 			return nil, "", fmt.Errorf("%w: OKP curve %q", ErrUnsupported, j.Crv)
 		}
-		x, err := base64.RawURLEncoding.DecodeString(j.X)
+		x, err := b64uCanonical(j.X)
 		if err != nil || len(x) != ed25519.PublicKeySize {
 			return nil, "", fmt.Errorf("%w: Ed25519 key", ErrMalformed)
 		}
@@ -247,19 +248,29 @@ func AccessTokenHash(accessToken string) string {
 	return base64.RawURLEncoding.EncodeToString(sum[:])
 }
 
-// b64uToBig decodes an unpadded base64url integer (RFC 7518 §2). The
-// thumbprint is computed over the member as received, so a padded or
-// otherwise non-canonical encoding is refused rather than tolerated: two
-// spellings of one key would give two thumbprints.
-func b64uToBig(s string) (*big.Int, error) {
+// errNonCanonical marks a JWK member that decodes but is not the one
+// canonical spelling of its bytes.
+var errNonCanonical = errors.New("non-canonical base64url")
+
+// b64uCanonical decodes an unpadded base64url JWK member (RFC 7518 §2) and
+// refuses every other spelling of the same bytes (MS-024r 1.10). The
+// thumbprint is computed over the member as received, so two spellings of
+// one key would give two thumbprints. The decoder alone is not enough (it
+// skips \r and \n even in strict mode), so the rule is the re-encoding: the
+// member must equal the encoding of its own bytes, which also refuses
+// padding and non-zero spare bits.
+func b64uCanonical(s string) ([]byte, error) {
 	if s == "" {
 		return nil, errors.New("empty")
 	}
-	b, err := base64.RawURLEncoding.Strict().DecodeString(s)
+	b, err := base64.RawURLEncoding.DecodeString(s)
 	if err != nil {
 		return nil, err
 	}
-	return new(big.Int).SetBytes(b), nil
+	if base64.RawURLEncoding.EncodeToString(b) != s {
+		return nil, errNonCanonical
+	}
+	return b, nil
 }
 
 // stripURI drops query and fragment and lower-cases scheme and host (RFC 9449
