@@ -24,6 +24,7 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -90,6 +91,12 @@ func NewVerifier(store ReplayStore, maxAge time.Duration) (*Verifier, error) {
 	return &Verifier{MaxAge: maxAge, Leeway: 5 * time.Second, store: store, now: time.Now}, nil
 }
 
+// privateJWKMembers are the private-key members of RFC 7518 §6.2.2, §6.3.2
+// and §6.4 and RFC 8037 §2. RFC 9449 §4.3 (check 7): the jwk header MUST NOT
+// carry a private key. Compared case-insensitively, as encoding/json matches
+// member names.
+var privateJWKMembers = map[string]bool{"d": true, "p": true, "q": true, "dp": true, "dq": true, "qi": true, "oth": true, "k": true}
+
 type jwkHeader struct {
 	Kty string `json:"kty"`
 	Crv string `json:"crv,omitempty"`
@@ -118,7 +125,16 @@ func (v *Verifier) VerifyForToken(ctx context.Context, proofJWT, method, rawURL,
 		if !ok {
 			return nil, fmt.Errorf("%w: no jwk header", ErrMalformed)
 		}
-		b, _ := json.Marshal(raw)
+		m, ok := raw.(map[string]any)
+		if !ok {
+			return nil, fmt.Errorf("%w: jwk is not an object", ErrMalformed)
+		}
+		for k := range m {
+			if privateJWKMembers[strings.ToLower(k)] {
+				return nil, fmt.Errorf("%w: jwk carries private member %q", ErrMalformed, k)
+			}
+		}
+		b, _ := json.Marshal(m)
 		var h jwkHeader
 		if err := json.Unmarshal(b, &h); err != nil {
 			return nil, fmt.Errorf("%w: jwk: %v", ErrMalformed, err)
@@ -197,7 +213,7 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 			return nil, "", fmt.Errorf("%w: EC point off the curve", ErrMalformed)
 		}
 		// RFC 7638: required members in lexical order: crv, kty, x, y.
-		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, j.X, j.Y)), nil
+		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, b64u(x), b64u(y))), nil
 	case "RSA":
 		nb, err1 := b64uCanonical(j.N)
 		eb, err2 := b64uCanonical(j.E)
@@ -210,20 +226,64 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 			return nil, "", fmt.Errorf("%w: RSA parameters", ErrMalformed)
 		}
 		// RFC 7638: e, kty, n.
-		return &rsa.PublicKey{N: n, E: int(e.Int64())}, thumbprint(fmt.Sprintf(`{"e":%q,"kty":"RSA","n":%q}`, j.E, j.N)), nil
+		return &rsa.PublicKey{N: n, E: int(e.Int64())}, thumbprint(fmt.Sprintf(`{"e":%q,"kty":"RSA","n":%q}`, b64u(eb), b64u(nb))), nil
 	case "OKP":
 		if j.Crv != "Ed25519" {
 			return nil, "", fmt.Errorf("%w: OKP curve %q", ErrUnsupported, j.Crv)
 		}
 		x, err := b64uCanonical(j.X)
-		if err != nil || len(x) != ed25519.PublicKeySize {
+		if err != nil || len(x) != ed25519.PublicKeySize || !ed25519PointOK(x) {
 			return nil, "", fmt.Errorf("%w: Ed25519 key", ErrMalformed)
 		}
 		// RFC 7638 + RFC 8037 §2: crv, kty, x.
-		return ed25519.PublicKey(x), thumbprint(fmt.Sprintf(`{"crv":"Ed25519","kty":"OKP","x":%q}`, j.X)), nil
+		return ed25519.PublicKey(x), thumbprint(fmt.Sprintf(`{"crv":"Ed25519","kty":"OKP","x":%q}`, b64u(x))), nil
 	default:
 		return nil, "", fmt.Errorf("%w: kty %q", ErrUnsupported, j.Kty)
 	}
+}
+
+// ed25519P is the field prime 2^255 - 19.
+var ed25519P = new(big.Int).Sub(new(big.Int).Lsh(big.NewInt(1), 255), big.NewInt(19))
+
+// ed25519SmallOrder are the canonical encodings of the eight points of small
+// order (the identity, order 2, two of order 4, four of order 8). With one of
+// them as public key, R = identity and S = 0 verify for any message, so a
+// proof needs no private key and cnf.jkt binds nothing (IdentityOS T3 of
+// a131bcc).
+var ed25519SmallOrder = map[string]bool{
+	"0100000000000000000000000000000000000000000000000000000000000000": true,
+	"ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f": true,
+	"0000000000000000000000000000000000000000000000000000000000000000": true,
+	"0000000000000000000000000000000000000000000000000000000000000080": true,
+	"26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05": true,
+	"26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85": true,
+	"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a": true,
+	"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa": true,
+}
+
+// ed25519PointOK refuses an Ed25519 public key that is not the one canonical
+// encoding of a point of large order (RFC 8032 §5.1.3): y (bit 255 cleared)
+// must be below p; x = 0 (y = 1 or y = p-1) must not carry the sign bit; and
+// none of the small-order points. ed25519.Verify alone accepts all of them.
+func ed25519PointOK(x []byte) bool {
+	if ed25519SmallOrder[hex.EncodeToString(x)] {
+		return false
+	}
+	le := make([]byte, len(x))
+	for i, c := range x {
+		le[len(x)-1-i] = c
+	}
+	sign := le[0]&0x80 != 0
+	le[0] &= 0x7f
+	y := new(big.Int).SetBytes(le)
+	if y.Cmp(ed25519P) >= 0 {
+		return false
+	}
+	pm1 := new(big.Int).Sub(ed25519P, big.NewInt(1))
+	if sign && (y.Cmp(big.NewInt(1)) == 0 || y.Cmp(pm1) == 0) {
+		return false
+	}
+	return true
 }
 
 func ecCurve(crv string) elliptic.Curve {
@@ -236,6 +296,10 @@ func ecCurve(crv string) elliptic.Curve {
 		return elliptic.P256()
 	}
 }
+
+// b64u is the canonical spelling of b: the thumbprint is built from it, not
+// from the member as received (equal after b64uCanonical; kept as defense).
+func b64u(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
 
 func thumbprint(canonicalJSON string) string {
 	sum := sha256.Sum256([]byte(canonicalJSON))
@@ -252,7 +316,8 @@ func AccessTokenHash(accessToken string) string {
 // canonical spelling of its bytes.
 var errNonCanonical = errors.New("non-canonical base64url")
 
-// b64uCanonical decodes an unpadded base64url JWK member (RFC 7518 §2) and
+// b64uCanonical decodes an unpadded base64url JWK member (RFC 7515 §2, RFC
+// 4648 §5; for RSA integers also RFC 7518 §2 Base64urlUInt) and
 // refuses every other spelling of the same bytes (MS-024r 1.10). The
 // thumbprint is computed over the member as received, so two spellings of
 // one key would give two thumbprints. The decoder alone is not enough (it

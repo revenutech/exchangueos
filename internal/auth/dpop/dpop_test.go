@@ -8,6 +8,7 @@ import (
 	"crypto/rand"
 	"crypto/rsa"
 	"encoding/base64"
+	"encoding/json"
 	"errors"
 	"math/big"
 	"testing"
@@ -121,7 +122,10 @@ func TestVerifyForToken(t *testing.T) {
 		"no ath":      {mut: func(o *proofOpts) { o.ath = "" }, want: ErrATHMismatch},
 		"other token": {mut: func(*proofOpts) {}, at: "another-token", want: ErrATHMismatch},
 		"foreign key": {mut: func(o *proofOpts) { o2, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader); o.jwk = ecJWK(o2) }, want: ErrMalformed},
-		"unknown kty": {mut: func(o *proofOpts) { o.jwk = map[string]any{"kty": "oct", "k": "AA"} }, want: ErrUnsupported},
+		"unknown kty": {mut: func(o *proofOpts) { o.jwk = map[string]any{"kty": "oct"} }, want: ErrUnsupported},
+		"private d": {mut: func(o *proofOpts) {
+			o.jwk = map[string]any{"kty": "EC", "crv": "P-256", "x": jwk["x"], "y": jwk["y"], "d": "AA"}
+		}, want: ErrMalformed},
 		"padded coord": {mut: func(o *proofOpts) {
 			o.jwk = map[string]any{"kty": "EC", "crv": "P-256", "x": jwk["x"].(string) + "=", "y": jwk["y"]}
 		}, want: ErrMalformed},
@@ -344,4 +348,74 @@ func TestB64uCanonical(t *testing.T) {
 	require.Error(t, err)
 	_, err = b64uCanonical("AQAB=")
 	require.Error(t, err)
+}
+
+// IdentityOS T3 of a131bcc, C1: an Ed25519 key that is a small-order point
+// or a non-canonical encoding verifies a forged signature (R = identity,
+// S = 0) and would give a thumbprint per spelling. All are refused; a real
+// key passes.
+func TestPublicKeyAndThumbprint_Ed25519Points(t *testing.T) {
+	t.Parallel()
+	le := func(hexBE string) string { // little-endian bytes of a big-endian hex integer
+		v, _ := new(big.Int).SetString(hexBE, 16)
+		b := v.FillBytes(make([]byte, 32))
+		for i, j := 0, 31; i < j; i, j = i+1, j-1 {
+			b[i], b[j] = b[j], b[i]
+		}
+		return b64(b)
+	}
+	p := new(big.Int).Sub(new(big.Int).Lsh(big.NewInt(1), 255), big.NewInt(19))
+	pPlus1 := new(big.Int).Add(p, big.NewInt(1)).Text(16)
+	signed := func(s string) string { // the same y with the sign bit set
+		b, _ := base64.RawURLEncoding.DecodeString(s)
+		b[31] |= 0x80
+		return b64(b)
+	}
+	identity := le("1")
+	bad := map[string]string{
+		"identity":              identity,
+		"identity y=p+1":        le(pPlus1),
+		"identity x=0 sign set": signed(identity),
+		"order 2 (y=p-1)":       le(new(big.Int).Sub(p, big.NewInt(1)).Text(16)),
+		"order 2 x=0 sign set":  signed(le(new(big.Int).Sub(p, big.NewInt(1)).Text(16))),
+		"order 4 (y=0)":         b64(make([]byte, 32)),
+		"order 8":               "JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_AU",
+		"y=p (non-canonical 0)": le(p.Text(16)),
+	}
+	for name, x := range bad {
+		_, _, err := jwkHeader{Kty: "OKP", Crv: "Ed25519", X: x}.publicKeyAndThumbprint()
+		require.ErrorIs(t, err, ErrMalformed, name)
+	}
+
+	// A complete proof under the identity key, signed with R = identity and
+	// S = 0, signed by nobody. crypto/ed25519 Verify accepts it; the verifier must not.
+	hdr, _ := json.Marshal(map[string]any{"alg": "EdDSA", "typ": TypDPoP, "jwk": map[string]any{"kty": "OKP", "crv": "Ed25519", "x": identity}})
+	pl, _ := json.Marshal(map[string]any{"jti": "forged", "htm": "GET", "htu": htu, "ath": AccessTokenHash(tok), "iat": now.Unix()})
+	sig := append([]byte{1}, make([]byte, 63)...)
+	forged := b64(hdr) + "." + b64(pl) + "." + b64(sig)
+	v, _ := newV(t)
+	_, err := v.VerifyForToken(t.Context(), forged, "GET", htu, tok)
+	require.ErrorIs(t, err, ErrMalformed)
+	assert.Contains(t, err.Error(), "Ed25519 key", "refused for the key, not for another reason")
+}
+
+// IdentityOS T3 of a131bcc, C3: thumbprints checked against values computed
+// outside this code, and a P-521 key accepted end to end.
+func TestThumbprint_ExternalVectors(t *testing.T) {
+	t.Parallel()
+	// RFC 8037 appendix A.3.
+	_, tp, err := jwkHeader{Kty: "OKP", Crv: "Ed25519", X: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}.publicKeyAndThumbprint()
+	require.NoError(t, err)
+	assert.Equal(t, "kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k", tp)
+	// RFC 7515 A.3 EC key; thumbprint computed with Python hashlib over the
+	// RFC 7638 member order (crv, kty, x, y).
+	_, tp, err = jwkHeader{Kty: "EC", Crv: "P-256", X: "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU", Y: "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"}.publicKeyAndThumbprint()
+	require.NoError(t, err)
+	assert.Equal(t, "oKIywvGUpTVTyxMQ3bwIIeQUudfr_CkLMjCE19ECD-U", tp)
+
+	k, err := ecdsa.GenerateKey(elliptic.P521(), rand.Reader)
+	require.NoError(t, err)
+	v, _ := newV(t)
+	_, err = v.VerifyForToken(t.Context(), sign(t, jwt.SigningMethodES512, k, ecJWK(k), defaults()), "GET", htu, tok)
+	require.NoError(t, err, "P-521 with 66-byte coordinates")
 }
