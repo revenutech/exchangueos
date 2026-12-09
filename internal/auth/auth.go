@@ -133,6 +133,10 @@ func Gin(v Verifier, public map[string]bool, dp *DPoPBinding) gin.HandlerFunc {
 			}
 		}
 		if err != nil {
+			if errors.Is(err, ErrDPoP) || errors.Is(err, errDPoPSchemeUnbound) {
+				// RFC 9449 §7.1: name the accepted algorithm, never the reason.
+				c.Header("WWW-Authenticate", DPoPChallenge)
+			}
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "unauthenticated"})
 			return
 		}

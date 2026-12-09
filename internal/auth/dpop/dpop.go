@@ -11,23 +11,22 @@
 // must follow the reference.
 //
 // The proof is a compact JWT whose public key travels in the `jwk` header. The
-// JWK is parsed by hand (EC P-256/384/521, OKP Ed25519; RSA is refused) and the signature
-// is checked with the standard library through golang-jwt/v5.
+// JWK is parsed by hand and the signature is checked with the standard
+// library through golang-jwt/v5. Only ES256 with an EC P-256 key is accepted
+// (MS-024r 1.12, owner decision DV 8018 «Só ES256 em todos»); RSA left in
+// 1.11, ES384, ES512 and EdDSA in 1.12.
 package dpop
 
 import (
 	"context"
 	"crypto"
 	"crypto/ecdsa"
-	"crypto/ed25519"
 	"crypto/elliptic"
 	"crypto/sha256"
 	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"math/big"
 	"net/url"
 	"strings"
 	"time"
@@ -67,9 +66,12 @@ type Proof struct {
 	IAT time.Time // issue time of the proof
 }
 
-// ValidAlgs is the closed list of proof algorithms: no `none`, no HS*, and
-// no RSA (MS-024r 1.11, DV 7852/7856: no real client signs proofs with RSA).
-var ValidAlgs = []string{"ES256", "ES384", "ES512", "EdDSA"}
+// Alg is the only proof algorithm: ES256 (ECDSA P-256 with SHA-256).
+const Alg = "ES256"
+
+// ValidAlgs is the closed list of proof algorithms: no `none`, no HS*, no
+// RSA (1.11), and no ES384, ES512 or EdDSA (1.12).
+var ValidAlgs = []string{Alg}
 
 // Verifier checks DPoP proofs. Build once and share.
 type Verifier struct {
@@ -195,10 +197,10 @@ func (v *Verifier) VerifyForToken(ctx context.Context, proofJWT, method, rawURL,
 func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 	switch j.Kty {
 	case "EC":
-		if j.Crv != "P-256" && j.Crv != "P-384" && j.Crv != "P-521" {
+		if j.Crv != "P-256" {
 			return nil, "", fmt.Errorf("%w: EC curve %q", ErrUnsupported, j.Crv)
 		}
-		curve := ecCurve(j.Crv)
+		curve := elliptic.P256()
 		size := (curve.Params().BitSize + 7) / 8
 		x, err1 := b64uCanonical(j.X)
 		y, err2 := b64uCanonical(j.Y)
@@ -214,73 +216,8 @@ func (j jwkHeader) publicKeyAndThumbprint() (crypto.PublicKey, string, error) {
 		}
 		// RFC 7638: required members in lexical order: crv, kty, x, y.
 		return pub, thumbprint(fmt.Sprintf(`{"crv":%q,"kty":"EC","x":%q,"y":%q}`, j.Crv, b64u(x), b64u(y))), nil
-	case "OKP":
-		if j.Crv != "Ed25519" {
-			return nil, "", fmt.Errorf("%w: OKP curve %q", ErrUnsupported, j.Crv)
-		}
-		x, err := b64uCanonical(j.X)
-		if err != nil || len(x) != ed25519.PublicKeySize || !ed25519PointOK(x) {
-			return nil, "", fmt.Errorf("%w: Ed25519 key", ErrMalformed)
-		}
-		// RFC 7638 + RFC 8037 §2: crv, kty, x.
-		return ed25519.PublicKey(x), thumbprint(fmt.Sprintf(`{"crv":"Ed25519","kty":"OKP","x":%q}`, b64u(x))), nil
 	default:
 		return nil, "", fmt.Errorf("%w: kty %q", ErrUnsupported, j.Kty)
-	}
-}
-
-// ed25519P is the field prime 2^255 - 19.
-var ed25519P = new(big.Int).Sub(new(big.Int).Lsh(big.NewInt(1), 255), big.NewInt(19))
-
-// ed25519SmallOrder are the canonical encodings of the eight points of small
-// order (the identity, order 2, two of order 4, four of order 8). With one of
-// them as public key, R = identity and S = 0 verify for any message, so a
-// proof needs no private key and cnf.jkt binds nothing (IdentityOS T3 of
-// a131bcc).
-var ed25519SmallOrder = map[string]bool{
-	"0100000000000000000000000000000000000000000000000000000000000000": true,
-	"ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f": true,
-	"0000000000000000000000000000000000000000000000000000000000000000": true,
-	"0000000000000000000000000000000000000000000000000000000000000080": true,
-	"26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05": true,
-	"26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85": true,
-	"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a": true,
-	"c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa": true,
-}
-
-// ed25519PointOK refuses an Ed25519 public key that is not the one canonical
-// encoding of a point of large order (RFC 8032 §5.1.3): y (bit 255 cleared)
-// must be below p; x = 0 (y = 1 or y = p-1) must not carry the sign bit; and
-// none of the small-order points. ed25519.Verify alone accepts all of them.
-func ed25519PointOK(x []byte) bool {
-	if ed25519SmallOrder[hex.EncodeToString(x)] {
-		return false
-	}
-	le := make([]byte, len(x))
-	for i, c := range x {
-		le[len(x)-1-i] = c
-	}
-	sign := le[0]&0x80 != 0
-	le[0] &= 0x7f
-	y := new(big.Int).SetBytes(le)
-	if y.Cmp(ed25519P) >= 0 {
-		return false
-	}
-	pm1 := new(big.Int).Sub(ed25519P, big.NewInt(1))
-	if sign && (y.Cmp(big.NewInt(1)) == 0 || y.Cmp(pm1) == 0) {
-		return false
-	}
-	return true
-}
-
-func ecCurve(crv string) elliptic.Curve {
-	switch crv {
-	case "P-384":
-		return elliptic.P384()
-	case "P-521":
-		return elliptic.P521()
-	default:
-		return elliptic.P256()
 	}
 }
 

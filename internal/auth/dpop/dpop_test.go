@@ -158,29 +158,53 @@ func TestVerifyForToken(t *testing.T) {
 	require.ErrorIs(t, err, ErrMalformed, "a proof needs its token")
 }
 
+// MS-024r 1.11 and 1.12: only ES256 with an EC P-256 key. Every other
+// algorithm is outside the closed list, and an ES256 header over a key that
+// is not P-256 is refused before the signature is looked at.
 func TestVerifyForToken_KeyTypes(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
-	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	p256, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	require.NoError(t, err)
 	v, _ := newV(t)
-	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodEdDSA, priv, map[string]any{"kty": "OKP", "crv": "Ed25519", "x": b64(pub)}, defaults()), "GET", htu, tok)
-	require.NoError(t, err)
+	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodES256, p256, ecJWK(p256), defaults()), "GET", htu, tok)
+	require.NoError(t, err, "ES256 with P-256")
 
+	_, edPriv, err := ed25519.GenerateKey(rand.Reader)
+	require.NoError(t, err)
+	edPub := edPriv.Public().(ed25519.PublicKey)
 	rk, err := rsa.GenerateKey(rand.Reader, 2048)
 	require.NoError(t, err)
-	rjwk := map[string]any{"kty": "RSA", "n": b64(rk.N.Bytes()), "e": b64(big.NewInt(int64(rk.E)).Bytes())}
-	for _, m := range []jwt.SigningMethod{jwt.SigningMethodRS256, jwt.SigningMethodPS256, jwt.SigningMethodRS512} {
-		v, _ = newV(t)
-		_, err = v.VerifyForToken(ctx, sign(t, m, rk, rjwk, defaults()), "GET", htu, tok)
-		require.ErrorIs(t, err, ErrMalformed, "%s is outside the closed algorithm list (MS-024r 1.11)", m.Alg())
-	}
-
 	p384, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 	require.NoError(t, err)
-	v, _ = newV(t)
-	_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodES384, p384, ecJWK(p384), defaults()), "GET", htu, tok)
+	p521, err := ecdsa.GenerateKey(elliptic.P521(), rand.Reader)
 	require.NoError(t, err)
+	rjwk := map[string]any{"kty": "RSA", "n": b64(rk.N.Bytes()), "e": b64(big.NewInt(int64(rk.E)).Bytes())}
+	refused := map[string]string{
+		"EdDSA": sign(t, jwt.SigningMethodEdDSA, edPriv, map[string]any{"kty": "OKP", "crv": "Ed25519", "x": b64(edPub)}, defaults()),
+		"ES384": sign(t, jwt.SigningMethodES384, p384, ecJWK(p384), defaults()),
+		"ES512": sign(t, jwt.SigningMethodES512, p521, ecJWK(p521), defaults()),
+		"RS256": sign(t, jwt.SigningMethodRS256, rk, rjwk, defaults()),
+		"PS256": sign(t, jwt.SigningMethodPS256, rk, rjwk, defaults()),
+		"RS512": sign(t, jwt.SigningMethodRS512, rk, rjwk, defaults()),
+	}
+	for alg, proof := range refused {
+		v, _ = newV(t)
+		_, err = v.VerifyForToken(ctx, proof, "GET", htu, tok)
+		require.ErrorIs(t, err, ErrMalformed, "%s is outside the closed algorithm list", alg)
+	}
+
+	// The header says ES256 but the jwk is another key type or curve.
+	for name, jwk := range map[string]map[string]any{
+		"P-384 jwk": ecJWK(p384),
+		"P-521 jwk": ecJWK(p521),
+		"OKP jwk":   {"kty": "OKP", "crv": "Ed25519", "x": b64(edPub)},
+		"RSA jwk":   rjwk,
+	} {
+		v, _ = newV(t)
+		_, err = v.VerifyForToken(ctx, sign(t, jwt.SigningMethodES256, p256, jwk, defaults()), "GET", htu, tok)
+		require.ErrorIs(t, err, ErrUnsupported, "ES256 over %s", name)
+	}
 }
 
 type failStore struct{}
@@ -284,18 +308,12 @@ func TestPublicKeyAndThumbprint_CanonicalMembers(t *testing.T) {
 	xb, yb := k.X.FillBytes(make([]byte, 32)), k.Y.FillBytes(make([]byte, 32))
 	shifted := jwkHeader{Kty: "EC", Crv: "P-256", X: b64(append(append([]byte{}, xb...), yb[0])), Y: b64(yb[1:])}
 
-	pub, _, err := ed25519.GenerateKey(rand.Reader)
-	require.NoError(t, err)
-	okp := b64(pub)
-
 	cases := map[string]jwkHeader{
 		"EC x with CRLF":          {Kty: "EC", Crv: "P-256", X: x[:10] + "\r\n" + x[10:], Y: y},
 		"EC y with LF":            {Kty: "EC", Crv: "P-256", X: x, Y: y[:10] + "\n" + y[10:]},
 		"EC x padded":             {Kty: "EC", Crv: "P-256", X: x + "=", Y: y},
 		"EC x short":              {Kty: "EC", Crv: "P-256", X: b64(k.X.Bytes()), Y: y},
 		"EC x long":               {Kty: "EC", Crv: "P-256", X: b64(append([]byte{0}, k.X.FillBytes(make([]byte, 32))...)), Y: y},
-		"OKP x with LF":           {Kty: "OKP", Crv: "Ed25519", X: okp[:5] + "\n" + okp[5:]},
-		"OKP x padded":            {Kty: "OKP", Crv: "Ed25519", X: okp + "="},
 		"EC split shifted":        shifted,
 		"EC x spare bits nonzero": {Kty: "EC", Crv: "P-256", X: x[:len(x)-1] + flipSpare(x[len(x)-1]), Y: y},
 	}
@@ -331,72 +349,40 @@ func TestB64uCanonical(t *testing.T) {
 	require.Error(t, err)
 }
 
-// IdentityOS T3 of a131bcc, C1: an Ed25519 key that is a small-order point
-// or a non-canonical encoding verifies a forged signature (R = identity,
-// S = 0) and would give a thumbprint per spelling. All are refused; a real
-// key passes.
-func TestPublicKeyAndThumbprint_Ed25519Points(t *testing.T) {
+// MS-024r 1.12: an Ed25519 key is refused as unsupported, even a valid one
+// (RFC 8037 A.3), and the forged proof of the 1.10 T3 (identity key, R =
+// identity, S = 0, signed by nobody) still never verifies.
+func TestPublicKeyAndThumbprint_OKPRefused(t *testing.T) {
 	t.Parallel()
-	le := func(hexBE string) string { // little-endian bytes of a big-endian hex integer
-		v, _ := new(big.Int).SetString(hexBE, 16)
-		b := v.FillBytes(make([]byte, 32))
-		for i, j := 0, 31; i < j; i, j = i+1, j-1 {
-			b[i], b[j] = b[j], b[i]
-		}
-		return b64(b)
-	}
-	p := new(big.Int).Sub(new(big.Int).Lsh(big.NewInt(1), 255), big.NewInt(19))
-	pPlus1 := new(big.Int).Add(p, big.NewInt(1)).Text(16)
-	signed := func(s string) string { // the same y with the sign bit set
-		b, _ := base64.RawURLEncoding.DecodeString(s)
-		b[31] |= 0x80
-		return b64(b)
-	}
-	identity := le("1")
-	bad := map[string]string{
-		"identity":              identity,
-		"identity y=p+1":        le(pPlus1),
-		"identity x=0 sign set": signed(identity),
-		"order 2 (y=p-1)":       le(new(big.Int).Sub(p, big.NewInt(1)).Text(16)),
-		"order 2 x=0 sign set":  signed(le(new(big.Int).Sub(p, big.NewInt(1)).Text(16))),
-		"order 4 (y=0)":         b64(make([]byte, 32)),
-		"order 8":               "JuiVj8KyJ7BFw_SJ8u-Y8NXfrAXTxjM5sTgCiG1T_AU",
-		"y=p (non-canonical 0)": le(p.Text(16)),
-	}
-	for name, x := range bad {
-		_, _, err := jwkHeader{Kty: "OKP", Crv: "Ed25519", X: x}.publicKeyAndThumbprint()
-		require.ErrorIs(t, err, ErrMalformed, name)
-	}
+	_, _, err := jwkHeader{Kty: "OKP", Crv: "Ed25519", X: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}.publicKeyAndThumbprint()
+	require.ErrorIs(t, err, ErrUnsupported)
 
-	// A complete proof under the identity key, signed with R = identity and
-	// S = 0, signed by nobody. crypto/ed25519 Verify accepts it; the verifier must not.
-	hdr, _ := json.Marshal(map[string]any{"alg": "EdDSA", "typ": TypDPoP, "jwk": map[string]any{"kty": "OKP", "crv": "Ed25519", "x": identity}})
+	identity := b64(append([]byte{1}, make([]byte, 31)...))
 	pl, _ := json.Marshal(map[string]any{"jti": "forged", "htm": "GET", "htu": htu, "ath": AccessTokenHash(tok), "iat": now.Unix()})
-	sig := append([]byte{1}, make([]byte, 63)...)
-	forged := b64(hdr) + "." + b64(pl) + "." + b64(sig)
-	v, _ := newV(t)
-	_, err := v.VerifyForToken(t.Context(), forged, "GET", htu, tok)
-	require.ErrorIs(t, err, ErrMalformed)
-	assert.Contains(t, err.Error(), "Ed25519 key", "refused for the key, not for another reason")
+	for _, alg := range []string{"EdDSA", "ES256"} {
+		hdr, _ := json.Marshal(map[string]any{"alg": alg, "typ": TypDPoP, "jwk": map[string]any{"kty": "OKP", "crv": "Ed25519", "x": identity}})
+		forged := b64(hdr) + "." + b64(pl) + "." + b64(append([]byte{1}, make([]byte, 63)...))
+		v, _ := newV(t)
+		_, err = v.VerifyForToken(t.Context(), forged, "GET", htu, tok)
+		require.Error(t, err, alg)
+	}
 }
 
-// IdentityOS T3 of a131bcc, C3: thumbprints checked against values computed
-// outside this code, and a P-521 key accepted end to end.
+// IdentityOS T3 of a131bcc, C3: the thumbprint checked against a value
+// computed outside this code; the other curves are refused since 1.12.
 func TestThumbprint_ExternalVectors(t *testing.T) {
 	t.Parallel()
-	// RFC 8037 appendix A.3.
-	_, tp, err := jwkHeader{Kty: "OKP", Crv: "Ed25519", X: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"}.publicKeyAndThumbprint()
-	require.NoError(t, err)
-	assert.Equal(t, "kPrK_qmxVWaYVA9wwBF6Iuo3vVzz7TxHCTwXBygrS4k", tp)
 	// RFC 7515 A.3 EC key; thumbprint computed with Python hashlib over the
 	// RFC 7638 member order (crv, kty, x, y).
-	_, tp, err = jwkHeader{Kty: "EC", Crv: "P-256", X: "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU", Y: "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"}.publicKeyAndThumbprint()
+	_, tp, err := jwkHeader{Kty: "EC", Crv: "P-256", X: "f83OJ3D2xF1Bg8vub9tLe1gHMzV76e8Tus9uPHvRVEU", Y: "x_FEzRu9m36HLN_tue659LNpXW6pCyStikYjKIWI5a0"}.publicKeyAndThumbprint()
 	require.NoError(t, err)
 	assert.Equal(t, "oKIywvGUpTVTyxMQ3bwIIeQUudfr_CkLMjCE19ECD-U", tp)
 
-	k, err := ecdsa.GenerateKey(elliptic.P521(), rand.Reader)
-	require.NoError(t, err)
-	v, _ := newV(t)
-	_, err = v.VerifyForToken(t.Context(), sign(t, jwt.SigningMethodES512, k, ecJWK(k), defaults()), "GET", htu, tok)
-	require.NoError(t, err, "P-521 with 66-byte coordinates")
+	for _, c := range []elliptic.Curve{elliptic.P384(), elliptic.P521()} {
+		k, err := ecdsa.GenerateKey(c, rand.Reader)
+		require.NoError(t, err)
+		j := ecJWK(k)
+		_, _, err = jwkHeader{Kty: "EC", Crv: c.Params().Name, X: j["x"].(string), Y: j["y"].(string)}.publicKeyAndThumbprint()
+		require.ErrorIs(t, err, ErrUnsupported, c.Params().Name)
+	}
 }

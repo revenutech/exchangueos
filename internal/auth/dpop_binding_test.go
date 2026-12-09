@@ -84,6 +84,11 @@ func newBinding(t *testing.T, strip string) *DPoPBinding {
 
 func dpopCall(t *testing.T, v Verifier, dp *DPoPBinding, method, authz string, proofs ...string) int {
 	t.Helper()
+	return dpopResp(t, v, dp, method, authz, proofs...).Code
+}
+
+func dpopResp(t *testing.T, v Verifier, dp *DPoPBinding, method, authz string, proofs ...string) *httptest.ResponseRecorder {
+	t.Helper()
 	r := gin.New()
 	r.Use(Gin(v, PublicHTTPPaths, dp))
 	r.Handle(method, boundPath, func(c *gin.Context) { c.Status(http.StatusOK) })
@@ -94,7 +99,28 @@ func dpopCall(t *testing.T, v Verifier, dp *DPoPBinding, method, authz string, p
 	}
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
-	return w.Code
+	return w
+}
+
+// MS-024r 1.12: a 401 for a DPoP failure says DPoP algs="ES256" and nothing
+// else; a 401 that is not about DPoP carries no DPoP challenge.
+func TestGin_DPoPChallenge(t *testing.T) {
+	t.Parallel()
+	key := newDPoPKey(t)
+	v := boundVerifier{jkt: key.jkt}
+	dp := newBinding(t, "/v1")
+	for name, w := range map[string]*httptest.ResponseRecorder{
+		"no proof":       dpopResp(t, v, dp, http.MethodGet, "Bearer "+boundTok),
+		"no binding":     dpopResp(t, v, nil, http.MethodGet, "Bearer "+boundTok),
+		"unbound scheme": dpopResp(t, v, dp, http.MethodGet, "DPoP "+plainTok),
+	} {
+		assert.Equal(t, http.StatusUnauthorized, w.Code, name)
+		assert.Equal(t, []string{`DPoP algs="ES256"`}, w.Header().Values("WWW-Authenticate"), name)
+		assert.JSONEq(t, `{"error":"unauthenticated"}`, w.Body.String(), name)
+	}
+	w := dpopResp(t, v, dp, http.MethodGet, "Basic "+plainTok)
+	assert.Equal(t, http.StatusUnauthorized, w.Code)
+	assert.Empty(t, w.Header().Values("WWW-Authenticate"), "not a DPoP failure")
 }
 
 // MS-024r 1.8: a DPoP-bound token passes only with a proof of its key for this

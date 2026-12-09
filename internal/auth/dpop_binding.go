@@ -24,6 +24,10 @@ const (
 // ErrDPoP is the refusal of a bound token whose proof is absent or invalid.
 var ErrDPoP = errors.New("auth: DPoP proof missing or invalid")
 
+// DPoPChallenge is the WWW-Authenticate value of a 401 for a DPoP failure:
+// the one accepted algorithm (MS-024r 1.12, DV 8018) and nothing about why.
+var DPoPChallenge = `DPoP algs="` + dpop.Alg + `"`
+
 // DPoPBinding checks that the caller of a DPoP-bound token holds its key.
 type DPoPBinding struct {
 	verifier    *dpop.Verifier
