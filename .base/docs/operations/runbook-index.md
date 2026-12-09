@@ -59,7 +59,7 @@ task db:reset CONFIRM=yes # destructive — last resort only
 - All 26 milestones (delivered): `.base/plans/milestones/delivered/`
 - ERDs: `.base/dictionary/domain/`
 - Flow diagrams: `.base/flows/`
-- Ontology: `.base/aasc/ontology/core/`
+- Ontology: `.base/ontology/`
 - Pattern catalogs: `.base/plans/01-architecture/patterns/`
 
 ## 🧪 Test surfaces

@@ -8,7 +8,7 @@
 
 | Documento | Status | Descricao |
 |-----------|--------|-----------|
-| `exchangeos-ontology-suite.md` | TODO | Master spec da Ontology Suite — `.base/aasc/ontology/` (35 TTL v1.2.0) — §10 monolitico |
+| `exchangeos-ontology-suite.md` | TODO | Master spec da Ontology Suite — `.base/ontology/` (35 TTL v1.2.0) — §10 monolitico |
 | `coverage-metrics.md` | TODO | Triples + Cobertura (~4.300 triples + 100% SHACL + ≥80% FIBO + 100% ISO 20022) — §11 monolitico |
 | `ttl-style-guide.md` | TODO | Convencoes TTL v1.2.0 (namespace + headers + imports) |
 | `fibo-mapping.md` | TODO | FIBO mapping detalhado (50+ classes referenciadas) |
@@ -16,7 +16,7 @@
 | `bacen-mapping.md` | TODO | BACEN regulatory mapping (RMCCI + Resolucoes BCB) |
 | `shacl-validation-guide.md` | TODO | SHACL validation playbook (pyshacl + Apache Jena) |
 
-## TTL Files (`.base/aasc/ontology/`)
+## TTL Files (`.base/ontology/`)
 
 | Categoria | Quantidade | Path |
 |-----------|------------|------|

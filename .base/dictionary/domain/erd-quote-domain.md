@@ -1,7 +1,7 @@
 # ERD — Quote Domain
 
 **Source migration:** `migrations/000003_create_quotes.up.sql`
-**Ontology:** `.base/aasc/ontology/core/quote.ttl`
+**Ontology:** `.base/ontology/quote.ttl`
 
 ```mermaid
 erDiagram

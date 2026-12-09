@@ -1,7 +1,7 @@
 # ERD — Compliance + Admin Domain
 
 **Source migration:** `migrations/000008_create_compliance_admin.up.sql`
-**Ontology:** `.base/aasc/ontology/core/compliance.ttl`
+**Ontology:** `.base/ontology/compliance.ttl`
 
 ```mermaid
 erDiagram

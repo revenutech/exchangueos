@@ -142,7 +142,7 @@ guess) rather than fabricate a code that the regulator will reject.
 ## Cross-references
 
 - Circular BACEN 3.690 — [BACEN website](https://www.bcb.gov.br/) (search "Circular 3690")
-- `RN_FX_028` — "Codigo natureza valido" business rule (`.base/aasc/ontology/compliance/bacen-cambio-shapes.ttl`)
+- `RN_FX_028` — "Codigo natureza valido" business rule (`.base/ontology/shapes/bacen-cambio-shapes.ttl` (ainda não escrito))
 - `RN_FX_037` — IOF rate per `iof_op_type` (`pkg/bacen/iof.go`)
 - DEC submission flow — `modules/compliance/application/service.go::SubmitDEC`
 - Master plan reference — `.base/plans/09-compliance/index.md`

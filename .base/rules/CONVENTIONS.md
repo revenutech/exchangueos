@@ -40,7 +40,7 @@ são imutáveis e nunca reutilizados; o `index.md` resolve um no outro.
 
 **Nota sobre o alias legado `RN_FX_*`.** O `CLAUDE.md` do exchangeos cita «50
 regras `RN_FX_001..050`», número que vem da planilha de SHACL *shapes* e dos
-comentários do SHACL do `.base/aasc/ontology/compliance/`. **Medido em
+comentários do SHACL previsto para `.base/ontology/shapes/` (nenhum escrito ainda). **Medido em
 2026-10-22: só 11 `RN_FX_*` aparecem no código Go** — as outras 39 são
 intenção de catálogo, não controle. Mantém-se o alias `RN_FX_NNN` para
 quem já está no código (RN_FX_001, 002, 005, 010, 013, 015, 017, 026, 028,

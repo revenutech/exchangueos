@@ -2,7 +2,7 @@
 
 **Source migrations:** `migrations/000001_create_tenants.up.sql` + `migrations/000002_create_fx_trades.up.sql`
 
-**Ontology grounding:** `.base/aasc/ontology/core/trade.ttl`
+**Ontology grounding:** `.base/ontology/trade.ttl`
 
 ## Entities
 

@@ -11,7 +11,7 @@ A BE pede ACC e ACE, carta de crédito, fiança e garantia bancária e cobrança
 
 ## Fase 1 — Desenho
 
-- **1.1** `RTSK.024.2601.01` ✏️ ADR do contexto `tradefinance`: fronteira com o contrato de câmbio (exchangeos), o crédito e as garantias (loanos, MS AZ), o limite e o risco (riskos), o lançamento no razão (ledgeros, MS M) e as listas (MS Y); mensagens escolhidas no catálogo pela regra dos identificadores (classe A se houver ISO 20022, senão B ou C); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/aasc/ontology/`. *Espera:* dono — revisão do ADR; agentes `bacen-compliance` e `fx-domain` para o enquadramento. [registro](../registro/README.md)
+- **1.1** `RTSK.024.2601.01` ✏️ ADR do contexto `tradefinance`: fronteira com o contrato de câmbio (exchangeos), o crédito e as garantias (loanos, MS AZ), o limite e o risco (riskos), o lançamento no razão (ledgeros, MS M) e as listas (MS Y); mensagens escolhidas no catálogo pela regra dos identificadores (classe A se houver ISO 20022, senão B ou C); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/ontology/`. *Espera:* dono — revisão do ADR; agentes `bacen-compliance` e `fx-domain` para o enquadramento. [registro](../registro/README.md)
 
 ## Fase 2 — Implementação
 

@@ -11,7 +11,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # ExchangeOS Trade Ontology
 # OWL 2 DL profile. Aligned with FIBO via skos:closeMatch.
-# Version: 1.2.0   (matches .base/aasc/ontology/CHANGELOG.md)
+# Version: 1.2.0   (matches .base/ontology/README.md)
 # ─────────────────────────────────────────────────────────────────────────────
 
 <http://exchangeos.revenu.tech/ontology/trade>

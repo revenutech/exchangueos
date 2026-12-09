@@ -1,7 +1,7 @@
 # ExchangeOS ERDs Suite
 
 Per bounded-context Entity-Relationship Diagrams in Mermaid `erDiagram` format,
-synchronised with `migrations/*.sql` and `.base/aasc/ontology/core/*.ttl`.
+synchronised with `migrations/*.sql` and `.base/ontology/*.ttl`.
 
 ## Layout
 

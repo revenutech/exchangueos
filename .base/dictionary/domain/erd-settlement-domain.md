@@ -1,7 +1,7 @@
 # ERD — CLS Settlement Domain (CLS Cycles + PayIn + NetReport)
 
 **Source migration:** `migrations/000006_create_settlement.up.sql`
-**Ontology:** `.base/aasc/ontology/core/cls_settlement.ttl`
+**Ontology:** `.base/ontology/cls_settlement.ttl`
 
 ```mermaid
 erDiagram

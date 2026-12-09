@@ -61,7 +61,7 @@ ExchangeOS, espelhando LedgerOS, absorve os seguintes standards:
 | Master modular plan | `index.md` + per-workstream `index.md` |
 | Monolithic snapshot (read-only) | [`_archive/allenty-v3.11.7-monolithic-plan.md`](./_archive/allenty-v3.11.7-monolithic-plan.md) |
 | ERDs | [`../erds/`](../erds/) |
-| Ontology TTLs | [`../aasc/ontology/`](../aasc/ontology/) |
+| Ontology TTLs | [`../ontology/`](../ontology/) |
 | Flows | [`../flows/`](../flows/) |
 | Patterns | [`01-architecture/patterns/`](./01-architecture/patterns/) |
 | Milestones | [`milestones/`](./milestones/) |

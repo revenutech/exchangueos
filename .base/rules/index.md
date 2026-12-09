@@ -12,7 +12,7 @@ regra é um ADR (ou um padrão que ela obriga), nunca um fluxo**
 cada arquivo; abaixo é só o índice.
 
 **O CLAUDE.md fala em 50 regras.** O número vem do SHACL do
-`.base/aasc/ontology/compliance/bacen-cambio-shapes.ttl`. Medido no Go:
+`.base/ontology/shapes/bacen-cambio-shapes.ttl` (ainda não escrito). Medido no Go:
 **11 aliases** aparecem no fonte, e deles **só 5** chegam a bloquear algo
 no caminho de produção. As demais 39 são intenção de catálogo, não
 controle — ficam fora deste índice até existirem.

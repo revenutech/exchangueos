@@ -1,7 +1,7 @@
 # ERD — Risk + Position Domain
 
 **Source migration:** `migrations/000007_create_risk_position.up.sql`
-**Ontology:** (planned in `.base/aasc/ontology/core/risk.ttl` + `position.ttl`)
+**Ontology:** (planned in `.base/ontology/risk.ttl` + `position.ttl`)
 
 ```mermaid
 erDiagram

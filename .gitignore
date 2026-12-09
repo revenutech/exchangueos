@@ -65,3 +65,6 @@ lefthook-local.yml
 .claude/cache/
 .claude/memory/local/
 .cache/ci-local/
+
+# Personal Claude Code overrides: local to each checkout, never versioned
+CLAUDE.local.md

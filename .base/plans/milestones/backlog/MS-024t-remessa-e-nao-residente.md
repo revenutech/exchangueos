@@ -14,7 +14,7 @@ A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 
 
 ## Fase 1 — Desenho
 
-- **1.1** `RTSK.024.2501.01` ✏️ ADR da remessa: quem faz o quê entre o exchangeos (cotação, contrato, IOF, VET), a paymentos (trilho), a treasuryos (hedge, MS-034), a accountos (conta) e a onboardos (listas, MS Y); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/aasc/ontology/`. *Espera:* dono — revisão do ADR; agente `bacen-compliance` para o enquadramento regulatório. [registro](../registro/README.md)
+- **1.1** `RTSK.024.2501.01` ✏️ ADR da remessa: quem faz o quê entre o exchangeos (cotação, contrato, IOF, VET), a paymentos (trilho), a treasuryos (hedge, MS-034), a accountos (conta) e a onboardos (listas, MS Y); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/ontology/`. *Espera:* dono — revisão do ADR; agente `bacen-compliance` para o enquadramento regulatório. [registro](../registro/README.md)
 
 ## Fase 2 — Implementação
 

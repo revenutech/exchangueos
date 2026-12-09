@@ -57,7 +57,7 @@ Spend 30 min in each section:
 | Folder | What lives here | Read this file first |
 |--------|-----------------|---------------------|
 | `.base/plans/` | Master plan, 26 milestones (all delivered), CHANGELOG | `.base/plans/index.md` |
-| `.base/aasc/ontology/core/` | 9 OWL 2 DL ontologies | `trade.ttl` |
+| `.base/ontology/` | 9 OWL 2 DL ontologies | `trade.ttl` |
 | `.base/flows/` | 8 Mermaid sequence diagrams | `trade/RFLW.024.001.01.md` |
 | `.base/dictionary/` | 5 Mermaid erDiagram + sync rule | `erd-trade-domain.md` |
 | `.base/plans/01-architecture/patterns/` | 6 pattern catalogs (27 docs) | `README.md` |

@@ -7,8 +7,8 @@
 | File | Purpose |
 |------|---------|
 | `CLAUDE.md` | Livro de regras do projeto (shared) |
-| `CLAUDE.local.md` | Overrides pessoais (gitignored) |
-| `INDEX.md` | Este arquivo — mapa monorepo |
+| `CLAUDE.local.md` | Overrides pessoais (local, no `.gitignore`, fora do repositório) |
+| `.base/docs/INDEX.md` | Este arquivo — mapa monorepo (saiu da raiz, DV 6789) |
 | `Taskfile.yml` | Source-of-truth de build/test/run (cross-platform) |
 | `Makefile` | Backward compat (auto-gerado de Taskfile) |
 | `lefthook.yml` | Git hooks (pre-commit + pre-push + pre-merge) |
@@ -50,7 +50,7 @@
 | Subfolder | Purpose |
 |-----------|---------|
 | `.base/plans/` | 12 workstreams + 26 milestones + roadmap + versionamento SemVer |
-| `.base/aasc/ontology/` | 35 TTL v1.2.0 (core + bridges + shapes + compliance + domains) |
+| `.base/ontology/` | 35 TTL v1.2.0 (core + bridges + shapes + compliance + domains) |
 | `.base/flows/` | 85 flows individuais RFLW.024.NNN.NN |
 | `.base/dictionary/` | 23 ERDs (14 BC + 5 cross-BC + 4 common) + 16 SQL DDL |
 | `.base/docs/` | Architecture docs auxiliares |
@@ -96,9 +96,9 @@ gh pr create
 
 ## Cross-References
 
-- **Master plan:** [`.base/plans/index.md`](./.base/plans/index.md)
-- **Roadmap:** [`.base/plans/roadmap/master-plan.md`](./.base/plans/roadmap/master-plan.md)
-- **Milestones:** [`.base/plans/milestones/`](./.base/plans/milestones/)
-- **Project rules:** [`CLAUDE.md`](./CLAUDE.md)
-- **Claude agents:** [`.claude/agents/index.md`](./.claude/agents/index.md)
-- **Claude skills:** [`.claude/skills/index.md`](./.claude/skills/index.md)
+- **Master plan:** [`.base/plans/index.md`](../plans/index.md)
+- **Roadmap:** [`.base/plans/roadmap/master-plan.md`](../plans/roadmap/master-plan.md)
+- **Milestones:** [`.base/plans/milestones/`](../plans/milestones/)
+- **Project rules:** [`CLAUDE.md`](../../CLAUDE.md)
+- **Claude agents:** [`.claude/agents/index.md`](../../.claude/agents/index.md)
+- **Claude skills:** [`.claude/skills/index.md`](../../.claude/skills/index.md)
