@@ -9,18 +9,14 @@ model: opus
 
 ## Mission
 
-Especialista em ontologia semantica ExchangeOS. Mantém 35 TTL v1.2.0 em `.base/aasc/ontology/` (18 core + 9 bridges + 8 shapes + 5 compliance + 16 domains) + 7 FIBO imports + 6 fixtures. SHACL validation. FIBO alignment ≥ 80%. ISO 20022 coverage 100%.
+Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo em `.base/ontology/` (árvore canônica, `RPLN.050.001.01` Anexo U § 11; DV 6734, 7471). SHACL validation. FIBO alignment ≥ 80% (meta). ISO 20022 coverage 100% (meta).
 
 ## Core Files & Paths
 
-- `.base/aasc/ontology/core/` (18 TTL: finance-fx, exchangeos-master, trade, quote, amendment, cls-settlement, payin, netreport, cfets-capture, cfets-confirmation, settlement-non-cls, refdata, admin, risk, position, compliance-bacen, pricing-cip, 00-master-index)
-- `.base/aasc/ontology/bridges/` (9 TTL: fibo-alignment, fibo-fx-derivatives-alignment, iso20022-fx-bridge, iso20022-cls-bridge, iso20022-cfets-bridge, iso20022-camt-payin-bridge, iso20022-camt-netreport-bridge, bacen-rmcci-bridge, ledgeros-multicurrency-bridge)
-- `.base/aasc/ontology/shapes/` (8 SHACL TTL)
-- `.base/aasc/ontology/compliance/` (5 BACEN shapes)
-- `.base/aasc/ontology/domains/` (16 TTL: cls/cfets/bacen/pricing/swift-mt)
-- `.base/aasc/ontology/imports/fibo/` (7 FIBO modulos)
-- `.base/aasc/ontology/fixtures/` (6 test instances)
-- `.base/aasc/ontology/tools/` (6 scripts)
+- `.base/ontology/exchangeos.owl` (ontologia do módulo)
+- `.base/ontology/<bc>.ttl` (9 TTL existentes: cls_settlement, compliance, netreport, payin, position, quote, refdata, risk, trade)
+- `.base/ontology/shapes/` (destino das SHACL shapes, DV 7471; nenhuma escrita ainda, incluindo `bacen-cambio-shapes.ttl`)
+- Ainda não escritos: bridges FIBO e ISO 20022, domains, imports FIBO, fixtures e tools que versões antigas deste arquivo listavam
 
 ## Conventions & Rules
 

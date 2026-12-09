@@ -22,7 +22,7 @@ if [[ "$PROMPT" == *"BACEN"* || "$PROMPT" == *"DEC"* || "$PROMPT" == *"IOF"* ]];
 fi
 
 if [[ "$PROMPT" == *"ontology"* || "$PROMPT" == *"TTL"* ]]; then
-    HINTS+="\n📌 Context hint: Ontology work uses ontology-shacl agent + check .base/aasc/ontology/."
+    HINTS+="\n📌 Context hint: Ontology work uses ontology-shacl agent + check .base/ontology/."
 fi
 
 [[ -n "$HINTS" ]] && echo -e "$HINTS"

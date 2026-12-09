@@ -1,6 +1,6 @@
 ---
 name: ontology-validate
-description: Run SHACL + OWL 2 DL validation completa em .base/aasc/ontology/
+description: Run SHACL + OWL 2 DL validation completa em .base/ontology/
 allowed-tools: [Bash, Read, Glob]
 ---
 

@@ -1,6 +1,6 @@
 # Business Rules Quick Reference — RN_FX_001..050
 
-> 50 business rules canonicos do ExchangeOS. Codificados em SHACL em .base/aasc/ontology/compliance/bacen-cambio-shapes.ttl
+> 50 business rules canonicos do ExchangeOS. Codificados em SHACL em .base/ontology/shapes/bacen-cambio-shapes.ttl (ainda não escrito)
 
 ## Trade & Pricing (RN_FX_001..026)
 

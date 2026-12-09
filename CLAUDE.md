@@ -68,7 +68,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 | Layer | Source of Truth |
 |-------|----------------|
 | Domain rules | `modules/<bc>/domain/specifications/` (50 RN_FX_*) |
-| Ontology | `.base/aasc/ontology/core/<bc>.ttl` (OWL 2 DL + SHACL) |
+| Ontology | `.base/ontology/<bc>.ttl` (OWL 2 DL + SHACL) |
 | ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
 | Flows | `.base/flows/<subdomain>/RFLW.024.NNN.NN.md` (Mermaid) |
 | Patterns | `.base/plans/01-architecture/patterns/NNN-fx-<topic>-patterns.md` |
@@ -122,7 +122,7 @@ Skills sao **comandos especializados** invocaveis via slash command:
 - `/fx-trade-book` — Book a new FX trade end-to-end
 - `/fx-pricing-test` — Run pricing golden test cases (BIS/CME/PTAX)
 - `/bacen-compliance-check` — Validate operation against BACEN rules
-- `/ontology-validate` — Run SHACL validation on `.base/aasc/ontology/`
+- `/ontology-validate` — Run SHACL validation on `.base/ontology/`
 - `/integration-audit` — Run 4-vector × 13-module integration audit
 - `/cost-savings-report` — Generate weekly GitHub Actions cost savings report
 

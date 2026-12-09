@@ -1,8 +1,8 @@
 ---
-glob: ".base/aasc/ontology/**/*.ttl"
+glob: ".base/ontology/**/*.ttl"
 ---
 
-# Rule: .base/aasc/ontology/*.ttl
+# Rule: .base/ontology/*.ttl
 
 ## Conventions
 - OWL 2 DL profile compliant
@@ -20,4 +20,4 @@ glob: ".base/aasc/ontology/**/*.ttl"
 ## Version Bump
 - Add class/property backward-compat: minor
 - Rename/remove: major
-- Bump policy em `.base/aasc/ontology/CHANGELOG.md`
+- Bump policy em `.base/ontology/README.md (CHANGELOG ainda não escrito)`

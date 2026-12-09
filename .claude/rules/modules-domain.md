@@ -24,4 +24,4 @@ Toda mudanca em domain layer requer test que falha primeiro (Red), implementacao
 - Specifications composable (And/Or/Not)
 
 ## Cite Source
-- Adicionar/modificar RN_FX_NNN: cite no comment + add SHACL shape em `.base/aasc/ontology/compliance/bacen-cambio-shapes.ttl`
+- Adicionar/modificar RN_FX_NNN: cite no comment + add SHACL shape em `.base/ontology/shapes/bacen-cambio-shapes.ttl (ainda não escrito)`

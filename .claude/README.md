@@ -103,7 +103,7 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 | `pkg/pricing/**/*.go` | `pkg-pricing.md` | Edit pricing |
 | `proto/**/*.proto` | `proto-contracts.md` | Edit proto |
 | `migrations/*.sql` | `migrations.md` | Edit migration |
-| `.base/aasc/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
+| `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
 | `tests/**/*_test.go` | `tests.md` | Edit test |
 
@@ -155,6 +155,6 @@ Loaded once per session, cached.
 ## Cross-References
 
 - **Project rules:** [`../CLAUDE.md`](../CLAUDE.md)
-- **Monorepo INDEX:** [`../INDEX.md`](../INDEX.md)
+- **Monorepo INDEX:** [`../.base/docs/INDEX.md`](../.base/docs/INDEX.md)
 - **Plan master:** [`../.base/plans/index.md`](../.base/plans/index.md)
 - **Roadmap:** [`../.base/plans/roadmap/master-plan.md`](../.base/plans/roadmap/master-plan.md)
