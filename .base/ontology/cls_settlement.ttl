@@ -9,7 +9,9 @@
 <http://exchangeos.revenu.tech/ontology/cls_settlement>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/cls_settlement/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.002.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS CLS Settlement Ontology"@en, "Ontologia de Liquidação CLS"@pt .
 
 exos:CLSCycle a owl:Class ;

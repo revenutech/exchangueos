@@ -9,7 +9,9 @@
 <http://exchangeos.revenu.tech/ontology/refdata>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/refdata/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.008.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS RefData Ontology"@en, "Ontologia de Dados de Referência"@pt ;
     dct:description "Currencies, calendars, BIC records, SSIs."@en .
 

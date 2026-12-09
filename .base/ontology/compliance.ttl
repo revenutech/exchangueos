@@ -9,7 +9,9 @@
 <http://exchangeos.revenu.tech/ontology/compliance>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/compliance/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.003.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS Compliance Ontology"@en, "Ontologia de Compliance ExchangeOS"@pt ;
     dct:description "BACEN classification + IOF + reporting + sanctions screening."@en .
 

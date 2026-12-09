@@ -9,7 +9,9 @@
 <http://exchangeos.revenu.tech/ontology/quote>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/quote/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.007.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS Quote Ontology"@en, "Ontologia de Cotação ExchangeOS"@pt ;
     dct:description "Quote + RFQ aggregates with bid/ask economics + TTL validity window."@en .
 

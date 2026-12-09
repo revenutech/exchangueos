@@ -7,7 +7,9 @@
 <http://exchangeos.revenu.tech/ontology/risk>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/risk/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.009.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS Risk Ontology"@en, "Ontologia de Risco"@pt ;
     dct:description "Trading limits + breach detection. Cite RN_FX_015."@en .
 

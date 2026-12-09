@@ -8,7 +8,9 @@
 <http://exchangeos.revenu.tech/ontology/netreport>
     a owl:Ontology ;
     owl:versionIRI <http://exchangeos.revenu.tech/ontology/netreport/1.2.0> ;
-    owl:versionInfo "1.2.0" ;
+    dct:identifier "RONT.024.004.01" ;
+    owl:versionInfo "01" ;
+    dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS Net Report Ontology"@en, "Ontologia de Relatório Líquido"@pt ;
     dct:description "End-of-cycle netting summary aligned with camt.088."@en .
 
