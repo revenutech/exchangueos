@@ -8,8 +8,10 @@ allowed-tools: [Bash]
 Build cross-platform via Task (Taskfile.yml):
 
 ```bash
-task build
+REVENU_GATE_SEM_BANCO=1 /private/tmp/revenu-gate-pesado.sh exchangeos task build
 ```
+
+O build vai pela fila da máquina (DV 9544), nunca direto.
 
 Builds (`Taskfile.yml`, tarefa `build`):
 - bin/exchangeos-api

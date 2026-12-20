@@ -27,7 +27,7 @@ Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade
 - Domain events recordados via `RecordEvent(e)` (flushed apos Save via outbox)
 - Specifications composable (And/Or/Not)
 - Zero infra imports no domain layer
-- Coverage domain >= 90%
+- Coverage domain: piso 80% (bloqueia), meta 90%; o N2 compara head com base (catraca), e o piso que faltar vira dívida da MS de testes (decisão do dono, 2026-12-20)
 
 ## Workflows
 

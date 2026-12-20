@@ -129,7 +129,7 @@ tasks:
       - go test -race -count=1 -short ./...
 
   test:integration:
-    desc: Integration tests against shared CRDB hub TLS
+    desc: Integration tests (need a CRDB; forbidden without an owner exception, DV 2397/4839/9564)
     cmds:
       - go test -race -count=1 -tags=integration ./tests/integration/...
 
@@ -184,12 +184,12 @@ tasks:
       - cosign verify --certificate-identity-regexp '.*' --certificate-oidc-issuer-regexp '.*' "{{.IMAGE_REGISTRY}}/exchangeos-api:{{.IMAGE_TAG}}"
 
   # ─────────────────────────────────────────────────────────────
-  # Database (CockroachDB shared hub TLS — NEVER inline --insecure)
+  # Database (CockroachDB TLS verify-full — NEVER inline --insecure)
   # ─────────────────────────────────────────────────────────────
   db:up:
     desc: The shared cockroachdb hub was removed on 2026-11-10 (MS-024i 1.13)
     cmds:
-      - echo "db:up: the cockroachdb hub was removed on 2026-11-10; use the local mesh (malha-local) or tests/ci-local/migracoes-ida-e-volta.sh" >&2; exit 1
+      - echo "db:up: the cockroachdb hub was removed on 2026-11-10; the mesh has no exchangeos override nor database yet (NavigatorOS, 2026-12-20); use tests/ci-local/migracoes-ida-e-volta.sh" >&2; exit 1
 
   db:migrate:
     desc: Run migrations 000001-000020
@@ -206,7 +206,7 @@ tasks:
     desc: Reset CRDB (destructive — requires CONFIRM=yes)
     cmds:
       - test "$CONFIRM" = "yes" || (echo "Aborted: set CONFIRM=yes"; exit 1)
-      - echo "db:reset: the cockroachdb hub was removed on 2026-11-10; reset the local mesh database instead" >&2; exit 1
+      - echo "db:reset: the cockroachdb hub was removed on 2026-11-10; the mesh has no exchangeos database yet (NavigatorOS, 2026-12-20)" >&2; exit 1
 
   # ─────────────────────────────────────────────────────────────
   # Docker / Compose

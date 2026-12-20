@@ -27,7 +27,7 @@
         ▼       ▼       ▼       ▼      ▼        ▼        ▼
    ┌──────┐ ┌────┐ ┌────┐ ┌─────┐ ┌─────┐ ┌──────┐ ┌──────┐
    │CRDB  │ │Kfk │ │OTel│ │Vault│ │ldgr │ │acct  │ │auth  │
-   │hub   │ │    │ │    │ │     │ │ OS  │ │ OS   │ │OS    │
+   │      │ │    │ │    │ │     │ │ OS  │ │ OS   │ │OS    │
    │TLS   │ │    │ │    │ │     │ │     │ │      │ │      │
    └──────┘ └────┘ └────┘ └─────┘ └─────┘ └──────┘ └──────┘
 ```
@@ -62,11 +62,11 @@
 | Layer | Tech |
 |-------|------|
 | Language | Go 1.25 |
-| Database | CockroachDB v24.3.32 (shared hub TLS) |
+| Database | CockroachDB v24.3.32, TLS verify-full; sem banco na malha hoje: o hub compartilhado saiu em 2026-11-10 e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Quando entrar, o padrão é TLS verify-full, como nos outros módulos; nunca `--insecure` |
 | Messaging | Kafka KRaft 3-broker + IBM MQ bridge |
 | Streaming | Apache Flink (NOP realtime + CEP fraud) |
 | Observability | OpenTelemetry + Tempo + Mimir + Loki + Grafana |
-| Auth | IdentityOS (gRPC :9084) + KeycloakOS v26.5.3 + Vault |
+| Auth | IdentityOS (gRPC :9091) + KeycloakOS v26.5.3 + Vault |
 | API | gRPC + REST (OpenAPI 3.1) + AsyncAPI 3.0 |
 | Container | Distroless multi-arch (amd64 + arm64) |
 | Orchestration | GKE Autopilot 1.29+ + Helm + Argo Rollouts + GitOps ArgoCD |
