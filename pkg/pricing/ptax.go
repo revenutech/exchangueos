@@ -10,7 +10,10 @@ import (
 
 // PTAX models the BACEN daily PTAX fixing computed from 4 windows
 // surveyed at 10:00 / 11:00 / 12:00 / 13:00 São Paulo local time.
-// Reference: Resolução BCB 277/2022 (Capítulo I, art. 2-3).
+// Reference: Resolução BCB 45/2020, arts. 2-4 (in force since 2021-01-01; it
+// revoked Circular 3.506). On differentiated-hours days the number and times of
+// the surveys are set by BCB communiqué (art. 2, § 1); this type models the
+// normal four-survey day only.
 //
 // Convention: rates are quoted as BRL per 1 USD (the public PTAX standard).
 type PTAX struct {
@@ -36,9 +39,10 @@ func (w PTAXWindow) Mid() decimal.Decimal {
 	return w.Bid.Add(w.Ask).Div(decimal.NewFromInt(2))
 }
 
-// WeightedFixing returns the official PTAX rate per Resolução BCB 277:
-// arithmetic mean of the 4 window mids, rounded with banker's rounding to 4 decimals
-// (BACEN's published display precision).
+// WeightedFixing returns the arithmetic mean of the 4 window mids, rounded with
+// banker's rounding to 4 decimals (BACEN's published display precision).
+// Resolução BCB 45, art. 4, defines only PTAX compra and venda (BidFixing and
+// AskFixing); this mid rate is an internal convenience, not a published rate.
 //
 // Errors:
 //   - ErrInvalidInput if any window has zero bid+ask (incomplete survey)

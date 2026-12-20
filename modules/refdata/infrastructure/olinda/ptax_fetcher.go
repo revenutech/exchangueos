@@ -4,9 +4,12 @@
 //
 //	https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata
 //
-// Endpoint used: CotacaoDolarPeriodo (Cotação Dólar por Período). Filters a
-// date range, returns 4 windows per business date (Abertura, two
-// Intermediários, Fechamento PTAX).
+// Endpoint used: CotacaoMoedaPeriodo with moeda='USD'. For a normal business
+// day it returns the four surveys of Res. BCB 45, art. 2 (one "Abertura" and
+// three "Intermediário" bulletins, at the 10h, 11h, 12h and 13h windows) plus
+// the published "Fechamento", which is the mean of the four (art. 4) and shares
+// the 13h hour with the last survey. CotacaoDolarPeriodo is NOT usable here: it
+// returns only the closing rate, one row per day.
 package olinda
 
 import (
@@ -48,11 +51,11 @@ func (f *Fetcher) FetchPTAX(ctx context.Context, businessDate time.Time) (pricin
 	}
 	day := bd.Format("01-02-2006") // OLINDA uses MM-DD-YYYY
 
-	// CotacaoDolarPeriodo(dataInicial='MM-DD-YYYY',dataFinalCotacao='MM-DD-YYYY')?...
+	// CotacaoMoedaPeriodo(moeda='USD',dataInicial='MM-DD-YYYY',dataFinalCotacao='MM-DD-YYYY')?...
 	rel := fmt.Sprintf(
-		"/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"+
-			"?@dataInicial=%s&@dataFinalCotacao=%s&$top=20&$format=json",
-		url.QueryEscape("'"+day+"'"), url.QueryEscape("'"+day+"'"),
+		"/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"+
+			"?@moeda=%s&@dataInicial=%s&@dataFinalCotacao=%s&$top=20&$format=json",
+		url.QueryEscape("'USD'"), url.QueryEscape("'"+day+"'"), url.QueryEscape("'"+day+"'"),
 	)
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f.BaseURL+rel, nil)
@@ -76,7 +79,7 @@ func (f *Fetcher) FetchPTAX(ctx context.Context, businessDate time.Time) (pricin
 			CotacaoCompra   decimal.Decimal `json:"cotacaoCompra"`
 			CotacaoVenda    decimal.Decimal `json:"cotacaoVenda"`
 			DataHoraCotacao string          `json:"dataHoraCotacao"` // "YYYY-MM-DD HH:MM:SS.SSS"
-			TipoBoletim     string          `json:"tipoBoletim"`     // Abertura | Intermediário | Fechamento PTAX
+			TipoBoletim     string          `json:"tipoBoletim"`     // Abertura | Intermediário | Fechamento
 		} `json:"value"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
@@ -86,9 +89,15 @@ func (f *Fetcher) FetchPTAX(ctx context.Context, businessDate time.Time) (pricin
 	return buildPTAX(bd, body.Value)
 }
 
-// buildPTAX maps OLINDA rows into a PTAX struct, choosing one row per window.
-// The 4 BACEN windows correspond to São Paulo hours 10/11/12/13. We map by
-// timestamp hour: 10 → window[0], 11 → window[1], 12 → window[2], 13 → window[3].
+// buildPTAX maps OLINDA rows into a PTAX struct, one survey per window.
+//
+// The closing row ("Fechamento"; older payloads say "Fechamento PTAX") is the
+// published result, not a survey, so it is skipped. The remaining rows must be
+// exactly the four surveys of a normal day, one per window hour 10/11/12/13
+// (Res. BCB 45, art. 2, I and II). On differentiated-hours days the BCB sets a
+// different number of surveys by communiqué (art. 2, § 1); pricing.PTAX holds
+// four windows only, so those days are rejected here instead of being filled
+// with the closing rate.
 func buildPTAX(businessDate time.Time, rows []struct {
 	CotacaoCompra   decimal.Decimal `json:"cotacaoCompra"`
 	CotacaoVenda    decimal.Decimal `json:"cotacaoVenda"`
@@ -98,21 +107,38 @@ func buildPTAX(businessDate time.Time, rows []struct {
 	wantHours := [4]int{10, 11, 12, 13}
 	got := [4]*pricing.PTAXWindow{}
 
+	surveys := 0
 	for _, r := range rows {
 		ts, err := parseOlindaTS(r.DataHoraCotacao)
 		if err != nil {
 			return pricing.PTAX{}, fmt.Errorf("olinda: parse ts %q: %w", r.DataHoraCotacao, err)
 		}
-		hour := ts.Hour()
+		if isClosingRow(r.TipoBoletim) {
+			continue
+		}
+		surveys++
+		idx := -1
 		for i, h := range wantHours {
-			if hour == h {
-				got[i] = &pricing.PTAXWindow{
-					Hour: h,
-					Bid:  r.CotacaoCompra,
-					Ask:  r.CotacaoVenda,
-				}
+			if ts.Hour() == h {
+				idx = i
 			}
 		}
+		if idx < 0 {
+			return pricing.PTAX{}, fmt.Errorf("olinda: unexpected survey hour=%d (%q)", ts.Hour(), r.DataHoraCotacao)
+		}
+		if got[idx] != nil {
+			return pricing.PTAX{}, fmt.Errorf("olinda: duplicate survey hour=%d", wantHours[idx])
+		}
+		got[idx] = &pricing.PTAXWindow{
+			Hour: wantHours[idx],
+			Bid:  r.CotacaoCompra,
+			Ask:  r.CotacaoVenda,
+		}
+	}
+	if surveys != len(wantHours) {
+		return pricing.PTAX{}, fmt.Errorf(
+			"olinda: got %d surveys on %s, want 4 (differentiated-hours day? Res. BCB 45, art. 2, § 1)",
+			surveys, businessDate.Format("2006-01-02"))
 	}
 
 	var windows [4]pricing.PTAXWindow
@@ -126,6 +152,14 @@ func buildPTAX(businessDate time.Time, rows []struct {
 		Date:    time.Date(businessDate.Year(), businessDate.Month(), businessDate.Day(), 0, 0, 0, 0, time.UTC),
 		Windows: windows,
 	}, nil
+}
+
+// isClosingRow reports whether a bulletin is the published closing PTAX rather
+// than one of the surveys. CotacaoDolarPeriodo rows carry no tipoBoletim at all
+// and are closing rates too.
+func isClosingRow(tipoBoletim string) bool {
+	t := strings.TrimSpace(tipoBoletim)
+	return t == "" || strings.HasPrefix(t, "Fechamento")
 }
 
 // parseOlindaTS accepts OLINDA's "YYYY-MM-DD HH:MM:SS(.fff)?" format.
