@@ -7,25 +7,37 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-// IOFRate is the canonical rate table per Decreto 12.499/2025.
+// IOF-câmbio rates (as fractions) by operation type.
 //
-// Rates (as fractions):
+// Card rates follow Decreto 6.306/2007, art. 15-B, as worded by Decreto
+// 12.499/2025 (in force since 2025-06-11 under the ADC 96 injunction); see the
+// knowledge corpus cambio-bcb, fontes/regulacao/14-iof-cambio.md:
 //
-//	0.0000  Export receipts (isentos)
-//	0.0038  Default FX operations (remessas e compras de moeda)
-//	0.0110  Travel cash, prepaid travel cards
-//	0.0638  Loans (empréstimos externos com prazo médio < 180 dias)
-//	0.0110  Credit card international transactions
-//	0.0625  Insurance abroad (seguros no exterior)
+//	0.0350  VII   purchases abroad through a cross-border arrangement (credit or debit card)
+//	0.0000  VIII  the same, when the user is the Union, a state, a municipality, the DF or their foundations and autarchies
+//	0.0350  IX    withdrawals abroad through a cross-border arrangement
+//	0.0350  X     prepaid international card loads and traveller's cheques
+//	0.0000  V     inflows covering spending in Brazil with a card issued abroad
 //
-// Source: Receita Federal Decreto 12.499/2025 + Receita interpretation notes.
+// The non-card rates below were NOT reviewed against Decreto 12.499 in this
+// change. The corpus gives different values for several of them (e.g. cash
+// purchase, inciso XX, 3.5%; outflows not covered elsewhere, inciso XXIV,
+// 3.5%; external loans, inciso XII, 3.5%); fixing them is a separate change.
 const (
 	IOFExport     = "0.0000"
 	IOFDefault    = "0.0038"
 	IOFTravelCash = "0.0110"
 	IOFLoan       = "0.0638"
-	IOFCreditCard = "0.0110"
 	IOFInsurance  = "0.0625"
+
+	IOFCardPurchase             = "0.0350" // art. 15-B, VII
+	IOFCardPurchasePublicEntity = "0.0000" // art. 15-B, VIII
+	IOFCardWithdrawal           = "0.0350" // art. 15-B, IX
+	IOFPrepaidCard              = "0.0350" // art. 15-B, X
+	IOFCardForeignIssuedInbound = "0.0000" // art. 15-B, V
+
+	// IOFCreditCard is kept for callers of the old name; it is the art. 15-B, VII rate.
+	IOFCreditCard = IOFCardPurchase
 )
 
 // ErrUnknown signals that no rule matched.
@@ -40,16 +52,21 @@ type IOFCalculator struct {
 // Override / extend via `extra`.
 func NewIOFCalculator(extra ...map[string]decimal.Decimal) *IOFCalculator {
 	rates := map[string]decimal.Decimal{
-		"EXPORT":            decimal.RequireFromString(IOFExport),
-		"DEFAULT":           decimal.RequireFromString(IOFDefault),
-		"REMESSA":           decimal.RequireFromString(IOFDefault),
-		"IMPORT":            decimal.RequireFromString(IOFDefault),
-		"TRAVEL_CASH":       decimal.RequireFromString(IOFTravelCash),
-		"TRAVEL_CARD":       decimal.RequireFromString(IOFTravelCash),
-		"CREDIT_CARD":       decimal.RequireFromString(IOFCreditCard),
-		"LOAN_SHORT":        decimal.RequireFromString(IOFLoan),
-		"INSURANCE_FOREIGN": decimal.RequireFromString(IOFInsurance),
-		"INVESTMENT":        decimal.RequireFromString(IOFDefault),
+		"EXPORT":          decimal.RequireFromString(IOFExport),
+		"DEFAULT":         decimal.RequireFromString(IOFDefault),
+		"REMESSA":         decimal.RequireFromString(IOFDefault),
+		"IMPORT":          decimal.RequireFromString(IOFDefault),
+		"TRAVEL_CASH":     decimal.RequireFromString(IOFTravelCash),
+		"TRAVEL_CARD":     decimal.RequireFromString(IOFPrepaidCard),
+		"CREDIT_CARD":     decimal.RequireFromString(IOFCardPurchase),
+		"DEBIT_CARD":      decimal.RequireFromString(IOFCardPurchase),
+		"CARD_WITHDRAWAL": decimal.RequireFromString(IOFCardWithdrawal),
+
+		"CARD_PURCHASE_PUBLIC_ENTITY": decimal.RequireFromString(IOFCardPurchasePublicEntity),
+		"CARD_FOREIGN_ISSUED_INBOUND": decimal.RequireFromString(IOFCardForeignIssuedInbound),
+		"LOAN_SHORT":                  decimal.RequireFromString(IOFLoan),
+		"INSURANCE_FOREIGN":           decimal.RequireFromString(IOFInsurance),
+		"INVESTMENT":                  decimal.RequireFromString(IOFDefault),
 	}
 	for _, m := range extra {
 		for k, v := range m {
