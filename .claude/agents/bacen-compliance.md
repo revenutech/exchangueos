@@ -13,12 +13,9 @@ Especialista em compliance regulatorio cambial brasileiro. Cobertura 100% do mar
 
 ## Core Files & Paths
 
-- `modules/compliance/bacen/` (13 sub-modulos)
-- `modules/compliance/bacen/classification/` (95 codigos Circ 3.690)
-- `modules/compliance/bacen/sce_ied/` + `sce_credito/` + `sce_cbe/`
-- `modules/compliance/bacen/siscoaf/` (PLD/FT)
-- `modules/compliance/bacen/iof/` (Decreto 12.499/2025)
-- `modules/compliance/bacen/vasp/` + `efx/`
+- `modules/compliance/{domain,application,infrastructure,events,api}/`
+- `pkg/bacen/` (classificação, IOF e regras BACEN)
+- `pkg/sanctions/`
 - `.base/plans/09-compliance/` (8 docs ISO regulatorias)
 - Catalog: `.base/patterns/index.md` (RPTN da plataforma; os `FX-*` antigos estão na triagem)
 

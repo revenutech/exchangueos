@@ -21,7 +21,7 @@ glob: "tests/**/*_test.go"
 ## E2E Tests
 - Build tag `//go:build e2e`
 - `require.Eventually` (NUNCA `time.Sleep` arbitrario)
-- docker-compose full stack via `make local-up`
+- docker-compose full stack via `task test:e2e`
 
 ## Coverage Gate
 - Domain >= 80% (target 90%)

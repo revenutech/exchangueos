@@ -76,7 +76,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 | ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
 | Flows | `.base/flows/<subdomain>/RFLW.DDD.FFF.VV.md` (Mermaid; `**Code:**` under the title) |
 | Patterns | `.base/patterns/index.md` (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue (removed 2026-12-19) |
-| API contracts | `proto/exchangeos/v1/*.proto`, `api/openapi/exchangeos-v1.yaml`, `api/asyncapi/exchangeos-v1.yaml` |
+| API contracts | `proto/exchangeos/v1/*.proto` |
 | Migrations | `migrations/000NNN_*.up.sql` + `*.down.sql` |
 | Plans | `.base/plans/` (milestones in `milestones/{backlog,active,delivered,cancelled}/`, shape of `baremetal/.base/plans/CONVENTIONS.md` § 6) |
 
@@ -97,7 +97,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 
 ## Agents (subagents disponiveis em `.claude/agents/`)
 
-Para tarefas complexas, **delegue para subagents especializados em paralelo**:
+Subagentes multiplicam custo e tempo: cada um refaz o contexto e você relê o relatório. Delegue só trilhas grandes e de fato independentes (ex.: módulos sem relação, varredura ampla de arquivos); faça direto o que cabe em poucas chamadas, e não use subagente para revisar o próprio trabalho. Agentes disponíveis:
 
 | Agent | Quando usar |
 |-------|-------------|
@@ -119,22 +119,15 @@ Para tarefas complexas, **delegue para subagents especializados em paralelo**:
 
 Ver [`.claude/agents/`](./.claude/agents/) para definicoes completas.
 
-## Skills (em `.claude/skills/`)
+## Comandos (em `.claude/commands/`)
 
-Skills sao **comandos especializados** invocaveis via slash command:
-
-- `/fx-trade-book` — Book a new FX trade end-to-end
-- `/fx-pricing-test` — Run pricing golden test cases (BIS/CME/PTAX)
-- `/bacen-compliance-check` — Validate operation against BACEN rules
-- `/ontology-validate` — Run SHACL validation on `.base/ontology/`
-- `/integration-audit` — Run 4-vector × 13-module integration audit
-- `/cost-savings-report` — Generate weekly GitHub Actions cost savings report
+`/agent`, `/audit`, `/build`, `/dash`, `/lint`, `/milestone`, `/parallel`, `/security-scan`, `/status`, `/test`.
 
 ## Quando Pedir Ajuda
 
 - Domain modeling dubio: invoke `fx-domain` agent
 - Regulatory compliance unclear: invoke `bacen-compliance` agent
-- Cross-cutting (security + observability + data): invoke MULTIPLE agents em paralelo
+- Cross-cutting: delegue as trilhas independentes e grandes; o resto, faça direto
 
 ## Comunicacao
 

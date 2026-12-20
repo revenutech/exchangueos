@@ -1,6 +1,6 @@
 # `.claude/skills/` — Slash Commands Especializados
 
-> **Skills** = slash commands invocaveis no Claude Code (ex: `/fx-trade-book`)
+> Rascunhos de skill. O Claude Code só carrega `.claude/skills/<nome>/SKILL.md`; estes arquivos soltos não carregam.
 > Cada skill encapsula um fluxo recorrente do projeto
 
 ## Catalogo (6 skills iniciais)
@@ -45,6 +45,6 @@ Slash command: `/<skill-name>` [args]
 
 ## Como Adicionar Nova Skill
 
-1. Criar `.claude/skills/<name>.md` com template
+1. Criar `.claude/skills/<name>/SKILL.md` com template
 2. Update este `index.md`
 3. Invocar via slash command no Claude Code

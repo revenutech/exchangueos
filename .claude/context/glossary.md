@@ -55,8 +55,8 @@
 
 ## Internal
 
-- **Allenty** — Revenu enterprise planning framework
-- **RN_FX_NNN** — Business rule code (50 rules total)
+- **Allenty** — base de contexto da plataforma (DV, revenu-mcp); antigo `cognee-revenu`
+- **RN_FX_NNN** — alias de regra de domínio; catálogo em `.base/rules/index.md`
 - **RFLW.024.NNN.NN** — Flow code (Revenu FLoW, domain 024 = ExchangeOS)
-- **FX-* patterns** — 850 patterns em 20 catalogs
+- **RPTN** — padrões da plataforma aplicados; ver `.base/patterns/index.md`
 - **BC (Bounded Context)** — 14 BCs em ExchangeOS

@@ -30,4 +30,4 @@
 | RN_FX_039 | COS para SISCOAF ate 1 dia util apos decisao |
 | RN_FX_046 | Penalidade ate R$ 250k por descumprimento |
 
-Ver full list em .base/plans/02-core-domain/business-rules.md
+Ver o catálogo em `.base/rules/index.md`
