@@ -60,7 +60,7 @@ Spend 30 min in each section:
 | `.base/ontology/` | 9 OWL 2 DL ontologies | `trade.ttl` |
 | `.base/flows/` | 8 Mermaid sequence diagrams | `trade/RFLW.024.001.01.md` |
 | `.base/dictionary/` | 5 Mermaid erDiagram + sync rule | `erd-trade-domain.md` |
-| `.base/plans/01-architecture/patterns/` | 6 pattern catalogs (27 docs) | `README.md` |
+| `.base/patterns/` | Patterns (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue | `.base/patterns/index.md` |
 | `cmd/` | 7 binaries (api/worker/migrator/cls-cycle/eod/mq-bridge/cred-rotator) | `cmd/api/main.go` |
 | `modules/` | 14 bounded contexts × {domain, application, infrastructure, api} | `modules/trade/` (canonical template) |
 | `pkg/` | Shared libs: pricing, iso20022, bacen, outbox, health | `pkg/pricing/doc.go` |

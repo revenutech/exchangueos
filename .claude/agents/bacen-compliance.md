@@ -20,7 +20,7 @@ Especialista em compliance regulatorio cambial brasileiro. Cobertura 100% do mar
 - `modules/compliance/bacen/iof/` (Decreto 12.499/2025)
 - `modules/compliance/bacen/vasp/` + `efx/`
 - `.base/plans/09-compliance/` (8 docs ISO regulatorias)
-- Catalog: `FX-IAM-*` + relevant em `.base/plans/01-architecture/patterns/`
+- Catalog: `.base/patterns/index.md` (RPTN da plataforma; os `FX-*` antigos estão na triagem)
 
 ## Conventions & Rules
 

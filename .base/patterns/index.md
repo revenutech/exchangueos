@@ -1,6 +1,6 @@
 # Catálogo de padrões — exchangeos
 
-Padrões (`RPTN`) deste repositório. Os transversais vivem no catálogo da plataforma, [`cognee-revenu/.base/patterns/plataforma/`](../../../cognee-revenu/.base/patterns/plataforma/index.md) (domínio 091, `RADR.091.018.01`, ADR-018 da plataforma), e citam-se aqui qualificados: `cognee-revenu:PTN-NNN`. Os padrões próprios do módulo, quando existirem, entram na primeira tabela com o código do domínio do módulo (registro de domínios no `baremetal/.base/plans/CONVENTIONS.md` § 3). Template: [`_template.md`](_template.md). Um estado só muda citando a decisão O do dono (O126, `RFLW.091.035`).
+Padrões (`RPTN`) deste repositório. Os transversais vivem no catálogo da plataforma, [`allenty/.base/patterns/plataforma/`](../../../allenty/.base/patterns/plataforma/index.md) (domínio 091, `RADR.091.018.01`, ADR-018 da plataforma), e citam-se aqui qualificados: `cognee-revenu:PTN-NNN`. Os padrões próprios do módulo, quando existirem, entram na primeira tabela com o código do domínio do módulo (registro de domínios no `baremetal/.base/plans/CONVENTIONS.md` § 3). Template: [`_template.md`](_template.md). Um estado só muda citando a decisão O do dono (O126, `RFLW.091.035`).
 
 **Precedência (cognee-revenu:ADR-019):** fundação → ontologia → ADR → **padrão** → regra → fluxo. Um padrão descreve; quem obriga é a regra (cognee-revenu:RN_CTX_027). A correção de um defeito em direção a um padrão está no catálogo `RFIX` (ledgeros, domínio 053), fora da precedência (cognee-revenu:O162).
 
@@ -17,14 +17,60 @@ Medido em `origin/develop` = `6d23578`, 2026-10-24 BRT (MS-018 6.2). Alcance: ve
 
 | Padrão | Título | Estado na plataforma | Aplica | Evidência | Chamadores alcançáveis | Correção (`RFIX`) |
 |---|---|---|---|---|---|---|
-| [`cognee-revenu:PTN-004`](../../../cognee-revenu/.base/patterns/plataforma/PTN-004-versionamento-de-eventos.md) | Versionamento de eventos | ACEITE | **sim** | `internal/erasure/auditadapter.go:22`: `auditSchemaVersion  = "v1"` | 2 — `internal/erasure/auditadapter.go` | FIX-009 |
-| [`cognee-revenu:PTN-006`](../../../cognee-revenu/.base/patterns/plataforma/PTN-006-outbox-transacional.md) | Outbox transacional | ACEITE | **sim** | `internal/erasure/auditadapter.go:95`: `INSERT INTO outbox_events (` | 1 — `internal/erasure/executor.go` | FIX-002, FIX-003 |
-| [`cognee-revenu:PTN-016`](../../../cognee-revenu/.base/patterns/plataforma/PTN-016-ddd-tatico.md) | DDD tático (agregado, objeto de valor, evento de domínio, repositório) | ACEITE | **sim** | `internal/eventbus/publisher_adapters.go:15`: `func (p QuotePublisher) Publish(ctx context.Context, events []qdomain.DomainE…` | 14 — `internal/eventbus/eventbus.go` | FIX-023 |
-| [`cognee-revenu:PTN-019`](../../../cognee-revenu/.base/patterns/plataforma/PTN-019-mensageria-kafka.md) | Mensageria Kafka — tópico, chave, grupo, produtor e offset | PROPOSTO | **parcial** | sem chamador alcançável a partir de cmd/ | — | FIX-001, FIX-009 |
-| [`cognee-revenu:PTN-020`](../../../cognee-revenu/.base/patterns/plataforma/PTN-020-stack-geral.md) | Stack geral dos módulos Go e layout de módulo | PROPOSTO | **sim** | `go.mod`: go 1.26.10 | — | FIX-015, FIX-016, FIX-017, FIX-024 |
-| [`cognee-revenu:PTN-023`](../../../cognee-revenu/.base/patterns/plataforma/PTN-023-portas-e-adaptadores.md) | Portas e adaptadores (arquitetura hexagonal) | PROPOSTO | **parcial** | `modules/admin/infrastructure/memory/repos.go` | — | FIX-015 |
+| [`cognee-revenu:PTN-004`](../../../allenty/.base/patterns/plataforma/PTN-004-versionamento-de-eventos.md) | Versionamento de eventos | ACEITE | **sim** | `internal/erasure/auditadapter.go:22`: `auditSchemaVersion  = "v1"` | 2 — `internal/erasure/auditadapter.go` | FIX-009 |
+| [`cognee-revenu:PTN-006`](../../../allenty/.base/patterns/plataforma/PTN-006-outbox-transacional.md) | Outbox transacional | ACEITE | **sim** | `internal/erasure/auditadapter.go:95`: `INSERT INTO outbox_events (` | 1 — `internal/erasure/executor.go` | FIX-002, FIX-003 |
+| [`cognee-revenu:PTN-016`](../../../allenty/.base/patterns/plataforma/PTN-016-ddd-tatico.md) | DDD tático (agregado, objeto de valor, evento de domínio, repositório) | ACEITE | **sim** | `internal/eventbus/publisher_adapters.go:15`: `func (p QuotePublisher) Publish(ctx context.Context, events []qdomain.DomainE…` | 14 — `internal/eventbus/eventbus.go` | FIX-023 |
+| [`cognee-revenu:PTN-019`](../../../allenty/.base/patterns/plataforma/PTN-019-mensageria-kafka.md) | Mensageria Kafka — tópico, chave, grupo, produtor e offset | PROPOSTO | **parcial** | sem chamador alcançável a partir de cmd/ | — | FIX-001, FIX-009 |
+| [`cognee-revenu:PTN-020`](../../../allenty/.base/patterns/plataforma/PTN-020-stack-geral.md) | Stack geral dos módulos Go e layout de módulo | PROPOSTO | **sim** | `go.mod`: go 1.26.10 | — | FIX-015, FIX-016, FIX-017, FIX-024 |
+| [`cognee-revenu:PTN-023`](../../../allenty/.base/patterns/plataforma/PTN-023-portas-e-adaptadores.md) | Portas e adaptadores (arquitetura hexagonal) | PROPOSTO | **parcial** | `modules/admin/infrastructure/memory/repos.go` | — | FIX-015 |
 
 **Sem sinal neste repositório:** `PTN-003`, `PTN-005`, `PTN-007`, `PTN-008`, `PTN-009`, `PTN-010`, `PTN-011`, `PTN-012`, `PTN-013`, `PTN-014`, `PTN-015`, `PTN-017`, `PTN-018`, `PTN-021`, `PTN-022`.
+
+## Triagem do catálogo antigo (`plans/01-architecture/patterns/`)
+
+Medida em 2026-12-19 contra `allenty` `6a5739cc`, no molde da triagem do authorityos
+(MS-016 2.16). O catálogo `FX-*` era anterior ao `RADR.091.018.01`: 6 arquivos, 27
+padrões escritos (o `README` declarava 865, e os outros 838 eram linhas «extend on
+demand» sem texto), sem código `RPTN`, sem ADR que adota e sem exemplo medido. Cada
+padrão escrito tem destino num padrão da plataforma ou num ADR deste módulo, por isso
+nenhum vira `RPTN.024` e não há código para a sessão Allenty numerar. Os 8 arquivos
+(`200`, `201`, `202`, `205`, `206`, `210`, `README` e `TEMPLATE`) saíram em 2026-12-19,
+por pedido do dono nesta sessão; o histórico fica no git.
+
+| alias antigo | padrão | destino | o que muda na saída |
+|---|---|---|---|
+| `FX-GP-001` | Construtor de agregado devolve `(*T, error)` | `RPTN.091.016.01` (PTN-016 DDD tático) | nada |
+| `FX-GP-002` | Precisão decimal | ADR-003 (`RADR.024.003.01`): é decisão, não padrão | nada |
+| `FX-GP-003` | Receptor ponteiro na mutação do agregado | `RPTN.091.016.01` | nada |
+| `FX-GP-004` | Erros sentinela com `errors.Is` | `RPTN.091.016.01` (erros de domínio) | nada |
+| `FX-GP-005` | Integrações opcionais por build tag | ADR-012 (`RADR.024.012.01`): é decisão | nada |
+| `FX-DDD-001` | Raiz do agregado como entrada única | `RPTN.091.016.01`, `RPTN.091.043.01` (PTN-043 fronteira de agregado) | nada |
+| `FX-DDD-002` | Outros agregados só por ID | `RPTN.091.043.01` | nada |
+| `FX-DDD-003` | Concorrência otimista por `version` | `RPTN.091.018.01` (PTN-018 lock otimista) | nada |
+| `FX-DDD-004` | Evento de domínio por `RecordEvent` e flush no outbox | `RPTN.091.016.01`, `RPTN.091.006.01` | nada |
+| `FX-EDA-001` | Outbox transacional | `RPTN.091.006.01` (PTN-006), `RPTN.091.032.01` (PTN-032 publicador); ADR-011 | nada |
+| `FX-EDA-002` | Entrega at-least-once e consumidor idempotente | `RPTN.091.007.01` (PTN-007), `RPTN.091.030.01` (PTN-030 inbox) | nada |
+| `FX-EDA-003` | Barramento em processo entre contextos | sem padrão: é o *stop-gap* de `internal/eventbus` (ADR-009 § Contexto); o destino é `RPTN.091.032.01` | deixa de ser padrão e passa a desvio declarado |
+| `FX-EDA-004` | Nome de evento `<context>.<action>.v<N>` | `RPTN.091.033.01` (PTN-033 desenho de evento), `RPTN.091.004.01` (PTN-004 versionamento) | o nome vem do catálogo de mensagens (`.claude/rules/identificadores-de-mensagem.md`) |
+| `FX-CP-001` | `DECIMAL(36,18)` para dinheiro e taxa | ADR-003; `RPTN.091.025.01` (PTN-025 dicionário de dados) | a escala diverge da do `CLAUDE.md` (`NUMERIC(20,8)` taxa, `(20,2)` dinheiro): o ADR-003 decide |
+| `FX-CP-002` | PK `gen_random_uuid()` contra *hot-spot* | `RPTN.091.012.01` (PTN-012 chaves e índices) | nada |
+| `FX-CP-004` | Índice parcial para o subconjunto quente | `RPTN.091.012.01` | nada |
+| `FX-CP-008` | `pgxpool` com vida limitada | `RPTN.091.024.01` (PTN-024 layout de serviço Go), `RPTN.091.011.01` (PTN-011) | nada |
+| `FX-CP-009` | Upsert `ON CONFLICT DO UPDATE` | `RPTN.091.018.01` no `Save` com versão; `RPTN.091.030.01` no inbox | o upsert sem conferir `version` é o antipadrão do PTN-018 |
+| `FX-KP-001` | Produtor idempotente, `acks=all`, zstd | `RPTN.091.019.01` (PTN-019 mensageria Kafka), `RPTN.091.032.01` | nada |
+| `FX-KP-002` | Tópico `exchangeos.<bc>.events` | `RPTN.091.019.01` | deixa de valer: o tópico deriva da base do identificador da mensagem (`revenu.<area>.NNN`) |
+| `FX-KP-003` | `partition_key = aggregate_id` | `RPTN.091.019.01`, `RPTN.091.006.01` | nada |
+| `FX-KP-004` | ACL por identidade de serviço | `RPTN.091.009.01` (PTN-009 segurança em EDA), `RPTN.091.019.01` | nada |
+| `FX-DS-001` | Lefthook em três camadas | ADR-005 (`RADR.024.005.01`): é decisão | nada |
+| `FX-DS-002` | Varredura de segurança no pre-push | ADR-005 (camada pre-push) | nada |
+| `FX-DS-003` | `forbidigo` como gate de política | ADR-005 (camada pre-commit); ADR-003 (o `float64` proibido) | nada |
+| `FX-DS-007` | Canary com Argo Rollouts | ADR-015 (`RADR.024.015.01`) | nada |
+| `FX-DS-008` | Workload Identity Federation | ADR-013 (`RADR.024.013.01`, DRAFT: o alvo GCP saiu) | nada |
+
+Padrão sem destino: 0. Os aliases `FX-*` que ainda aparecem em comentário de código
+(`FX-GP-040`, `FX-DOC-001`, `FX-COMMIT-001..025`, `FX-COMMIT-002`, `FX-API-001`,
+`FX-API-008`, `FX-XOS-001`) nunca tiveram texto no catálogo: são marcas soltas, a
+trocar pelo código do padrão ou do ADR quando o arquivo for tocado.
 
 ---
 

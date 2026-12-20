@@ -60,7 +60,7 @@ task db:reset CONFIRM=yes # destructive — last resort only
 - ERDs: `.base/dictionary/domain/`
 - Flow diagrams: `.base/flows/`
 - Ontology: `.base/ontology/`
-- Pattern catalogs: `.base/plans/01-architecture/patterns/`
+- Pattern catalogue: `.base/patterns/index.md`
 
 ## 🧪 Test surfaces
 
