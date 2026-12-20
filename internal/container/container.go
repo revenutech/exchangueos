@@ -148,6 +148,17 @@ func New(ctx context.Context, cfg *config.Config) (*Container, error) {
 	return c, nil
 }
 
+// refCLSEligibility answers trade's CLS eligibility question from refdata.
+type refCLSEligibility struct{ ref *refapp.Service }
+
+func (r refCLSEligibility) IsCLSEligible(ctx context.Context, ccy string) (bool, error) {
+	cur, err := r.ref.GetCurrency(ctx, ccy)
+	if err != nil {
+		return false, err
+	}
+	return cur.IsCLSEligible(), nil
+}
+
 // wireEventHandlers subscribes cross-context reactors to the in-process bus.
 // Currently: quote.accepted.v1 → trade.BookTrade (via QuoteAcceptedHandler).
 func (c *Container) wireEventHandlers() {
@@ -246,7 +257,7 @@ func (c *Container) wireMemory() {
 	tradeRepo := trademem.NewTradeRepo()
 	c.MemTradeRepo = tradeRepo
 	c.MemTradePublisher = trademem.NewNoopPublisher()
-	c.Trade = tradeapp.NewService(tradeRepo, eventbus.TradePublisher{Bus: c.EventBus})
+	c.Trade = tradeapp.NewService(tradeRepo, eventbus.TradePublisher{Bus: c.EventBus}, refCLSEligibility{c.RefData})
 
 	c.wireSettlement()
 }
@@ -327,7 +338,7 @@ func (c *Container) wirePostgres(pool *pgxpool.Pool) {
 
 	tradeRepo := tradepg.NewTradeRepo(pool)
 	c.MemTradePublisher = trademem.NewNoopPublisher()
-	c.Trade = tradeapp.NewService(tradeRepo, eventbus.TradePublisher{Bus: c.EventBus})
+	c.Trade = tradeapp.NewService(tradeRepo, eventbus.TradePublisher{Bus: c.EventBus}, refCLSEligibility{c.RefData})
 
 	c.wireSettlementPostgres(pool)
 }

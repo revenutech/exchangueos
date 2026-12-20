@@ -24,7 +24,7 @@ import (
 // tenant's trade gives NotFound, the same as an absent one.
 func TestTrade_OtherTenantIsNotFound(t *testing.T) {
 	ctx := context.Background()
-	svc := tradeapp.NewService(trademem.NewTradeRepo(), trademem.NewNoopPublisher())
+	svc := tradeapp.NewService(trademem.NewTradeRepo(), trademem.NewNoopPublisher(), nil) // bilateral only: no CLS eligibility needed
 	srv := tradeapi.NewGRPCServer(svc)
 	ownerID := uuid.New()
 	owner := &pb.TenantContext{TenantId: ownerID.String()}
