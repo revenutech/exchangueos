@@ -47,7 +47,7 @@
 11. **admin** — admi messages CLS (002/004/009/010/011/017)
 12. **risk** — TradingLimit, NOP, VaR
 13. **position** — Position keeping, MTM, P&L
-14. **compliance** — DEC, SCE-*, IOF, COS, sanctions
+14. **compliance** — registro no Sistema Câmbio, códigos SCE-IED/SCE-Crédito na operação, IOF, COS ao Coaf, sanctions. O `pkg/bacen/submission` ainda mira «DEC» e «SCE-*», que o corpus não sustenta para o registro da operação (`RKNW.368.004.01`; síntese `RKNW.368.002.01`, lacuna 3)
 
 ## Sync Patterns
 

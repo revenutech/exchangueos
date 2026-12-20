@@ -24,17 +24,21 @@
 
 ## BACEN
 
-- **DEC** — Declaracao Eletronica de Cambio (Lei 14.286/2021, obrigatoria > USD 10K)
-- **SCE-IED** — Sistema Capitais Estrangeiros — Investimento Estrangeiro Direto
-- **SCE-Credito** — Sucessor RDE-ROF (credito externo)
-- **SCE-CBE** — Capitais Brasileiros no Exterior
-- **SISCOAF** — COS (Comunicacao Operacao Suspeita) — PLD/FT
-- **IOF** — Imposto Operacoes Financeiras (cambio: 6 aliquotas Decreto 12.499/2025)
+> Corrigido em 2026-12-19 contra o corpus `cambio-bcb` (`RKNW.368`), em `knowledge/plataforma/cambio-bcb/` na raiz da plataforma. Códigos dos documentos no `index.md` do tema.
+
+- **Sistema Câmbio** — sistema do BCB onde a instituição registra cada evento da operação (contratação, alteração, liquidação, cancelamento, baixa), em horários e prazos do art. 78 da Res. BCB 277 (`RKNW.368.004.01`)
+- **DEC** — termo **sem base no corpus**: nenhuma norma lida menciona «Declaração Eletrônica de Câmbio», e a Lei 14.286 não traz corte de USD 10K para declaração. O registro da operação é no Sistema Câmbio; o corte de US$ 10 mil da Res. 277 é o de espécie (art. 12) (`RKNW.368.003.01`, lacuna 8; `RKNW.368.004.01`)
+- **SCE-IED** — Sistema de Capitais Estrangeiros — Investimento Estrangeiro Direto; o receptor informa, e o código SCE-IED do par receptor-investidor vai nas transferências ≥ US$ 100 mil (Res. BCB 278, arts. 21 e 34) (`RKNW.368.010.01`)
+- **SCE-Crédito** — crédito externo; o devedor informa, e o código SCE-Crédito vai em todas as transferências (Res. BCB 278, art. 21) (`RKNW.368.010.01`)
+- **CBE** — Capitais Brasileiros no Exterior: declaração do residente ao BCB (Res. BCB 279), anual de 15/2 a 5/4 e trimestral; **não existe «SCE-CBE»** (`RKNW.368.011.01`)
+- **Siscoaf / COS** — Comunicação de Operação Suspeita ao Coaf, pelo Siscoaf, até o dia útil seguinte à decisão (Circ. 3.978, art. 48, § 2º) — PLD/FT (`RKNW.368.015.01`)
+- **IOF-Câmbio** — alíquota por inciso do art. 15-B do Decreto 6.306 (incisos I a XXV, com XVII-A e XXI-A), na redação do Decreto 12.499/2025; a maioria das saídas a 3,5%; base em reais, fato gerador na liquidação. Não são «6 alíquotas» (`RKNW.368.016.01`; `RKNW.368.002.01`)
 - **PTAX** — BACEN fixing rate
-- **VASP/PSAV** — Virtual Asset Service Provider (regulacao 02/02/2026)
-- **eFX** — Electronic Foreign Exchange (Res 561/2026, USD 10K limit IPs)
+- **PSAV / SPSAV** — prestadora de serviços de ativos virtuais (Res. BCB 519, 520 e 521, vigência 2/2/2026). Limite de US$ 100 mil só para a SPSAV com contraparte não autorizada; US$ 500 mil para corretoras e afins (Res. 277, art. 29) (`RKNW.368.013.01`)
+- **eFX** — serviço de pagamento ou transferência internacional (Res. BCB 277, Título V, na redação da Res. 561, vigência 1º/10/2026); limite de US$ 10 mil nas modalidades limitadas do art. 49, inclusive investimento, e não um limite «para IPs» (`RKNW.368.007.01`)
+- **Classificação da finalidade** — 144 códigos dos Anexos III a VIII da Res. BCB 277, informados pelo cliente (art. 4º). A Circ. 3.690 («95 códigos») foi revogada (Res. 277, art. 86, XXIV) (`RKNW.368.005.01`; `RKNW.368.002.01`)
 - **Lei 14.286/2021** — Novo Marco Cambial
-- **Res BCB 277-561** — Resolucoes operacionais cambio
+- **Res. BCB 277/2022** — regulamento do mercado de câmbio, alterado por outras resoluções (337, 521, 539, 561, 574, 575 e outras); as Res. 278 e 279 tratam de capital estrangeiro e de CBE (`RKNW.368.002.01`)
 
 ## Infrastructure
 
@@ -56,7 +60,7 @@
 ## Internal
 
 - **Allenty** — base de contexto da plataforma (DV, revenu-mcp); antigo `cognee-revenu`
-- **RN_FX_NNN** — alias de regra de domínio; catálogo em `.base/rules/index.md`
+- **RN_FX_NNN** — alias de regra de domínio; catálogo em `.base/rules/index.md` (11 aliases)
 - **RFLW.024.NNN.NN** — Flow code (Revenu FLoW, domain 024 = ExchangeOS)
 - **RPTN** — padrões da plataforma aplicados; ver `.base/patterns/index.md`
 - **BC (Bounded Context)** — 14 BCs em ExchangeOS

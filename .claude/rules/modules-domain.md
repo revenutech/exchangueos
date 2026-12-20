@@ -2,7 +2,7 @@
 glob: "modules/**/domain/**/*.go"
 ---
 
-# Rule: modules/*/domain/*.go (loaded on glob match)
+# Rule: modules/*/domain/*.go
 
 ## TDD Obrigatorio
 Toda mudanca em domain layer requer test que falha primeiro (Red), implementacao minima (Green), refactor (Refactor).

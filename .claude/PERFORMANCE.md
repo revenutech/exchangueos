@@ -53,7 +53,7 @@ Tools usados frequentemente DEVEM estar em `allow` ou `ask` (vs `deny` ou unlist
 
 ## 6. Smart Defaults
 
-- `permissions.defaultMode: "acceptEdits"` — auto-accept edits em files
+- `permissions.defaultMode: "auto"` — modo automatico (ver `settings.json`)
 - `cleanupPeriodDays: 30` — cache pruning automatico
 - `enableAllProjectMcpServers: true` — todos MCP servers de .mcp.json auto-loaded
 
@@ -70,9 +70,10 @@ Use `@path/to/file` imports em CLAUDE.md para split de memory:
 ```markdown
 # CLAUDE.md
 
-@.base/docs/quick-rules.md
-@.base/plans/index.md
 @.claude/context/glossary.md
+@.claude/context/architecture-overview.md
+@.claude/context/business-rules.md
+@.claude/PERFORMANCE.md
 ```
 
 **Gain:** Modular memory loadable per session need.

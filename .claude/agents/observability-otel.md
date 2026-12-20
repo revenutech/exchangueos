@@ -15,8 +15,7 @@ Especialista em observability via OpenTelemetry para ExchangeOS. 3 pillars unifi
 
 - `internal/telemetry/otel.go` + `logger.go` (providers, tracer, meter, logger)
 - `docker/otel-collector/config.yaml`
-- `docker/grafana/dashboards/` (10 dashboards FX-specific JSON)
-- Catalog: `FX-OTEL-*` (60 patterns)
+- Dashboards: `docker/grafana/dashboards/exchangeos-delivery.json` e `deploy/grafana/dashboards/exchangeos-finops.json` (os 10 dashboards FX ainda não existem)
 
 ## Conventions & Rules
 

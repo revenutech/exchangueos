@@ -20,5 +20,5 @@ glob: ".base/flows/**/*.md"
 
 ## Cross-References
 - Predecessor + successor flows
-- Related patterns (FX-*)
+- Related patterns (`RPTN`, catalogo em `.base/patterns/index.md`)
 - Related ontology classes (TTL)

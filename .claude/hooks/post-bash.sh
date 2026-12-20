@@ -18,7 +18,7 @@ if [[ "$CMD" == *"go test"* && "$EXIT_CODE" != "0" ]]; then
 fi
 
 if [[ "$CMD" == *"docker compose"* && "$EXIT_CODE" != "0" ]]; then
-    echo "💡 Tip: check docker daemon + try 'make local-down && make local-up'" >&2
+    echo "💡 Tip: check docker daemon + try 'task compose:down && task compose:up'" >&2
 fi
 
 exit 0

@@ -10,7 +10,7 @@ allowed-tools: [Bash, Read, Grep]
 `/integration-audit`
 
 ## Workflow
-1. Verify `pkg/integration/<module>/` para cada um dos 13 modulos
+1. Verify a integracao de cada um dos 13 modulos (nao existe `pkg/integration/`; procurar os clientes em `internal/` e `pkg/`)
 2. Validate Kafka ACLs Terraform vs Topics catalog
 3. Validate CDC consumer registry consistency
 4. Validate gRPC service discovery + LB config

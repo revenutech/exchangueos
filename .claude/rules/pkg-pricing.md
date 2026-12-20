@@ -11,7 +11,7 @@ glob: "pkg/pricing/**/*.go"
 - NUNCA float64 ou math.* funcoes que retornam float
 
 ## Required Tests
-- Golden tests com casos reais (BIS, CME, BACEN PTAX) em `tests/integration/golden/pricing/`
+- Golden tests com casos reais (BIS, CME, BACEN PTAX) em `tests/integration/golden/pricing/` (diretorio ainda nao existe)
 - Property-based tests (gopter): inverse, round-trip, cross-rate consistency
 - Benchmark: `ForwardSimple` < 5µs target
 

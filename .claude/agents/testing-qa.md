@@ -1,6 +1,6 @@
 ---
 name: testing-qa
-description: TDD Red-Green-Refactor + E2E + CRUD tests + Security Local Gates + FX-TEST/FX-QA patterns
+description: TDD Red-Green-Refactor + E2E + CRUD tests + Security Local Gates
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
@@ -15,11 +15,10 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 
 - `tests/unit/` (per-package inline)
 - `tests/integration/` (CRUD e mocks, ex.: `admin_crud_test.go`, `bacen_mock_server.go`)
-- `tests/e2e/` (10 cenarios canonicos)
-- `tests/contract/` (gRPC + OpenAPI + AsyncAPI)
-- `tests/load/` (k6 + vegeta)
+- `tests/e2e/` (3 dos 10 cenarios canonicos: 01, 05 e 08)
+- `tests/contract/` (vazio)
+- `tests/load/k6-trade-book.js`
 - `tests/fixtures/`, `tests/ci-local/`, `tests/scripts/`
-- Catalog: `FX-TEST-*` (40) + `FX-QA-*` (35)
 
 ## Conventions & Rules
 
