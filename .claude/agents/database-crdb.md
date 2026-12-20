@@ -14,11 +14,9 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 ## Core Files & Paths
 
 - `migrations/000001_*.up.sql` + `*.down.sql`
-- `.base/dictionary/sql/01-14_*-ddl.sql` (per BC DDL)
-- `.base/dictionary/sql/exchangeos-ddl-cockroachdb.sql` (master)
+- `.base/dictionary/domain/erd-<bc>-domain.md` (ERDs; o DDL vive só em `migrations/`)
 - `cmd/migrator/main.go` (golang-migrate)
-- `cockroachdb/modules/exchangeos/` (no shared hub repo)
-- `seeds/01-10_*.sql` (tenants, currency_pairs, calendars, SSI, etc)
+- `seeds/NN_*.sql` (tenants, currencies, currency_pairs, …)
 - Catalog: `RPTN.091.011..015.01` (CRDB) em `allenty/.base/patterns/plataforma/`; os `FX-CP-*` antigos estão na triagem de `.base/patterns/index.md`
 - Tenant materialized view via CDC `__accountos_cdc.tenants`
 

@@ -20,7 +20,7 @@ Especialista em integracao CLS Bank (BIC CLSBUS33). Cobertura CLS daily cycle (0
 - `cmd/cls-cycle/main.go` (Daily Cycle scheduler)
 - `pkg/iso20022/fxtr/fxtr_*_001_06/` (CLS versions)
 - `pkg/iso20022/camt/camt_06{1,2,3}_001_*/`
-- `pkg/iso20022/camt/camt_088_001_04/` (NetReport)
+- `pkg/iso20022/camt/camt_088_001_03.go` (NetReport)
 - Catalog: `FX-KP-*` (Kafka) + `FX-CP-*` (CRDB CDC) + `FX-EDA-*` (sagas)
 
 ## Conventions & Rules

@@ -31,7 +31,7 @@ Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo e
 ## Workflows
 
 - Adicionar nova classe: 1) decide modulo, 2) edita TTL com class declaration + properties + comments + skos:closeMatch FIBO, 3) update SHACL shape, 4) add fixture test, 5) bump versionInfo
-- Validar onbology: `pyshacl -s shapes/*.ttl -d core/*.ttl` + `tools/quality-metrics.sh`
+- Validar ontologia: `pyshacl -s shapes/*.ttl -d core/*.ttl` (quando houver shapes)
 - FIBO mapping: `skos:closeMatch <fibo-class>` ou `rdfs:subClassOf <fibo-class>`
 
 ## Anti-Patterns (NUNCA fazer)

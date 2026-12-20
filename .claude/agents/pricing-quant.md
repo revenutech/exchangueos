@@ -13,15 +13,11 @@ Especialista quant em pricing FX. Implementa formula CIP canonica de iotafinance
 
 ## Core Files & Paths
 
-- `pkg/pricing/forward.go` (CIP variants)
+- `pkg/pricing/cip.go` (forward por CIP)
 - `pkg/pricing/ndf.go` + `pkg/pricing/ptax.go`
-- `pkg/pricing/crossrate.go` + `pkg/pricing/spread.go`
-- `pkg/pricing/mtm.go` + `pkg/pricing/implied.go`
-- `pkg/pricing/daycount/` + `pkg/pricing/calendar.go`
-- `pkg/pricing/spotdate.go` + `pkg/pricing/tenor.go`
-- `pkg/pricing/pip.go` + `pkg/pricing/inverse.go`
-- `pkg/pricing/marketdata/` (Refinitiv/Bloomberg/PTAX adapters)
-- Tests: `pkg/pricing/*_test.go` + `tests/integration/golden/pricing/`
+- `pkg/pricing/crossrate.go`, `pkg/pricing/mtm.go`, `pkg/pricing/tenor.go`
+- `modules/refdata/domain/calendar.go` (calendário de dias úteis)
+- Tests: `pkg/pricing/*_test.go` (golden em `tests/integration/golden/pricing/` ainda não existe)
 
 ## Conventions & Rules
 
