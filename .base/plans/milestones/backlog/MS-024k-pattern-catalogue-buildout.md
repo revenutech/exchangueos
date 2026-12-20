@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.017.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=17; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 01-architecture
+**Depende de:** — · **Abre:** —
 **Owner:** Distributed — one pattern per code review
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024k/plano-original-shape-1.1.0.md](../registro/ms-024k/plano-original-shape-1.1.0.md)
 
@@ -11,7 +13,7 @@
 
 ## Descrição
 
-Converter os 823 placeholders em entradas reais ao longo do ciclo MS-024, usando imposto "pattern-per-PR": qualquer PR tocando área de padrão documentado deve preencher o padrão ou abrir dívida rastreada. Meta: 300 padrões totalmente escritos até fim do ciclo (de 850), priorizando os mais citados (FX-GP-*, FX-DDD-*, FX-EDA-*, FX-CP-*, FX-COMMIT-*).
+Converter os 823 placeholders em entradas reais ao longo do ciclo exchangeos MS-024, usando imposto "pattern-per-PR": qualquer PR tocando área de padrão documentado deve preencher o padrão ou abrir dívida rastreada. Meta: 300 padrões totalmente escritos até fim do ciclo (de 850), priorizando os mais citados (FX-GP-*, FX-DDD-*, FX-EDA-*, FX-CP-*, FX-COMMIT-*).
 
 ## Fase 1 — Implementação
 

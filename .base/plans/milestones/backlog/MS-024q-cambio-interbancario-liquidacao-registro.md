@@ -2,8 +2,10 @@
 
 **Code:** `RMLS.024.022.01` — M alocado pelo exchangeos, dono do domínio 024 (§ 3.3.5 da CONVENTIONS); 22 conferido livre em todos os ramos do exchangeos em 2026-11-28; 1ª tarefa `RTSK.024.2201.01`.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 02-core-domain, 09-compliance
+**Depende de:** exchangeos MS-024f · exchangeos MS-024g · exchangeos MS-024o · ledgeros MS-078 7.5 · **Abre:** exchangeos MS-024t · exchangeos MS-024u
 **Owner:** Settlement + Compliance + Risk
-**Origem:** auditoria profunda da Core (2026-11-28, 177 lacunas em 31 MS, guarda-chuva RPLN.050). O exchangeos conduz a metade câmbio da **MS-W** e é par da **MS-M**, que a LedgerOS conduz. Decisão do dono nesta sessão em 2026-11-28 (DV seq 4628): MS nova para a PRD-23, a PRD-25 na MS-024o 1.1 e a linha-par da MS-M aqui.
+**Origem:** auditoria profunda da Core (2026-11-28, 177 lacunas em 31 MS, guarda-chuva RPLN.050). O exchangeos conduz a metade câmbio da **MS-W** e é par da **MS-M**, que a LedgerOS conduz. Decisão do dono nesta sessão em 2026-11-28 (DV seq 4628): MS nova para a PRD-23, a PRD-25 na exchangeos MS-024o 1.1 e a linha-par da MS-M aqui.
 
 ## Por quê
 
@@ -13,25 +15,25 @@ Lacunas medidas pela Core e conferidas por esta sessão em 2026-11-28:
 |---|---|---|
 | **PRD-23** | crítica | Não há liquidação fora da CLS: `modules/settlement/` só tem `.gitkeep`. Não há registro do contrato no BCB: `pkg/bacen/submission/submitter.go:104` é só interface, sem implementação nem chamador, e o `cmd/eod/main.go:31` é um TODO que só espera o sinal. A NOP não é recalculada: há o agregado `modules/position/domain/position.go`, mas não há o recálculo nem a trava da `RN_FX_015` |
 | **PRD-24** (par da MS-M) | crítica | O câmbio não toca accountos, paymentos nem ledgeros. O comércio publica num barramento em processo (`internal/container/container.go:99`), e payin e CLS usam publicador noop (`:317-326`). O ADR-007 (razão duplo) não é aplicado |
-| **PRD-25** | média | O `xfxt.001` (`cambio.taxa_publicada`) está REGISTERED, sem emissor. **Não entra aqui:** é a MS-024o 1.1 (`RTSK.024.2001.01`), que emite |
+| **PRD-25** | média | O `xfxt.001` (`cambio.taxa_publicada`) está REGISTERED, sem emissor. **Não entra aqui:** é a exchangeos MS-024o 1.1 (`RTSK.024.2001.01`), que emite |
 
 ## Descrição
 
 Esta MS **não duplica** o que já está planejado:
-- os adaptadores de envio ao BACEN (cliente mTLS, XAdES, DEC e SCE-*) são da **MS-024f**;
-- a COS ao SISCOAF é da **MS-024g**;
-- a liquidação do varejo do app é da **MS-024p 2.5**.
+- os adaptadores de envio ao BACEN (cliente mTLS, XAdES, DEC e SCE-*) são da **exchangeos MS-024f**;
+- a COS ao SISCOAF é da **exchangeos MS-024g**;
+- a liquidação do varejo do app é da **exchangeos MS-024p 2.5**.
 
 Aqui entram a liquidação interbancária fora da CLS, o registro do contrato de câmbio, o fim de dia, a NOP com trava e o lançamento contábil do interbancário.
 
-Fica com o dono, o contador e o jurídico: quem gera o conteúdo do registro de câmbio (questão 1 do inventário da MS-078 7.5, `registro/ms-078-rc18/2026-11-23-7-5-inventario-bcb-a32a.md`), além dos leiautes e dos prazos (questão 4).
+Fica com o dono, o contador e o jurídico: quem gera o conteúdo do registro de câmbio (questão 1 do inventário da ledgeros MS-078 7.5, `registro/ms-078-rc18/2026-11-23-7-5-inventario-bcb-a32a.md`), além dos leiautes e dos prazos (questão 4).
 
 ## Fase 1 — Implementação
 
 ### Etapa 1.1 — Liquidação e registro
 
 - **1.1** `RTSK.024.2201.01` ✏️ Liquidação fora da CLS (gross e STR), em `modules/settlement/`: agregado, serviço e repositório. *Aceite:* testes de domínio (TDD, `decimal.Decimal`) para liquidar, falhar e estornar; migração em par up/down com `tenant_id`. *Entrega:* código + migração + teste. *Escopo:* `modules/settlement/`, `migrations/`. *Depende:* `RTSK.024.2205.01` (lançamento). *Espera:* sessão dona — implementação. [registro](../registro/README.md)
-- **1.2** `RTSK.024.2202.01` ✏️ Registro do contrato de câmbio no BCB: uma implementação do `Submitter` para o contrato e um chamador no fluxo do trade confirmado. *Aceite:* teste contra o mock do BACEN: o trade confirmado gera o registro, e a recusa vira estado no `BACENReport`. *Entrega:* implementação + chamador + teste. *Escopo:* `pkg/bacen/submission/`, `modules/compliance/`, `modules/trade/`. *Depende:* `RTSK.024.1302.01` e `RTSK.024.1304.01` (MS-024f). *Espera:* dono, contador e jurídico — quem gera o conteúdo, e o leiaute e o prazo (MS-078 7.5, questões 1 e 4). [registro](../registro/README.md)
+- **1.2** `RTSK.024.2202.01` ✏️ Registro do contrato de câmbio no BCB: uma implementação do `Submitter` para o contrato e um chamador no fluxo do trade confirmado. *Aceite:* teste contra o mock do BACEN: o trade confirmado gera o registro, e a recusa vira estado no `BACENReport`. *Entrega:* implementação + chamador + teste. *Escopo:* `pkg/bacen/submission/`, `modules/compliance/`, `modules/trade/`. *Depende:* `RTSK.024.1302.01` e `RTSK.024.1304.01` (exchangeos MS-024f). *Espera:* dono — quem gera o conteúdo, o leiaute e o prazo, com contador e jurídico (ledgeros MS-078 7.5, questões 1 e 4). [registro](../registro/README.md)
 
 ### Etapa 1.2 — Fim de dia e NOP
 
@@ -54,4 +56,4 @@ Fica com o dono, o contador e o jurídico: quem gera o conteúdo do registro de 
 
 - Auditoria profunda da Core, 2026-11-28 (PRD-23, PRD-24, PRD-25; MS-W, MS-M; RPLN.050)
 - ADR-007 (razão duplo) · ADR-009 (varejo) · `RN_FX_015` (NOP) · `RN_FX_037` (IOF)
-- MS-024f (adaptadores BACEN) · MS-024g (COS) · MS-024o (taxa) · MS-024p (varejo) · MS-078 7.5 (inventário BCB)
+- exchangeos MS-024f (adaptadores BACEN) · exchangeos MS-024g (COS) · exchangeos MS-024o (taxa) · exchangeos MS-024p (varejo) · ledgeros MS-078 7.5 (inventário BCB)

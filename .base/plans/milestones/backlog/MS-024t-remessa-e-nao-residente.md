@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.025.01` — M alocado pelo exchangeos, dono do domínio 024 (§ 3.3.5 da CONVENTIONS); 25 conferido livre em todos os ramos do exchangeos em 2026-11-29; 1ª tarefa `RTSK.024.2501.01`. Registro na Database [272bc5].
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 02-core-domain, 09-compliance
+**Depende de:** exchangeos MS-024p · exchangeos MS-024q · treasuryos MS-034 · **Abre:** —
 **Owner:** FX + Compliance
 **Origem:** MS BH («eFX e remessa», bloco 3, onda C0) do Anexo X do RPLN.050, que o exchangeos conduz com a paymentos, a treasuryos e a accountos. Decisão do dono nesta sessão em 2026-11-29 (DV seq 5144): «Aceitar as duas» (W e BH), com MS nova para a parte da BH que ainda não tem linha.
 
@@ -9,12 +11,12 @@
 
 A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 01/10/2026), remessa PF e PJ (cotação, contrato simplificado, IOF, beneficiário), conta vostro e conta de não residente.
 
-- **Já tem linha:** a cotação de varejo, o IOF e o VET estão na MS-024p (`RTSK.024.2101.01`); o teto do eFX sem fracionar é a linha espelhada `RTSK.008.514.01`.
+- **Já tem linha:** a cotação de varejo, o IOF e o VET estão na exchangeos MS-024p (`RTSK.024.2101.01`); o teto do eFX sem fracionar é a linha espelhada `RTSK.008.514.01`.
 - **Não tem linha:** a remessa PF e PJ, a conta vostro e a conta em reais de não residente. Nenhum plano do exchangeos cita remessa, vostro ou não residente (medido em 2026-11-29).
 
 ## Fase 1 — Desenho
 
-- **1.1** `RTSK.024.2501.01` ✏️ ADR da remessa: quem faz o quê entre o exchangeos (cotação, contrato, IOF, VET), a paymentos (trilho), a treasuryos (hedge, MS-034), a accountos (conta) e a onboardos (listas, MS Y); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/ontology/`. *Espera:* dono — revisão do ADR; agente `bacen-compliance` para o enquadramento regulatório. [registro](../registro/README.md)
+- **1.1** `RTSK.024.2501.01` ✏️ ADR da remessa: quem faz o quê entre o exchangeos (cotação, contrato, IOF, VET), a paymentos (trilho), a treasuryos (hedge, treasuryos MS-034), a accountos (conta) e a onboardos (listas, MS Y); termos na ontologia. *Aceite:* ADR aceito pelo dono e citado pelas sessões irmãs; termos com IRI. *Entrega:* ADR + TTL. *Escopo:* `.base/adrs/`, `.base/ontology/`. *Espera:* dono — revisão do ADR; agente `bacen-compliance` para o enquadramento regulatório. [registro](../registro/README.md)
 
 ## Fase 2 — Implementação
 
@@ -33,5 +35,5 @@ A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 
 ## Referências
 
 - RPLN.050.001.01 Anexo X, MS BH (bloco 3, onda C0) · DV 5129 (partida) · DV 5144 (esta MS)
-- MS-024p (varejo do app) · MS-024q (contrato e registro no BCB, MS W) · MS-024d 1.20 (MS Y) · treasuryos MS-034
-- Trade finance (MS BE) é conduzido pelo exchangeos (decisão do dono na sessão Platform em 2026-11-29, «ExchangueOS sera a dona») e vive dentro dele, como contexto `tradefinance` (decisão do dono nesta sessão em 2026-11-29, que substitui a ida ao `tradeos` da DV 5144). O ACC e o ACE ficam junto do contrato de câmbio. A BE é a MS-024u (`RMLS.024.026.01`).
+- exchangeos MS-024p (varejo do app) · exchangeos MS-024q (contrato e registro no BCB, MS W) · exchangeos MS-024d 1.20 (MS Y) · treasuryos MS-034
+- Trade finance (MS BE) é conduzido pelo exchangeos (decisão do dono na sessão Platform em 2026-11-29, «ExchangueOS sera a dona») e vive dentro dele, como contexto `tradefinance` (decisão do dono nesta sessão em 2026-11-29, que substitui a ida ao `tradeos` da DV 5144). O ACC e o ACE ficam junto do contrato de câmbio. A BE é a exchangeos MS-024u (`RMLS.024.026.01`).
