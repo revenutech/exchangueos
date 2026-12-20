@@ -7,28 +7,34 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-// IOF-câmbio rates (as fractions) by operation type.
+// IOF-câmbio rates (as fractions) by operation type, per Decreto 6.306/2007:
+// art. 15-B as worded by Decreto 12.499/2025 (in force since 2025-06-11 under
+// the ADC 96 injunction) and the art. 16 exemptions. See the knowledge corpus
+// cambio-bcb, fontes/regulacao/14-iof-cambio.md (table of incisos).
 //
-// Card rates follow Decreto 6.306/2007, art. 15-B, as worded by Decreto
-// 12.499/2025 (in force since 2025-06-11 under the ADC 96 injunction); see the
-// knowledge corpus cambio-bcb, fontes/regulacao/14-iof-cambio.md:
-//
-//	0.0350  VII   purchases abroad through a cross-border arrangement (credit or debit card)
-//	0.0000  VIII  the same, when the user is the Union, a state, a municipality, the DF or their foundations and autarchies
-//	0.0350  IX    withdrawals abroad through a cross-border arrangement
-//	0.0350  X     prepaid international card loads and traveller's cheques
-//	0.0000  V     inflows covering spending in Brazil with a card issued abroad
-//
-// The non-card rates below were NOT reviewed against Decreto 12.499 in this
-// change. The corpus gives different values for several of them (e.g. cash
-// purchase, inciso XX, 3.5%; outflows not covered elsewhere, inciso XXIV,
-// 3.5%; external loans, inciso XII, 3.5%); fixing them is a separate change.
+// The base is the amount in reais (art. 14) and the rate is the one in force on
+// the settlement date (arts. 11 and 15-B, § 3).
 const (
-	IOFExport     = "0.0000"
-	IOFDefault    = "0.0038"
-	IOFTravelCash = "0.0110"
-	IOFLoan       = "0.0638"
-	IOFInsurance  = "0.0625"
+	IOFDefault    = "0.0038" // art. 15-B, XXV: other inflows
+	IOFOutflow    = "0.0350" // art. 15-B, XXIV: other outflows
+	IOFExport     = "0.0000" // art. 15-B, I: export receipts
+	IOFImport     = "0.0000" // art. 16, I: exempt, payment of imported goods
+	IOFTravelCash = "0.0350" // art. 15-B, XX: purchase of foreign cash
+
+	// IOFLoan is the art. 15-B, XII rate: inflow of an external loan with a
+	// minimum average term of up to 364 days. Other loan inflows and outflows
+	// are XI (zero). The nature code alone does not tell the term, so the
+	// catalogue keeps the loan inflow code (21000) on XII; a caller that knows
+	// the term is longer must use LOAN.
+	IOFLoan      = "0.0350"
+	IOFLoanOther = "0.0000" // art. 15-B, XI
+
+	IOFDividendsJCP             = "0.0000"   // art. 15-B, XIII
+	IOFForeignInvestorInflow    = "0.0000"   // art. 15-B, XVI (financial and capital markets)
+	IOFForeignInvestorReturn    = "0.0000"   // art. 15-B, XVII
+	IOFFDIReturn                = "0.0000"   // art. 15-B, XVII-A (equity interests in Brazil)
+	IOFResidentInvestmentAbroad = "0.0110"   // art. 15-B, XXI-A
+	IOFInsurance                = IOFOutflow // premium paid abroad: no specific inciso, XXIV
 
 	IOFCardPurchase             = "0.0350" // art. 15-B, VII
 	IOFCardPurchasePublicEntity = "0.0000" // art. 15-B, VIII
@@ -52,21 +58,33 @@ type IOFCalculator struct {
 // Override / extend via `extra`.
 func NewIOFCalculator(extra ...map[string]decimal.Decimal) *IOFCalculator {
 	rates := map[string]decimal.Decimal{
-		"EXPORT":          decimal.RequireFromString(IOFExport),
-		"DEFAULT":         decimal.RequireFromString(IOFDefault),
-		"REMESSA":         decimal.RequireFromString(IOFDefault),
-		"IMPORT":          decimal.RequireFromString(IOFDefault),
-		"TRAVEL_CASH":     decimal.RequireFromString(IOFTravelCash),
-		"TRAVEL_CARD":     decimal.RequireFromString(IOFPrepaidCard),
-		"CREDIT_CARD":     decimal.RequireFromString(IOFCardPurchase),
-		"DEBIT_CARD":      decimal.RequireFromString(IOFCardPurchase),
-		"CARD_WITHDRAWAL": decimal.RequireFromString(IOFCardWithdrawal),
+		"DEFAULT":     decimal.RequireFromString(IOFDefault),
+		"REMESSA":     decimal.RequireFromString(IOFOutflow),
+		"EXPORT":      decimal.RequireFromString(IOFExport),
+		"IMPORT":      decimal.RequireFromString(IOFImport),
+		"TRAVEL_CASH": decimal.RequireFromString(IOFTravelCash),
 
+		"LOAN_SHORT":        decimal.RequireFromString(IOFLoan),
+		"LOAN":              decimal.RequireFromString(IOFLoanOther),
+		"INSURANCE_FOREIGN": decimal.RequireFromString(IOFInsurance),
+
+		"DIVIDENDS_JCP":              decimal.RequireFromString(IOFDividendsJCP),
+		"FOREIGN_INVESTOR_INFLOW":    decimal.RequireFromString(IOFForeignInvestorInflow),
+		"FOREIGN_INVESTOR_RETURN":    decimal.RequireFromString(IOFForeignInvestorReturn),
+		"FDI_RETURN":                 decimal.RequireFromString(IOFFDIReturn),
+		"RESIDENT_INVESTMENT_ABROAD": decimal.RequireFromString(IOFResidentInvestmentAbroad),
+
+		// INVESTMENT is ambiguous (each investment flow has its own inciso) and the
+		// catalogue no longer uses it. It is kept for callers of the old name at the
+		// residual inflow rate (XXV); prefer the specific types above.
+		"INVESTMENT": decimal.RequireFromString(IOFDefault),
+
+		"TRAVEL_CARD":                 decimal.RequireFromString(IOFPrepaidCard),
+		"CREDIT_CARD":                 decimal.RequireFromString(IOFCardPurchase),
+		"DEBIT_CARD":                  decimal.RequireFromString(IOFCardPurchase),
+		"CARD_WITHDRAWAL":             decimal.RequireFromString(IOFCardWithdrawal),
 		"CARD_PURCHASE_PUBLIC_ENTITY": decimal.RequireFromString(IOFCardPurchasePublicEntity),
 		"CARD_FOREIGN_ISSUED_INBOUND": decimal.RequireFromString(IOFCardForeignIssuedInbound),
-		"LOAN_SHORT":                  decimal.RequireFromString(IOFLoan),
-		"INSURANCE_FOREIGN":           decimal.RequireFromString(IOFInsurance),
-		"INVESTMENT":                  decimal.RequireFromString(IOFDefault),
 	}
 	for _, m := range extra {
 		for k, v := range m {
