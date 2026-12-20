@@ -3,6 +3,7 @@ package application
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -34,7 +35,7 @@ type AcceptedQuoteView struct {
 	NotionalCCY string
 	Notional    decimal.Decimal
 	DealRate    decimal.Decimal // the side-adjusted deal rate (ask on a buy, bid on a sell)
-	Venue       string          // "CLS" | "BILATERAL" | "CFETS" (raw)
+	Venue       string          // "CLS" | "BILATERAL" | "CFETS" | "INTERNAL" (raw, as in quote.proto); anything else is rejected
 	AcceptedAt  time.Time
 }
 
@@ -53,6 +54,11 @@ func (h *QuoteAcceptedHandler) Handle(ctx context.Context, e qdomain.DomainEvent
 		return fmt.Errorf("quote-accepted handler: lookup: %w", err)
 	}
 
+	venue, err := venueFromString(view.Venue)
+	if err != nil {
+		return fmt.Errorf("quote-accepted handler: quote %s: %w", acc.QuoteID, err)
+	}
+
 	soldAmount := view.Notional.Mul(view.DealRate)
 	td := acc.AcceptedAt
 	if td.IsZero() {
@@ -62,7 +68,7 @@ func (h *QuoteAcceptedHandler) Handle(ctx context.Context, e qdomain.DomainEvent
 		TenantID:       view.TenantID,
 		ExternalRef:    "from-quote:" + acc.QuoteID.String(),
 		Type:           domain.TradeTypeSpot,
-		Venue:          venueFromString(view.Venue),
+		Venue:          venue,
 		BuyerBIC:       view.BuyerBIC,
 		SellerBIC:      view.SellerBIC,
 		BoughtCurrency: view.BaseCCY,
@@ -76,13 +82,24 @@ func (h *QuoteAcceptedHandler) Handle(ctx context.Context, e qdomain.DomainEvent
 	return err
 }
 
-func venueFromString(s string) domain.SettlementVenue {
-	switch s {
+// venueFromString maps a quote's venue to the trade's settlement venue.
+// An unknown or empty venue is an error, never a default: booking a CLS or
+// câmara trade as BILATERAL would settle it on the wrong rail (gross, outside
+// PvP) without anyone noticing.
+func venueFromString(s string) (domain.SettlementVenue, error) {
+	switch strings.ToUpper(strings.TrimSpace(s)) {
 	case "CLS", "CLSBUS33":
-		return domain.VenueCLS
+		return domain.VenueCLS, nil
+	case "BILATERAL":
+		return domain.VenueBilateral, nil
+	case "INTERNAL":
+		// Declared in quote.proto (GetQuoteRequest.venue). An internal-book
+		// quote has no clearing venue, so its trade settles bilaterally; this
+		// was the behaviour before, now stated instead of defaulted.
+		return domain.VenueBilateral, nil
 	case "CFETS":
-		return domain.VenueCFETS
+		return domain.VenueCFETS, nil
 	default:
-		return domain.VenueBilateral
+		return "", fmt.Errorf("%w: unknown settlement venue %q", ErrInvalidInput, s)
 	}
 }
