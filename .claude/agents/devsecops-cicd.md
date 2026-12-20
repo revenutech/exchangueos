@@ -13,13 +13,10 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 8 GitHub Actions workflows + 
 
 ## Core Files & Paths
 
-- `.github/workflows/{ci,security,deploy-dev,deploy-staging,deploy-prod,nightly-scan,sbom-publish,preview-env,quality-gates,integration-audit}.yml`
-- `lefthook.yml` + `.pre-commit-config.yaml`
+- `.github/workflows/{ci,security,benchmarks,go-floor,message-repository-gate,slsa-attestation,dashboard-update}.yml`
+- `lefthook.yml`
 - `scripts/git-hooks-wrapper.sh` (--no-verify block)
-- `scripts/run-impacted-{tests,sast,integration-tests}.sh`
-- `scripts/cost-savings-report.sh`
-- `.github/PULL_REQUEST_TEMPLATE.md`
-- `.github/branch-protection.yml` (Terraform provisioned)
+- `scripts/ci-local/`, `scripts/audit-evidence-bundle.sh`
 - Catalog: `FX-DS-*` (50) + `FX-COMMIT-*` (25)
 
 ## Conventions & Rules

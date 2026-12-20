@@ -13,14 +13,11 @@ Especialista em IAM e security para ExchangeOS. IdentityOS gRPC integration (:90
 
 ## Core Files & Paths
 
-- `pkg/iam/identityos/` (gRPC client compartilhado)
-- `pkg/iam/keycloak/` (JWT validator + JWKS cache)
-- `pkg/iam/vault/` (secret resolver + rotation hooks)
-- `pkg/iam/rbac/` (policy + scope + ABAC)
-- `internal/middleware/auth_interceptor.go` (gRPC) + `auth_middleware.go` (HTTP)
+- `internal/auth/` (JWT + JWKS, DPoP, escopo, tenant; interceptors gRPC)
+- `cmd/api/main.go` (`unaryChain`/`streamChain`: ordem dos interceptors)
 - `cmd/cred-rotator/main.go` (client_secret rotation cron 30d)
 - `.base/plans/08-security/` (8 docs ISO 27000-27005)
-- `.base/plans/08-security/evidence/` (ISO 27001 evidence repo)
+- `scripts/audit-evidence-bundle.sh` (pacote de evidências)
 - Catalog: `FX-IAM-*` (50 patterns)
 
 ## Conventions & Rules

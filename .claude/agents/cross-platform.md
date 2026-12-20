@@ -13,13 +13,10 @@ Especialista em cross-platform tooling. Garante que ExchangeOS roda identicament
 
 ## Core Files & Paths
 
-- `Taskfile.yml` raiz + `tasks/{build,test,crdb,local,quality,gen}.yml`
+- `Taskfile.yml` (raiz; tarefas num arquivo só, inclusive `install`)
 - `Makefile` (auto-gerado de Taskfile via `task --gen-makefile`)
-- `scripts/install-dev-tools.sh` (macOS + Linux)
-- `scripts/win/install-dev-tools.ps1` (Windows native)
-- `scripts/win/local-up.ps1` + outros Win essenciais
-- `.gitattributes` (LF enforce para .sh/.yml/.go/Makefile; CRLF para .bat/.cmd/.ps1)
-- `docker-compose.{local,test,deps}.yml` (named volumes + multi-arch)
+- `scripts/exchangeos.ps1` (espelho PowerShell para Windows)
+- `docker/compose/docker-compose.yml`
 - Catalog: `FX-XOS-*` (20 patterns)
 
 ## Conventions & Rules

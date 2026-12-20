@@ -14,13 +14,11 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 ## Core Files & Paths
 
 - `tests/unit/` (per-package inline)
-- `tests/integration/<bc>_crud_test.go` (~290 tests)
+- `tests/integration/` (CRUD e mocks, ex.: `admin_crud_test.go`, `bacen_mock_server.go`)
 - `tests/e2e/` (10 cenarios canonicos)
 - `tests/contract/` (gRPC + OpenAPI + AsyncAPI)
 - `tests/load/` (k6 + vegeta)
-- `tests/compliance/` (RN_FX coverage + SHACL + ISO 27001)
-- `tests/testhelpers/{crdb,kafka,vault,otel,iam}/`
-- `scripts/run-impacted-tests.sh` (test impact analysis)
+- `tests/fixtures/`, `tests/ci-local/`, `tests/scripts/`
 - Catalog: `FX-TEST-*` (40) + `FX-QA-*` (35)
 
 ## Conventions & Rules

@@ -13,14 +13,12 @@ Especialista em event streaming para ExchangeOS. Kafka KRaft 3-broker RF=3 min.i
 
 ## Core Files & Paths
 
-- `internal/kafka/` (config + producer + consumer)
-- `internal/ibmmq/` (espelho paymentos/internal/ibmmq)
+- `internal/kafka/` (ainda vazio)
 - `cmd/mq-bridge/main.go` (Kafka ↔ IBM MQ)
 - `modules/<bc>/infrastructure/messaging/` (per-BC publishers)
 - `pkg/outbox/` (Transactional Outbox)
-- `api/asyncapi/exchangeos-v1.yaml` (11 topics)
-- `infra/modules/kafka/acls.tf` (Terraform ACLs)
-- Flink jobs em `flink-jobs/` (Java/PyFlink)
+- `deploy/kafka/topics.yaml` (tópicos)
+- Flink: nenhum job neste repositório ainda
 - Catalog: `FX-KP-*` (Kafka 60 patterns) + `FX-FP-*` (Flink 40 patterns)
 
 ## Conventions & Rules
