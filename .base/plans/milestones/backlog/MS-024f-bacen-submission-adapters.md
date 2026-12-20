@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.013.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=13; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 09-compliance, 05-integrations
+**Depende de:** exchangeos MS-024e (entregue) · **Abre:** exchangeos MS-024j · exchangeos MS-024m
 **Owner:** Compliance + Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024f/plano-original-shape-1.1.0.md](../registro/ms-024f/plano-original-shape-1.1.0.md)
 
@@ -61,5 +63,5 @@ Construir 4 adaptadores outbound em `pkg/bacen/submission/` (um por tipo de fili
 - `modules/compliance/domain/bacen_report.go`
 - Padrão marshal em `pkg/iso20022/`
 - ISO 27001 controle 5.31 (legal/statutory/regulatory)
-- MS-024e (códigos de natureza alimentam DEC)
-- MS-024g (filing SISCOAF paralelo)
+- exchangeos MS-024e (códigos de natureza alimentam DEC)
+- exchangeos MS-024g (filing SISCOAF paralelo)

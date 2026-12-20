@@ -2,8 +2,10 @@
 
 **Code:** `RMLS.024.020.01` M alocado pela Baremetal em 2026-11-12 (§ 3.3.5 da CONVENTIONS, baremetal dc38eae7, 1.16.12): M=20; 1ª tarefa `RTSK.024.2001.01`.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 02-core-domain, 05-integrations
+**Depende de:** treasuryos ADR-006 `RADR.283.001.01` · **Abre:** treasuryos MS-016 2.3
 **Owner:** Pricing + Platform
-**Origem:** decisão do dono por select na Core em 2026-11-12, a pedido da TreasuryOS (MS-016 2.3: o recálculo por taxa passa a ser disparado pela `cambio.taxa_publicada` do exchangeos).
+**Origem:** decisão do dono por select na Core em 2026-11-12, a pedido da TreasuryOS (treasuryos MS-016 2.3: o recálculo por taxa passa a ser disparado pela `cambio.taxa_publicada` do exchangeos).
 
 ## Por quê
 
@@ -11,7 +13,7 @@ A tesouraria (treasuryos, exposure) recalcula posição quando a taxa muda, e a 
 
 ## Descrição
 
-Emitir `cambio.taxa_publicada` pelo outbox do exchangeos, com o identificador registrado no catálogo `ledgeros/.base/aasc/iso20022` e o envelope que o catálogo manda carimbar (`msg_def_idr`). O registro no catálogo foi feito pela sessão LedgerOS (decisão do dono, 2026-11-12): `xfxt.001.001.01`, classe C, tópico `revenu.xfxt.001`, emissor `exchangeos`, consumidor `treasuryos` (ledgeros 978c74db1, MS-079 1.9). Enums sem default: valor novo em tipo ou fonte vira `.002`. Frescor por `tipo_taxa` e RPC por `rate_id` seguem pendentes com o dono (ADR-006 da tesouraria) e ficam fora desta MS até decididos; a contingência `MANUAL` o dono decidiu em 2026-11-12 (linha 1.1).
+Emitir `cambio.taxa_publicada` pelo outbox do exchangeos, com o identificador registrado no catálogo `ledgeros/.base/aasc/iso20022` e o envelope que o catálogo manda carimbar (`msg_def_idr`). O registro no catálogo foi feito pela sessão LedgerOS (decisão do dono, 2026-11-12): `xfxt.001.001.01`, classe C, tópico `revenu.xfxt.001`, emissor `exchangeos`, consumidor `treasuryos` (ledgeros 978c74db1, ledgeros MS-079 1.9). Enums sem default: valor novo em tipo ou fonte vira `.002`. Frescor por `tipo_taxa` e RPC por `rate_id` seguem pendentes com o dono (ADR-006 da tesouraria) e ficam fora desta MS até decididos; a contingência `MANUAL` o dono decidiu em 2026-11-12 (linha 1.1).
 
 ## Fase 1 — Implementação
 
@@ -29,7 +31,7 @@ Emitir `cambio.taxa_publicada` pelo outbox do exchangeos, com o identificador re
 
 ## Referências
 
-- treasuryos ADR-006 `RADR.283.001.01` (fontes de taxa, frescor, contingência) e MS-016 2.3
+- treasuryos ADR-006 `RADR.283.001.01` (fontes de taxa, frescor, contingência) e treasuryos MS-016 2.3
 - `.claude/rules/identificadores-de-mensagem.md` (identificador e envelope são contrato; ADR-060/061 do ledgeros)
 - `pkg/outbox/kafka/publisher.go` (CloudEvents binário, referência da plataforma)
 - `modules/refdata/infrastructure/olinda/ptax_fetcher.go` (fonte PTAX)
