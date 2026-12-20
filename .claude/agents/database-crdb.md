@@ -17,7 +17,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 - `.base/dictionary/domain/erd-<bc>-domain.md` (ERDs; o DDL vive só em `migrations/`)
 - `cmd/migrator/main.go` (golang-migrate)
 - `seeds/NN_*.sql` (tenants, currencies, currency_pairs, …)
-- Catalog: `RPTN.091.011..015.01` (CRDB) em `allenty/.base/patterns/plataforma/`; os `FX-CP-*` antigos estão na triagem de `.base/patterns/index.md`
+- Catalog: `RPTN.091.011..015.01` (CRDB) em `allenty/.base/patterns/plataforma/`; os `FX-CP-*` antigos estão na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md)
 - Tenant materialized view via CDC `__accountos_cdc.tenants`
 
 ## Conventions & Rules

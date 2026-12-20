@@ -11,8 +11,8 @@ allowed-tools: [Bash, Read, Grep]
 
 ## Workflow
 1. Invoke `pricing-quant` agent
-2. Run `go test -v ./pkg/pricing/... -run TestGolden`
-3. Compare results against `tests/integration/golden/pricing/*.json`
+2. Run `go test -v ./pkg/pricing/...` (ainda nao ha `TestGolden`)
+3. Compare results against `tests/integration/golden/pricing/*.json` (diretorio ainda nao existe)
 4. Validate property-based tests (gopter): inverse, round-trip, cross-rate consistency
 5. Report: passing/failing per scope + edge cases
 

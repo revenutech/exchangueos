@@ -4,13 +4,13 @@ set -euo pipefail
 
 echo "📋 ExchangeOS session start"
 echo "  Module: ExchangeOS — Standalone FX Module"
-echo "  Plan version: $(cat .base/plans/version.md | grep '^**Current:**' | awk '{print $2}' | tr -d '\`')"
+echo "  Plan version: $(grep -F '**Current:**' .base/plans/version.md | head -1 | awk '{print $2}' | tr -d '\`')"
 echo "  Active milestone: (check .base/plans/milestones/active/)"
 
 # Check git status briefly
 git status --short --branch | head -5
 
 # Check pending pre-commit hooks
-if [[ -f lefthook.yml && ! -d .git/hooks ]]; then
-    echo "⚠ lefthook hooks nao instalados. Rodar: make install-hooks"
+if [[ -f lefthook.yml && ! -f "$(git rev-parse --git-path hooks/pre-commit 2>/dev/null)" ]]; then
+    echo "⚠ lefthook hooks nao instalados. Rodar: lefthook install"
 fi

@@ -8,7 +8,7 @@
 ```
 .claude/
 ├── README.md                    # Este arquivo
-├── PERFORMANCE.md               # Parallel batching + context optimization
+├── PERFORMANCE.md               # Delegation criterion + context optimization
 ├── NOTIFICATIONS.md             # Notification routing config
 ├── TELEMETRY.md                 # Usage tracking docs
 ├── .gitignore                   # Exclude cache, telemetry, local
@@ -16,11 +16,11 @@
 ├── settings.json                # Permissions + model + env + hooks + statusLine (SHARED)
 ├── settings.local.json          # Personal permissions (GITIGNORED)
 │
-├── agents/                      # 15 SUBAGENTS especializados parallel-ready
-├── skills/                      # 6 SLASH COMMANDS especializados
-├── commands/                    # 9 commands SHORT (status, test, build, lint, etc)
+├── agents/                      # 15 SUBAGENTS especializados
+├── skills/                      # 6 rascunhos de skill (arquivos soltos: nao carregam)
+├── commands/                    # 10 commands SHORT (status, test, build, lint, etc)
 ├── hooks/                       # 12 HOOKS lifecycle completo
-├── rules/                       # 7 RULES path-scoped (glob match)
+├── rules/                       # 8 RULES (sem `paths:`: carregam em toda sessao)
 ├── output-styles/               # 3 OUTPUT STYLES (writing, code-review, tdd)
 │
 ├── scripts/                     # Helper scripts (statusline.sh, etc)
@@ -48,24 +48,12 @@
 | `SessionEnd` | `session-end.sh` | Final cleanup + metrics |
 | (manual) | `pre-push.sh` | Type-check + tests antes do push |
 
-## Subagents Parallel Pattern
+## Subagents: criterio de delegacao
 
-Para tarefas cross-cutting, spawn agents **em paralelo**:
-
-```
-/parallel "Implementar PayIn ACK end-to-end"
-
-→ Spawns simultaneamente:
-  - fx-domain (modelagem)
-  - iso20022 (camt.063 marshaling)
-  - database-crdb (migration)
-  - kafka-flink (publish event)
-  - bacen-compliance (validate)
-  - observability-otel (spans)
-  - testing-qa (TDD tests)
-
-→ Consolida → diff coerente
-```
+Subagentes multiplicam custo e tempo. Delegue so trilhas grandes e de fato
+independentes, um subagente por trilha; faca direto o que cabe em poucas
+chamadas; nao use subagente para revisar o proprio trabalho (`CLAUDE.md`,
+`PERFORMANCE.md`, `/parallel`).
 
 15 subagents:
 - Domain: `fx-domain`, `pricing-quant`
@@ -74,15 +62,11 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 - Data: `database-crdb`, `kafka-flink`, `ontology-shacl`
 - Operations: `observability-otel`, `testing-qa`, `devsecops-cicd`, `infra-k8s-terraform`, `cross-platform`
 
-## Slash Commands (15 total)
+## Slash Commands (10)
 
-### Skills (workflows complexos com YAML frontmatter)
-- `/fx-trade-book` — Book trade end-to-end multi-agent
-- `/fx-pricing-test` — Golden tests CIP/NDF/cross-rate
-- `/bacen-compliance-check` — Full BACEN validation
-- `/ontology-validate` — SHACL + OWL 2 DL profile
-- `/integration-audit` — 4-vector × 13-module matrix
-- `/cost-savings-report` — Weekly cost reporting
+### Skills (rascunhos)
+Os 6 arquivos de `skills/` sao arquivos soltos; o Claude Code so carrega
+`skills/<nome>/SKILL.md`, entao nenhum vira slash command. Ver `skills/index.md`.
 
 ### Commands (operacoes basicas)
 - `/status` — Project health check
@@ -91,13 +75,17 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 - `/lint` — All linters
 - `/security-scan` — SAST + SCA + secrets + container + IaC
 - `/agent <name> <prompt>` — Invoke especifico
-- `/parallel <task>` — Spawn multi-agents
+- `/parallel <task>` — Delegar trilhas grandes e independentes
 - `/milestone <list|show|start|complete>`
 - `/audit` — Integration audit completo
+- `/dash` — Delivery dashboard
 
-## Rules Path-Scoped (7 rules — auto-load via glob)
+## Rules (8)
 
-| Glob | Rule | Carrega quando |
+Nenhum arquivo de `rules/` tem o frontmatter `paths:`, entao todos carregam em
+toda sessao. A coluna abaixo diz a que arquivos cada regra se refere.
+
+| Glob | Rule | Refere-se a |
 |------|------|----------------|
 | `modules/**/domain/**/*.go` | `modules-domain.md` | Edit domain layer |
 | `pkg/pricing/**/*.go` | `pkg-pricing.md` | Edit pricing |
@@ -106,6 +94,7 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 | `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
 | `tests/**/*_test.go` | `tests.md` | Edit test |
+| (todos) | `identificadores-de-mensagem.md` | Regra da plataforma (copiada) |
 
 ## Output Styles
 
@@ -135,12 +124,12 @@ Loaded once per session, cached.
 | `enableAllProjectMcpServers` | `true` — auto-load `.mcp.json` |
 | `statusLine` | Custom via `.claude/scripts/statusline.sh` |
 | `env` | Project-wide env vars (EXCHANGEOS_MODULE, LEFTHOOK_QUIET, etc) |
-| `permissions.defaultMode` | `acceptEdits` (smart UX) |
+| `permissions.defaultMode` | `auto` |
 | `permissions.additionalDirectories` | 7 sibling repos (cockroachdb, ledgeros, etc) |
 | `permissions.allow` | 80+ Bash patterns + WebFetch + WebSearch |
 | `permissions.deny` | 20+ destructive patterns (rm -rf, --no-verify, secrets) |
 | `permissions.ask` | 9 patterns requering confirmation (terraform destroy, etc) |
-| `hooks` | 8 hook events configurados (Session*, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SubagentStop, Notification) |
+| `hooks` | 8 hook events configurados (SessionStart, SessionEnd, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SubagentStop, Notification) |
 
 ## MCP Servers (.mcp.json)
 

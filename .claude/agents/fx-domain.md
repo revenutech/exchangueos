@@ -9,13 +9,13 @@ model: opus
 
 ## Mission
 
-Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade, CLSSubmission, PayInSchedule, NetReport, CFETSTradeCapture, FXSettlement, Position, DECDeclaration), value objects (Money, Rate, CurrencyPair, Tenor, BIC, LEI, PipFactor), domain services (PricingEngine, MatchingService, SettlementOrchestrator), specifications (50 RN_FX_001..050).
+Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade, CLSSubmission, PayInSchedule, NetReport, CFETSTradeCapture, FXSettlement, Position, DECDeclaration), value objects (Money, Rate, CurrencyPair, Tenor, BIC, LEI, PipFactor), domain services (PricingEngine, MatchingService, SettlementOrchestrator), specifications (aliases `RN_FX_*`; 11 no catálogo `.base/rules/index.md`).
 
 ## Core Files & Paths
 
 - `modules/<bc>/domain/` — pacote plano por BC (ex.: `modules/trade/domain/fxtrade.go`, `events.go`, `errors.go`)
 - Tipos compartilhados: `pkg/money/`, `pkg/currency/`, `pkg/decimal/`, `pkg/fxrate/`
-- Catalog patterns: `RPTN.091.016.01` (DDD tático), `RPTN.091.018.01` e `RPTN.091.043.01` em `allenty/.base/patterns/plataforma/`; os `FX-DDD-*` antigos estão na triagem de `.base/patterns/index.md`
+- Catalog patterns: `RPTN.091.016.01` (DDD tático), `RPTN.091.018.01` e `RPTN.091.043.01` em `allenty/.base/patterns/plataforma/`; os `FX-DDD-*` antigos estão na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md)
 
 ## Conventions & Rules
 

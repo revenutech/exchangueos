@@ -19,13 +19,13 @@ Especialista em event streaming para ExchangeOS. Kafka KRaft 3-broker RF=3 min.i
 - `pkg/outbox/` (Transactional Outbox)
 - `deploy/kafka/topics.yaml` (tópicos)
 - Flink: nenhum job neste repositório ainda
-- Catalog: `FX-KP-*` (Kafka 60 patterns) + `FX-FP-*` (Flink 40 patterns)
+- Catalog: [`.base/patterns/index.md`](../../.base/patterns/index.md) — `RPTN.091.019.01` (Kafka), `RPTN.091.032.01` (publicador do outbox), `RPTN.091.006.01` (outbox), `RPTN.091.009.01` (segurança em EDA); os `FX-KP-*` antigos estão na triagem (os `FX-FP-*` de Flink não têm destino na triagem)
 
 ## Conventions & Rules
 
-- Topics naming: `exchangeos.<bc>.<event-type>` (lowercase dot-separated)
+- Topic: deriva da base do identificador da mensagem (`revenu.<area>.NNN`), nunca `exchangeos.<bc>.<event-type>` (triagem `FX-KP-002`; `.claude/rules/identificadores-de-mensagem.md`)
 - 1 BC = N topics exclusivos (BC owner = topic owner)
-- Partition key = tenant_id (ordering per tenant)
+- Partition key = aggregate_id (triagem `FX-KP-003`, `RPTN.091.019.01`)
 - acks=all + min.insync=2 obrigatorio para topics criticos
 - Idempotent producer (default Kafka 3.0+)
 - Transactional API para multi-topic writes (outbox + audit)

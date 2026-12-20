@@ -17,7 +17,6 @@ Especialista em cross-platform tooling. Garante que ExchangeOS roda identicament
 - `Makefile` (auto-gerado de Taskfile via `task --gen-makefile`)
 - `scripts/exchangeos.ps1` (espelho PowerShell para Windows)
 - `docker/compose/docker-compose.yml`
-- Catalog: `FX-XOS-*` (20 patterns)
 
 ## Conventions & Rules
 

@@ -111,13 +111,19 @@ flowchart TB
 ## Compliance Notes
 
 - BACEN: trade is classified post-book by ComplianceService (Circ 3.690 code, IOF computation).
+  > ⚠️ Contradito pelo corpus: a Circular 3.690 está revogada, e os códigos de finalidade vigentes são os dos Anexos III a VIII da Res. BCB 277, Res. BCB 277, art. 86, XXIV (`RKNW.368.005.01`, regra CBF-CLS-19).
 - COS: not required for clear screening (LOW); HIGH-risk would trigger SISCOAF submission per RN_FX_039.
+  > ⚠️ Contradito pelo corpus: a comunicação ao Coaf não nasce do resultado da triagem; ela vai até o dia útil seguinte ao da decisão de comunicar, tomada e registrada no dossiê depois da seleção e da análise, Circ. 3.978, art. 48, §§ 1º e 2º (`RKNW.368.015.01`, regra CBF-PLD-23).
 
-## Related Patterns
+## Cross-References
 
-- FX-DDD-* (Domain-Driven Design)
-- FX-EDA-* (Event-Driven Architecture — outbox dispatch)
-- FX-IAM-* (TenantContext extraction)
-- FX-OTEL-* (span propagation)
+- **Predecessor:** RFLW.024.010.01 (RFQ, quando a cotação vem de RFQ); o cabeçalho registra «—».
+- **Successor:** RFLW.024.002.01 (Settle FX Trade via CLS PvP); também alimenta RFLW.024.030.01 (compliance) e RFLW.024.060.01 (risco pré-trade).
+- **Padrões da plataforma** (destino da triagem em `../../patterns/index.md`):
+  - `RPTN.091.016.01` (PTN-016 DDD tático), `RPTN.091.043.01` (PTN-043 fronteira de agregado) e `RPTN.091.018.01` (PTN-018 lock otimista) — antes `FX-DDD-*`.
+  - `RPTN.091.006.01` (PTN-006 outbox) e `RPTN.091.032.01` (PTN-032 publicador), com o ADR-011 (outbox transacional) — antes `FX-EDA-*`.
+- **ADRs:** ADR-002 (fxtr único na borda: fxtr.014 para o CLS), ADR-003 (decimal para dinheiro e taxa, base do RN_FX_026), ADR-011 (outbox transacional).
+- **Ontologia:** `exos:Spot`, `exos:CLS`, `exos:hasStatus` (do cabeçalho).
+- **Conhecimento (`cambio-bcb`):** `RKNW.368.003.01` (contratação e liquidação), `RKNW.368.018.01` (interbancário, arbitragem e posição de câmbio).
 
 > **Nota de frescor 2026-09-17 (auditoria).** A pré-condição "BICs são membros CLS via `bic_records.cls_eligible`" está incorreta: a tabela `bic_records` (`migrations/000005_create_refdata.up.sql:41-53`) NÃO tem a coluna `cls_eligible`. A elegibilidade CLS é da MOEDA/PAR (`currencies.cls_eligible` em 000005:13, `currency_pairs.cls_eligible` em 000004:22), não do BIC.

@@ -1,0 +1,21 @@
+---
+tipo: Changed
+---
+- Os 8 fluxos `RFLW.024.*` passam a ter as seções obrigatórias das convenções (`.claude/rules/flows-mermaid.md`): `Pre-conditions`, `Actors / Participants`, `Business Rules Applied` (antes `Business Rules` em 7 deles), `Compliance Notes` e `Cross-References`. O que não tem base no fluxo nem no código fica «a definir», com o que falta. Código e versão dos fluxos não mudam: as notas e seções acrescentadas não reescrevem o comportamento descrito.
+- Padrões `FX-*` trocados pelo destino da triagem de `../patterns/index.md` (3 menções trocadas, 3 retiradas):
+  - `trade/RFLW.024.001.01.md`: `FX-DDD-*` → `RPTN.091.016.01`, `RPTN.091.043.01`, `RPTN.091.018.01`; `FX-EDA-*` → `RPTN.091.006.01`, `RPTN.091.032.01` e ADR-011; `FX-IAM-*` e `FX-OTEL-*` retirados (a triagem não lhes dá destino).
+  - `quote/RFLW.024.010.01.md`: `FX-EDA-*` → `RPTN.091.006.01`, `RPTN.091.032.01` e ADR-011; `FX-API-*` retirado (marca solta sem texto no catálogo antigo).
+- Notas «⚠️ Contradito pelo corpus» do tema `cambio-bcb` (`RKNW.368`), sem mudar regra nem comportamento:
+  - `trade/RFLW.024.001.01.md`: Circ. 3.690 revogada (CBF-CLS-19); COS conta da decisão, não da triagem (CBF-PLD-23).
+  - `compliance/RFLW.024.030.01.md`: Circ. 3.690 revogada (CBF-CLS-19); classificação pelo cliente, não por palavra-chave (CBF-CLS-01, CBF-CLS-06); IOF não tem «6 alíquotas» (CBF-IOF-06); IOF na liquidação e em reais (CBF-IOF-01, CBF-IOF-04, CBF-IOF-11); prazo do COS conta da decisão em dossiê (CBF-PLD-20, CBF-PLD-21, CBF-PLD-23).
+  - `cls_settlement/RFLW.024.020.01.md`: «DEC» não existe no corpus; registro no Sistema Câmbio (CBF-REG-09).
+  - `eod/RFLW.024.050.01.md`: alíquota de IOF é a da liquidação, não a do EOD (CBF-IOF-11, CBF-IOF-15); envio ao BCB pelo Sistema Câmbio até 19h, não por SISBACEN às 23:00 UTC (CBF-REG-02, CBF-REG-04, CBF-REG-09).
+  - `risk/RFLW.024.060.01.md`: não há teto do BCB para banco; só a posição vendida de não banco fica limitada a zero (CBF-INT-19).
+- `Cross-References` de cada fluxo ganha o código RKNW do corpus que cobre o assunto: `001` e `002` → `RKNW.368.003.01`, `RKNW.368.018.01`; `010` → `RKNW.368.003.01`; `020` → `RKNW.368.018.01`, `RKNW.368.004.01`; `030` → `RKNW.368.005.01`, `RKNW.368.016.01`, `RKNW.368.015.01`; `050` → `RKNW.368.004.01`, `RKNW.368.016.01`, `RKNW.368.018.01`; `060` → `RKNW.368.018.01`; `040` (CFETS) sem documento no tema.
+- Achados novos (código diferente do fluxo, com arquivo e linha):
+  - `cls_settlement/RFLW.024.020.01.md`: `cmd/cls-cycle/main.go:31` é `TODO`; o cron do ciclo não existe.
+  - `compliance/RFLW.024.030.01.md`: nenhum assinante de `trade.created.v1` (`cmd/worker/main.go:1`, «(future) Kafka consumers»).
+  - `eod/RFLW.024.050.01.md`: `cmd/eod/main.go:31` é `TODO`; a tabela `position_snapshots` não existe nas migrações; os eventos `admin.eod_*` não existem.
+  - `risk/RFLW.024.060.01.md`: o evento `risk.breach` não existe no código.
+- Referência quebrada registrada: `cfets/RFLW.024.040.01.md` cita o sucessor `RFLW.024.041.01`, que não existe.
+- Conferido: todo `RN_FX_*` citado existe em `../rules/`; nenhum fluxo citava ADR antes desta mudança, e os ADRs acrescentados (002, 003, 011) existem em `../adrs/`.

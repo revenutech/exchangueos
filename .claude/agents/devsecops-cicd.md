@@ -17,7 +17,7 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 8 GitHub Actions workflows + 
 - `lefthook.yml`
 - `scripts/git-hooks-wrapper.sh` (--no-verify block)
 - `scripts/ci-local/`, `scripts/audit-evidence-bundle.sh`
-- Catalog: `FX-DS-*` (50) + `FX-COMMIT-*` (25)
+- Catalog: ADR-005 (`RADR.024.005.01`, gates em camadas), ADR-015 (`RADR.024.015.01`, canary) e ADR-013 (`RADR.024.013.01`, WIF, DRAFT), destinos dos `FX-DS-*` antigos na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md); os `FX-COMMIT-*` são marcas soltas, sem destino
 
 ## Conventions & Rules
 

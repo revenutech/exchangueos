@@ -26,7 +26,7 @@ Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo e
 - SHACL pyshacl validate em CI
 - HermiT consistency check passing
 - Reuso LedgerOS finance.ttl + iso20022.ttl via owl:imports (NUNCA duplicar)
-- 50 RN_FX_001..050 codificados em SHACL constraints
+- Os `RN_FX_*` do catálogo (`.base/rules/index.md`, 11 aliases) viram SHACL constraints quando as shapes forem escritas
 
 ## Workflows
 
