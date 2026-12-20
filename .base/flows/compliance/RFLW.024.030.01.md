@@ -15,6 +15,8 @@ Successor: RFLW.024.020.01 (CLS daily cycle)
 
 # RFLW.024.030.01 — BACEN Classification + IOF on Trade Booked
 
+**Code:** `RFLW.024.030.01`
+
 ## Description
 
 When a Trade is booked, the compliance worker (subscriber to `trade.created.v1`):

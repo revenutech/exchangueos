@@ -29,14 +29,14 @@ são imutáveis e nunca reutilizados; o `index.md` resolve um no outro.
 |------|---------|-------|--------|
 | `GOV` | [gov.md](gov.md) | 024 | governança transversal: *money*/*rate*, outbox, idempotência, segredos. **Também recebe as regras legadas** que estão em código mas atravessam todo o módulo |
 | `TRADE` | [trade.md](trade.md) | 221 | agregado `FXTrade`, *amendment*, *cancellation*, *novation* |
-| `QUOTE` | [quote.md](quote.md) | 222 | RFQ e `FXQuoteRequest` |
+| `QUOTE` | `quote.md` (nasce com a 1ª regra) | 222 | RFQ e `FXQuoteRequest` |
 | `SETTLE` | [settle.md](settle.md) | 223 | liquidação CLS: PvP, PayIn, NetReport, `admi` |
-| `CFETS` | [cfets.md](cfets.md) | 224 | CFETS: *Trade Capture* e *Confirmation* |
-| `SETT2` | [sett2.md](sett2.md) | 225 | liquidação não-CLS: *gross*, BACEN Tx 70 |
+| `CFETS` | `cfets.md` (nasce com a 1ª regra) | 224 | CFETS: *Trade Capture* e *Confirmation* |
+| `SETT2` | `sett2.md` (nasce com a 1ª regra) | 225 | liquidação não-CLS: *gross*, BACEN Tx 70 |
 | `REFDATA` | [refdata.md](refdata.md) | 226 | `CurrencyPair`, calendars, SSI, `Counterparty` |
 | `RISK` | [risk.md](risk.md) | 227 | `TradingLimit`, NOP, VaR, MTM, P&L |
 | `COMP` | [comp.md](comp.md) | 228 | *compliance* BACEN: DEC, SCE, IOF, SISCOAF, sanções |
-| `EOD` | [eod.md](eod.md) | 229 | *batch* fim de dia, PTAX, revaluation |
+| `EOD` | `eod.md` (nasce com a 1ª regra) | 229 | *batch* fim de dia, PTAX, revaluation |
 
 **Nota sobre o alias legado `RN_FX_*`.** O `CLAUDE.md` do exchangeos cita «50
 regras `RN_FX_001..050`», número que vem da planilha de SHACL *shapes* e dos

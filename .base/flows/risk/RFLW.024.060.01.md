@@ -14,6 +14,8 @@ Successor: —
 
 # RFLW.024.060.01 — Pre-Trade Risk Limit Check
 
+**Code:** `RFLW.024.060.01`
+
 ## Description
 
 Before a Trade is booked, the application service consults RiskService.CheckLimit

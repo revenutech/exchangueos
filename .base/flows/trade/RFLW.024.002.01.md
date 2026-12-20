@@ -15,6 +15,8 @@ Successor: RFLW.024.030.01 (BACEN compliance)
 
 # RFLW.024.002.01 — Settle FX Trade via CLS PvP
 
+**Code:** `RFLW.024.002.01`
+
 ## Description
 
 After the CLS cycle closes for the trade's value_date, CLS reports settlement

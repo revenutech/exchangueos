@@ -17,7 +17,7 @@
 | `integration-audit.md` | TODO | Matrix 4 vetores × 13 modulos (Kafka/DB/gRPC/Sync) — §20 monolitico |
 | `enterprise-benchmark.md` | TODO | Allenty Triad (Oracle x SAP x Apple) — 12 principios |
 | `document-framework.md` | TODO | Padrao de estruturacao de docs do workstream |
-| `decision-records/` | TODO | ADRs (ADR-001..050+) |
+| `decision-records/` | não nasce | as decisões vivem só em [`.base/adrs/`](../../adrs/index.md) (`RN_DOC_001`) |
 | `audits/` | TODO | Audit reports |
 | `legal/` | TODO | Regulatory + contracts |
 | `product/` | TODO | Product roadmap context |
