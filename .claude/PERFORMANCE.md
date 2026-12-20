@@ -2,46 +2,16 @@
 
 > Otimizacao para fluxos rapidos + context window eficiente + parallelismo.
 
-## 1. Parallel Tool Batching (CRITICAL)
+## 1. Subagentes
 
-**Sempre que multiplas operacoes independentes:** chame em **paralelo** numa unica message (multiplos `<tool_use>` blocks).
+Subagentes multiplicam custo e tempo. Delegue raramente, e só quando o ganho supera esse custo:
 
-✅ **BOM:**
-```
-Single message with:
-- Bash(go test ./modules/trade/...)
-- Bash(go test ./modules/cls_settlement/...)
-- Bash(go test ./pkg/pricing/...)
-- Read(.base/plans/milestones/active/MS-023b.md)
-```
+- Sim: tarefas grandes, independentes e paralelizáveis (ex.: investigação ampla em vários módulos).
+- Não: o que cabe em poucas chamadas; revisão ou verificação do próprio trabalho.
+- Prefira um subagente a vários; brief preciso na primeira vez; não refaça o trabalho dele.
+- Vários subagentes independentes: numa única mensagem, para rodarem juntos.
 
-❌ **RUIM:**
-```
-Message 1: Bash(go test ./modules/trade/...)
-[wait]
-Message 2: Bash(go test ./modules/cls_settlement/...)
-[wait]
-...
-```
-
-**Gain:** 3-5x faster em multi-step tasks.
-
-## 2. Subagent Parallel Execution
-
-Para tarefas cross-cutting (ex: nova feature toca domain + DB + Kafka + tests), **spawn multiple subagents em paralelo** em uma message:
-
-```
-Tools: [
-  Task(subagent_type=fx-domain, prompt=...),
-  Task(subagent_type=database-crdb, prompt=...),
-  Task(subagent_type=kafka-flink, prompt=...),
-  Task(subagent_type=testing-qa, prompt=...)
-]
-```
-
-**Gain:** Isolated contexts per agent (no token waste) + parallel execution.
-
-## 3. Context Window Optimization
+## 2. Context Window Optimization
 
 ### Cache .base/plans/ index in context
 - Master `index.md` lido 1x (5min cache)
@@ -55,7 +25,7 @@ Tools: [
 ### Avoid re-reads
 - Se acabou de editar arquivo, NAO Read de novo (edit cache valida)
 
-## 4. Hook Performance
+## 3. Hook Performance
 
 | Hook | SLO | Optimizations |
 |------|-----|---------------|
@@ -65,7 +35,7 @@ Tools: [
 | `PostToolUse` | < 300ms | Log async + non-blocking |
 | `Stop`/`SessionEnd` | < 1s | Cleanup pode demorar mas non-critical |
 
-## 5. Caching Strategy
+## 4. Caching Strategy
 
 | Cache | Path | TTL |
 |-------|------|-----|
@@ -73,28 +43,27 @@ Tools: [
 | Test results | `~/.cache/go-test-results` | 24h |
 | Build artifacts | `~/.cache/go-build` | 24h |
 | Trivy DB | `~/.cache/trivy` | 1d daily refresh |
-| MCP memory | `.claude/memory/mcp-memory.json` | infinite (knowledge graph) |
 | Session log | `.claude/memory/sessions.log` | infinite |
 | Statusline | (computed every render) | n/a — keep fast |
 
-## 6. Tools Allowlist Optimization
+## 5. Tools Allowlist Optimization
 
 Settings.json `allow` list reduz prompts por permissao (faster UX).
 Tools usados frequentemente DEVEM estar em `allow` ou `ask` (vs `deny` ou unlisted).
 
-## 7. Smart Defaults
+## 6. Smart Defaults
 
 - `permissions.defaultMode: "acceptEdits"` — auto-accept edits em files
 - `cleanupPeriodDays: 30` — cache pruning automatico
 - `enableAllProjectMcpServers: true` — todos MCP servers de .mcp.json auto-loaded
 
-## 8. Subagent Tool Restrictions
+## 7. Subagent Tool Restrictions
 
 Cada agent em `.claude/agents/<name>.md` define `tools: [Read, Edit, Write, Bash, Grep, Glob]` — restringe ao minimo necessario.
 
 **Anti-pattern:** subagent com TODAS as tools (overhead + risk).
 
-## 9. Memory Hierarchy (CLAUDE.md modular)
+## 8. Memory Hierarchy (CLAUDE.md modular)
 
 Use `@path/to/file` imports em CLAUDE.md para split de memory:
 
@@ -108,7 +77,7 @@ Use `@path/to/file` imports em CLAUDE.md para split de memory:
 
 **Gain:** Modular memory loadable per session need.
 
-## 10. Specs/Contract-First Workflow
+## 9. Specs/Contract-First Workflow
 
 `specs/<feature>.md` = contract que mantem agents honest.
 Especifica EXACTLY what to build → reduces back-and-forth → faster delivery.

@@ -14,8 +14,8 @@
 
 ## Concise Mode
 
-- Resposta curta: 2-3 paragrafos max
-- Bullet lists em vez de paragraphs longos
+- Resposta no tamanho que a pergunta pede; responda só o que foi perguntado
+- Listas para itens paralelos; prosa para raciocínio e justificativa
 - "What changed + next step" em closure
 - Tabelas com priority/impact quando aplicavel
 

@@ -13,15 +13,8 @@ Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade
 
 ## Core Files & Paths
 
-- `modules/<bc>/domain/aggregates/` (private fields, behavior methods, version)
-- `modules/<bc>/domain/entities/`
-- `modules/<bc>/domain/valueobjects/`
-- `modules/<bc>/domain/services/`
-- `modules/<bc>/domain/specifications/` (RN_FX_*)
-- `modules/<bc>/domain/ports/` (interfaces)
-- `modules/<bc>/domain/events/`
-- `modules/<bc>/domain/repositories/` (interfaces)
-- `pkg/domain/` (shared types)
+- `modules/<bc>/domain/` — pacote plano por BC (ex.: `modules/trade/domain/fxtrade.go`, `events.go`, `errors.go`)
+- Tipos compartilhados: `pkg/money/`, `pkg/currency/`, `pkg/decimal/`, `pkg/fxrate/`
 - Catalog patterns: `RPTN.091.016.01` (DDD tático), `RPTN.091.018.01` e `RPTN.091.043.01` em `allenty/.base/patterns/plataforma/`; os `FX-DDD-*` antigos estão na triagem de `.base/patterns/index.md`
 
 ## Conventions & Rules
