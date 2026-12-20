@@ -34,7 +34,7 @@ code,category,subcategory,description_pt,description_en,direction,doc_requiremen
 40001,TURISMO,VIAGEM_INTERNACIONAL_ESPECIE,Viagens internacionais - espécie,International travel - cash,REMESSA,DECLARATION,TRAVEL_CASH,true
 40002,TURISMO,RECEBIMENTOS_TURISTAS,Recebimentos de turistas estrangeiros,Foreign tourist receipts,INGRESSO,RECEIPT,DEFAULT,true
 50000,CARTAO,CARTAO_CREDITO,Compras com cartão de crédito,Credit card purchases,REMESSA,STATEMENT,CREDIT_CARD,true
-50001,CARTAO,CARTAO_DEBITO,Compras com cartão de débito,Debit card purchases,REMESSA,STATEMENT,DEFAULT,true
+50001,CARTAO,CARTAO_DEBITO,Compras com cartão de débito,Debit card purchases,REMESSA,STATEMENT,DEBIT_CARD,true
 60000,RENDA,JUROS_DEPOSITO,Juros de depósitos,Deposit interest,INGRESSO,STATEMENT,DEFAULT,true
 60100,RENDA,DIREITOS_AUTORAIS,Direitos autorais,Copyright royalties,REMESSA,CONTRACT,DEFAULT,true
 60200,RENDA,ROYALTIES_TECNOLOGIA,Royalties tecnologia,Technology royalties,REMESSA,INPI+CONTRACT,DEFAULT,true
