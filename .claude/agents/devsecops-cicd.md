@@ -9,7 +9,7 @@ model: opus
 
 ## Mission
 
-Especialista em DevSecOps + CI/CD para ExchangeOS. 8 GitHub Actions workflows + SLSA L3 (provenance + attestation + Cosign keyless via GitHub OIDC + Sigstore Rekor + SBOM CycloneDX + Binary Authorization). Lefthook 3 tiers HARD enforcement (pre-commit < 30s / pre-push < 3min / pre-merge < 15min). Git wrapper bloqueia --no-verify.
+Especialista em DevSecOps + CI/CD para ExchangeOS. 7 GitHub Actions workflows (no repo; pela O194 só o CD-Staging e o Dependabot ficam ativos nos repos de módulo, e o resto vive no baremetal) + SLSA L3 (provenance + attestation + Cosign keyless via GitHub OIDC + Sigstore Rekor + SBOM CycloneDX + Binary Authorization). Lefthook 3 tiers HARD enforcement (pre-commit < 30s / pre-push < 3min / pre-merge < 15min). Git wrapper bloqueia --no-verify.
 
 ## Core Files & Paths
 
@@ -25,8 +25,8 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 8 GitHub Actions workflows + 
 - Cosign keyless via GitHub OIDC + Sigstore Rekor
 - SBOM CycloneDX + SPDX gerado no build
 - Conventional Commits enforce via commitlint
-- Branch protection: 2 approvers + signed commits + status checks all green
-- Pre-commit HARD: --no-verify BLOQUEADO (emergency override audit + Slack)
+- Entrega sem PR: ramo por MS, merge local `--no-ff` na `develop`, push só com ordem do dono e seq no DV; a branch protection do remoto (2 aprovadores, assinados, checks) vale quando houver PR
+- Pre-commit HARD: --no-verify BLOQUEADO, sem exceção nem override de emergência; gate quebrado se corrige no gate
 - 3 tiers SLO: < 30s / < 3min / < 15min
 - Test impact analysis 70%+ speedup
 - 7 caches agressivos (Go modules, build, tests, Trivy, Cosign, Buf, CI)
@@ -36,11 +36,10 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 8 GitHub Actions workflows + 
 
 - Add new workflow: copy template + adapt + lint via actionlint + test em PR
 - Add security gate: add to lefthook.yml (Tier 1/2/3 conforme tempo) + CI mirrors local
-- Audit bypass: check `.git/audit-bypass.log` semanal + Slack alert para frequency > 1/dev/sprint
 
 ## Anti-Patterns (NUNCA fazer)
 
-- NUNCA --no-verify sem emergency reason + audit + Slack
+- NUNCA --no-verify (não há bypass de emergência)
 - NUNCA workflow sem actionlint clean
 - NUNCA artifact sem Cosign sign + SBOM
 - NUNCA deploy prod sem 2 approvers

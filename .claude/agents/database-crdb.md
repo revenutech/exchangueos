@@ -1,6 +1,6 @@
 ---
 name: database-crdb
-description: CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP atomic, shared hub TLS
+description: CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP atomic, TLS verify-full
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
@@ -32,7 +32,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 - Multi-leg postings atomicos em UMA transacao
 - Optimistic concurrency via version field
 - Tenant scoping em TODA query (RLS via VIEW)
-- Shared CRDB hub TLS (cockroachdb/modules/exchangeos/) NUNCA inline insecure
+- CRDB com TLS verify-full, NUNCA inline insecure; sem banco na malha hoje: o hub compartilhado saiu em 2026-11-10 e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Quando entrar, o padrão é TLS verify-full, como nos outros módulos; nunca `--insecure`
 
 ## Workflows
 
@@ -46,7 +46,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 - NUNCA bind-mount em dev local (use named volumes — perms Windows)
 - NUNCA query sem tenant_id filter (exceto refdata)
 - NUNCA cross-aggregate transaction (use saga)
-- NUNCA inline --insecure CRDB (sempre shared hub TLS)
+- NUNCA inline --insecure CRDB (sempre TLS verify-full)
 
 ## Cross-References
 

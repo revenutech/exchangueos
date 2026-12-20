@@ -42,7 +42,7 @@
 
 ## Infrastructure
 
-- **CRDB** — CockroachDB (shared hub TLS pattern: cockroachdb/modules/exchangeos/)
+- **CRDB** — CockroachDB, TLS verify-full; sem banco na malha hoje: o hub compartilhado saiu em 2026-11-10 e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Quando entrar, o padrão é TLS verify-full, como nos outros módulos; nunca `--insecure`
 - **GKE Autopilot** — Google Kubernetes Engine managed
 - **WIF** — Workload Identity Federation (zero JSON keys)
 - **CMEK** — Customer-Managed Encryption Keys (Cloud KMS HSM)
