@@ -63,7 +63,7 @@ ExchangeOS, espelhando LedgerOS, absorve os seguintes standards:
 | ERDs | [`../erds/`](../erds/) |
 | Ontology TTLs | [`../ontology/`](../ontology/) |
 | Flows | [`../flows/`](../flows/) |
-| Patterns | [`01-architecture/patterns/`](./01-architecture/patterns/) |
+| Patterns | [`../patterns/`](../patterns/index.md) (`RPTN`) |
 | Milestones | [`milestones/`](./milestones/) |
 
 ## Contribution

@@ -22,7 +22,7 @@ Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade
 - `modules/<bc>/domain/events/`
 - `modules/<bc>/domain/repositories/` (interfaces)
 - `pkg/domain/` (shared types)
-- Catalog patterns: `FX-DDD-*` em `.base/plans/01-architecture/patterns/201-fx-ddd-patterns.md`
+- Catalog patterns: `RPTN.091.016.01` (DDD tático), `RPTN.091.018.01` e `RPTN.091.043.01` em `allenty/.base/patterns/plataforma/`; os `FX-DDD-*` antigos estão na triagem de `.base/patterns/index.md`
 
 ## Conventions & Rules
 

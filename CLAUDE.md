@@ -4,6 +4,9 @@
 > **Ports:** `:8084 HTTP / :9084 gRPC`
 > **Stack:** Go 1.25 + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
 
+**Antes de codar, consulte a base de contexto pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
+<!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
+
 ## Modular Memory Imports
 
 > CLAUDE.md usa `@path/to/file` imports para load modular de memoria. Loaded automaticamente.
@@ -72,7 +75,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 | Ontology | `.base/ontology/exchangeos.owl` + `.base/ontology/<bc>.ttl` (`RONT.024.001..010.01`) |
 | ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
 | Flows | `.base/flows/<subdomain>/RFLW.DDD.FFF.VV.md` (Mermaid; `**Code:**` under the title) |
-| Patterns | `.base/patterns/` (`RPTN`, template `_template.md`); the old catalogue in `.base/plans/01-architecture/patterns/` moves there in exchangeos MS-024k |
+| Patterns | `.base/patterns/index.md` (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue (removed 2026-12-19) |
 | API contracts | `proto/exchangeos/v1/*.proto`, `api/openapi/exchangeos-v1.yaml`, `api/asyncapi/exchangeos-v1.yaml` |
 | Migrations | `migrations/000NNN_*.up.sql` + `*.down.sql` |
 | Plans | `.base/plans/` (milestones in `milestones/{backlog,active,delivered,cancelled}/`, shape of `baremetal/.base/plans/CONVENTIONS.md` § 6) |
