@@ -43,7 +43,7 @@ Goal: surface yourself in `git log`.
 1. Read [CLAUDE.md](../../../CLAUDE.md) — project rules. Non-negotiables.
 2. Pick a "good first issue" labelled PR — typically a missing test case or doc typo.
 3. Branch: `git checkout -b yourname/first-pr`
-4. Make change → `task hooks:pre-commit` will run (HARD enforcement; see ADR 0004).
+4. Make change → `task hooks:pre-commit` will run (HARD enforcement; see ADR-005).
 5. Push → CI runs full suite + lint + security scans.
 6. Request review from 2 platform engineers.
 7. Merge on green.
@@ -70,7 +70,7 @@ Spend 30 min in each section:
 | `.base/docs/operations/` | Runbooks: go-live, canary, performance, CRDB hub PR | `.base/docs/operations/runbook-index.md` |
 | `.base/docs/security/` | ISO 27001 mapping + threat model + SoD + IR + DR | `.base/docs/security/iso27001-controls-mapping.md` |
 | `.base/docs/integrations/` | Sibling module contracts | `.base/docs/integrations/README.md` |
-| `.base/adrs/legacy/` | Architecture Decision Records (8+) | `.base/adrs/legacy/README.md` |
+| `.base/adrs/` | Architecture Decision Records (`ADR-NNN`, `RADR.024.*`) | `.base/adrs/index.md` |
 
 ## Day 30 — own a bounded context
 
@@ -93,12 +93,12 @@ Goal: drive design decisions + on-call duty.
 
 ## Key conventions (cited from CLAUDE.md)
 
-- **NEVER `float64` for money/rate.** Lint-enforced. See ADR 0005.
-- **NEVER `--insecure` CRDB in non-local code.** See ADR 0001.
+- **NEVER `float64` for money/rate.** Lint-enforced. See ADR-003.
+- **NEVER `--insecure` CRDB in non-local code.** See ADR-001.
 - **NEVER `git commit --no-verify`.** See FX-DS-001.
 - **Conventional Commits** — `feat(scope): ...` / `fix(scope): ...` / `docs(scope): ...`. commit-msg hook enforces.
 - **TDD** in domain/ layer (Red-Green-Refactor).
-- **Aggregate constructors return `(*T, error)`.** See FX-GP-001 + ADR 0002.
+- **Aggregate constructors return `(*T, error)`.** See FX-GP-001 + ADR-010.
 
 ## Where to ask questions
 
@@ -107,7 +107,7 @@ Goal: drive design decisions + on-call duty.
 | "How do I do X?" | Slack `#exchangeos` |
 | "Is X broken?" | Slack `#exchangeos-incidents` (read-only unless escalating) |
 | "Should we do X?" | Open an ADR draft PR; tag for review |
-| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `.base/adrs/legacy/` |
+| "Why is X this way?" | Search `.base/plans/CHANGELOG.md` + `.base/adrs/` |
 
 ## What "good" looks like
 

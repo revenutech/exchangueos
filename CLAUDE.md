@@ -67,14 +67,15 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 
 | Layer | Source of Truth |
 |-------|----------------|
-| Domain rules | `modules/<bc>/domain/specifications/` (50 RN_FX_*) |
-| Ontology | `.base/ontology/<bc>.ttl` (OWL 2 DL + SHACL) |
+| Decisions (ADR) | `.base/adrs/ADR-NNN-<slug>.md` (`RADR.024\|221..229.FFF.VV`; template `_template.md`) |
+| Domain rules | `.base/rules/<area>.md` (`RRUL`, alias `RN_<AREA>_NNN`; 11 declared); the code cites the alias in `modules/<bc>/domain/specifications/` |
+| Ontology | `.base/ontology/exchangeos.owl` + `.base/ontology/<bc>.ttl` (`RONT.024.001..010.01`) |
 | ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
-| Flows | `.base/flows/<subdomain>/RFLW.024.NNN.NN.md` (Mermaid) |
-| Patterns | `.base/plans/01-architecture/patterns/NNN-fx-<topic>-patterns.md` |
+| Flows | `.base/flows/<subdomain>/RFLW.DDD.FFF.VV.md` (Mermaid; `**Code:**` under the title) |
+| Patterns | `.base/patterns/` (`RPTN`, template `_template.md`); the old catalogue in `.base/plans/01-architecture/patterns/` moves there in exchangeos MS-024k |
 | API contracts | `proto/exchangeos/v1/*.proto`, `api/openapi/exchangeos-v1.yaml`, `api/asyncapi/exchangeos-v1.yaml` |
 | Migrations | `migrations/000NNN_*.up.sql` + `*.down.sql` |
-| Plans | `.base/plans/` (12 workstreams + 26 milestones) |
+| Plans | `.base/plans/` (milestones in `milestones/{backlog,active,delivered,cancelled}/`, shape of `baremetal/.base/plans/CONVENTIONS.md` § 6) |
 
 ## Entry Points
 

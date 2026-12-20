@@ -13,7 +13,7 @@
 
 ## Descrição
 
-Converter os 823 placeholders em entradas reais ao longo do ciclo exchangeos MS-024, usando imposto "pattern-per-PR": qualquer PR tocando área de padrão documentado deve preencher o padrão ou abrir dívida rastreada. Meta: 300 padrões totalmente escritos até fim do ciclo (de 850), priorizando os mais citados (FX-GP-*, FX-DDD-*, FX-EDA-*, FX-CP-*, FX-COMMIT-*).
+Converter os 823 placeholders em entradas reais ao longo do ciclo de hardening (exchangeos MS-024a a MS-024u), usando imposto "pattern-per-PR": qualquer PR tocando área de padrão documentado deve preencher o padrão ou abrir dívida rastreada. Meta: 300 padrões totalmente escritos até fim do ciclo (de 850), priorizando os mais citados (FX-GP-*, FX-DDD-*, FX-EDA-*, FX-CP-*, FX-COMMIT-*).
 
 ## Fase 1 — Implementação
 

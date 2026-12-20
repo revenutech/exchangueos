@@ -16,6 +16,8 @@ Successor: RFLW.024.002.01 (Settle FX Trade via CLS PvP)
 
 # RFLW.024.001.01 — Book FX Spot Trade via CLS
 
+**Code:** `RFLW.024.001.01`
+
 ## Description
 
 Trader (or counterparty) submits a spot quote that, on acceptance, becomes a

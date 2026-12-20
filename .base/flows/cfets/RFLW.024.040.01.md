@@ -14,6 +14,8 @@ Successor: RFLW.024.041.01 (CFETS Confirmation; not implemented yet)
 
 # RFLW.024.040.01 — CFETS Trade Capture
 
+**Code:** `RFLW.024.040.01`
+
 ## Description
 
 For trades involving CNY (USDCNY), ExchangeOS captures the trade with CFETS

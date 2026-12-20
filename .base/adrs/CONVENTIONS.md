@@ -28,6 +28,26 @@ documento**. Não existem números reservados.
 | 228 | *compliance* BACEN | DEC, SCE, IOF, SISCOAF |
 | 229 | fim de dia | PTAX, revaluation, snapshots |
 
+## 1.1 Forma do documento — template único
+
+O template é [`_template.md`](_template.md), cópia do esqueleto da plataforma
+(`allenty/templates/base/adrs/_template.md`). Arquivo `ADR-NNN-<slug>.md` na raiz
+deste catálogo; não há subpasta (o antigo `legacy/` em MADR foi migrado em
+2026-12-19 e saiu). Cabeçalho, nesta ordem:
+
+| Campo | O que leva |
+|---|---|
+| `**Code:**` | `RADR.DDD.FFF.VV` · alias `ADR-NNN` |
+| `**Status:**` | valor da § 2, com data em BRT e a decisão do dono que o mudou |
+| `**Fundamento:**` | termos da ontologia (`RONT.024.FFF.VV` + classe `exos:X`) e outros ADRs. **Nunca** padrão, regra ou fluxo (`RRUL.091.011.01`, allenty: nenhuma camada se fundamenta numa inferior). Sem âncora: «a fundamentar», com o motivo |
+| `**Honra:**` | cláusulas `FND-NNN.Cnn` ACEITES que a decisão toca, ou «—» |
+
+Depois do cabeçalho, opcional, a tabela `Data · Contexto · Supersede ·
+Relacionados` (é ali que regras, fluxos e MS se citam: «Relacionados» não
+fundamenta). Seções obrigatórias: `## Contexto`, `## Decisão`,
+`## Consequências`, `## Alternativas`. Toda citação de MS leva o módulo
+(`exchangeos MS-024p`, `onboardos MS-163`).
+
 ## 2. Status
 
 Vocabulário fechado: `DRAFT` | `PROPOSED` | `ACCEPTED` | `DEPRECATED` |

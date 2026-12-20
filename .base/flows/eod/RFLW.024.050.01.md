@@ -14,6 +14,8 @@ Successor: —
 
 # RFLW.024.050.01 — End-of-Day Batch
 
+**Code:** `RFLW.024.050.01`
+
 ## Description
 
 Daily batch orchestrated by `cmd/eod` (CronJob 23:00 UTC weekdays). Runs 4
