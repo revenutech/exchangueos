@@ -100,14 +100,15 @@ func TestIOF_DefaultRate(t *testing.T) {
 
 func TestIOF_TravelCash(t *testing.T) {
 	calc := bacen.NewIOFCalculator()
+	// Cash purchase: Dec. 6.306, art. 15-B, XX (Dec. 12.499) = 3.5%.
 	rate, amt, err := calc.Compute("TRAVEL_CASH", decimal.NewFromInt(5000))
 	if err != nil {
 		t.Fatalf("Compute: %v", err)
 	}
-	if !rate.Equal(dec("0.011")) {
+	if !rate.Equal(dec("0.035")) {
 		t.Errorf("rate: %s", rate)
 	}
-	if !amt.Equal(dec("55.00")) {
+	if !amt.Equal(dec("175.00")) {
 		t.Errorf("amount: %s", amt)
 	}
 }
@@ -129,11 +130,12 @@ func TestIOF_LoanRate(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Compute: %v", err)
 	}
-	if !rate.Equal(dec("0.0638")) {
+	// Inflow of an external loan with minimum average term up to 364 days:
+	// Dec. 6.306, art. 15-B, XII (Dec. 12.499) = 3.5%. 100,000 × 0.035 = 3,500.00
+	if !rate.Equal(dec("0.035")) {
 		t.Errorf("rate: %s", rate)
 	}
-	// 100,000 × 0.0638 = 6,380.00
-	if !amt.Equal(dec("6380.00")) {
+	if !amt.Equal(dec("3500.00")) {
 		t.Errorf("amount: %s", amt)
 	}
 }
