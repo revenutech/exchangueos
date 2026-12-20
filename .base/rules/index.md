@@ -31,7 +31,7 @@ controle — ficam fora deste índice até existirem.
 | RN_FX_037 | `RRUL.228.002.01` | IOF cambial automático (6 alíquotas Decreto 12.499/2025) | ENFORCED | [comp.md](comp.md) |
 | RN_FX_039 | `RRUL.228.003.01` | COS para SISCOAF em até 1 dia útil após a decisão de risco | PROPOSED | [comp.md](comp.md) |
 
-**Próximos:** `RN_GOV_002` / `RRUL.024.002` · `RN_TRADE_005` / `RRUL.221.005` ·
+**Próximos:** `RRUL.024.002` (governança, alias a definir: o prefixo `RN_GOV` é do treasuryos, DV 15634) · `RN_TRADE_005` / `RRUL.221.005` ·
 `RN_QUOTE_001` / `RRUL.222.001` · `RN_SETTLE_002` / `RRUL.223.002` ·
 `RN_CFETS_001` / `RRUL.224.001` · `RN_SETT2_001` / `RRUL.225.001` ·
 `RN_REFDATA_002` / `RRUL.226.002` · `RN_RISK_002` / `RRUL.227.002` ·
