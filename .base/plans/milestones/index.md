@@ -85,7 +85,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | MS-024p | Câmbio de varejo pelo app (servidor) | app settles FX on device; no retail server, OpenAPI or proto (RMLS.024.021.01, 2026-11-27) |
 | MS-024q | Câmbio no papel certo: liquidação, registro no BCB e NOP | no non-CLS settlement, no BCB contract registration, no NOP recompute (RMLS.024.022.01, 2026-11-28) |
 | MS-024r | Superfícies de dev e admin fechadas | admin CRUD without auth, SQL in errors, no HTTP/gRPC auth (CIS-APP-01; RMLS.024.023.01, 2026-11-28) |
-| MS-024s | Linhas-par da Harmonia da plataforma | Annex X pair lines: seccomp, hostUsers, 413 cap, limiter, redactor, Kafka TLS/SASL, outbox legal hold, runtime role (RMLS.024.024.01, 2026-11-29) |
+| MS-024s | Linhas-par da Harmonia da plataforma | Annex X pair lines: seccomp, hostUsers, 413 cap, limiter, redactor, Kafka TLS/SASL, outbox legal hold, runtime role, ERDs in `.base/erds/` (RMLS.024.024.01, 2026-11-29) |
 | MS-024t | Remessa e conta de não residente (MS BH) | no remittance, vostro or non-resident account lines (RMLS.024.025.01, 2026-11-29) |
 | MS-024u | Trade finance (MS BE) | no ACC/ACE, letter of credit, guarantee or documentary collection (RMLS.024.026.01, 2026-11-29) |
 
