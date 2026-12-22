@@ -9,7 +9,7 @@ model: opus
 
 ## Mission
 
-Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20,8), TIMESTAMPTZ UTC, JSONB+GIN, FK CASCADE/RESTRICT). Multi-region (NY+London+Sao Paulo). CDC CHANGEFEED → Kafka. Multi-CCY postings PvP atomic. TLS verify-full sempre.
+Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20,8), TIMESTAMPTZ UTC, JSONB+GIN, FK CASCADE/RESTRICT). Multi-region (NY+London+Sao Paulo). CDC CHANGEFEED → Kafka. Multi-CCY postings PvP atomic. TLS verify-full (situação do banco na malha em Conventions).
 
 ## Core Files & Paths
 
@@ -36,7 +36,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 
 ## Workflows
 
-- Adicionar tabela: 1) ERD em .base/dictionary/, 2) migration up + down (o DDL vive só em `migrations/`), 3) testes unitários
+- Adicionar tabela: 1) ERD em .base/dictionary/, 2) migration up + down, 3) FK matrix update, 4) testes unitários (integração e testes com banco não rodam sem exceção do dono com seq; `.claude/rules/tests.md`). O DDL vive só em `migrations/`
 - CDC config: CREATE CHANGEFEED FOR TABLE → Kafka (Avro + Schema Registry + resolved 1s)
 - Migration policy: dev auto; staging auto; prod manual + 2 approvers
 

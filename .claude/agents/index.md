@@ -41,7 +41,7 @@
 |-------|------|----------------|
 | **`database-crdb`** | CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP, TLS verify-full | DB schema/migration work |
 | **`kafka-flink`** | Kafka topics, ACLs, Schema Registry, Flink stateful jobs, CEP fraud | Streaming/messaging work |
-| **`ontology-shacl`** | TTL v1.2.0, OWL 2 DL, SHACL, FIBO alignment, semantic conventions | Ontology work em `.base/ontology/` |
+| **`ontology-shacl`** | TTL (semver 1.2.0), OWL 2 DL, SHACL, FIBO alignment, semantic conventions | Ontology work em `.base/ontology/` |
 
 ### Operations Agents
 

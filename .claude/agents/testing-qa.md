@@ -36,13 +36,14 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 ## Workflows
 
 - CRUD por BC: testes unitários com o repositório em memória, cobrindo Create/Read/Update/Delete/List/Bulk + idempotency + tenant-isolation + version-conflict + audit
+- Add E2E cenario: 1) com a exceção do dono, docker-compose up, 2) trigger flow via API, 3) require.Eventually para state, 4) assert audit log Merkle valid, 5) cleanup automatic
 - Add golden test pricing: 1) input from BIS/CME real case, 2) expected output, 3) assert decimal match com epsilon zero
 
 ## Anti-Patterns (NUNCA fazer)
 
 - NUNCA float64 em assertions (use decimal.Decimal)
 - NUNCA time.Sleep (use require.Eventually + timeout + backoff)
-- NUNCA apresentar teste com mock como prova de integração com o banco
+- NUNCA mock CRDB em teste de integração, nem apresentar teste com mock como prova de integração com o banco
 - NUNCA bypass coverage gate
 
 ## Cross-References
