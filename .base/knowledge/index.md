@@ -1,15 +1,23 @@
-# Conhecimento — índice
+# Conhecimento — exchangeos
 
-O conhecimento da plataforma mora no repositório `knowledge/` (`allenty:RADR.091.016.01`). Este índice não guarda cópia de nada: ele diz quais temas governam o exchangeos e onde eles estão. Cada tema tem código `RKNW.DDD`, um `index.md` com os códigos de todos os documentos e um link em `.claude/knowledge/<tema>` (gerado por `knowledge/bin/liga-claude`).
+Todo conhecimento do módulo mora nesta pasta, e nenhum fica fora dela (DV 17724 a 17727). Conhecimento explica um assunto ou uma norma externa; não é regra, plano nem documentação do sistema, que ficam em `rules/`, `plans/` e `docs/`. A pasta `docs/` guarda os documentos do sistema e das funcionalidades (DV 17728).
 
-## Tema próprio do câmbio
+- **Um assunto, uma pasta `<tema>/`**, em minúsculas com hífen. Na raiz fica só este índice, com `VERSION` e `CHANGELOG.md` se houver. Arquivo solto que já existia e é citado por código ou por outro repositório pode ficar, desde que apareça no índice.
+- **Todo tema tem `README.md`** com origem, data e classe: `publico`, `interno`, `cliente` ou `licenciado`. Dado pessoal não entra.
+- **Tema novo ou mexido:** uma pasta por contexto, `<tema>/<contexto>/README.md`, `VERSION`, `CHANGELOG.md` e o código `RKNW`, reservado pela sessão Allenty no DV. Material recebido vai em `<contexto>/fontes/`.
+- **O que serve a mais de um módulo** mora no repositório `knowledge` e entra aqui só como ponteiro, com o código `RKNW`. Nunca por cópia.
+- **`outbox/`** guarda o que esta sessão manda a outras (DV 6865); não é tema.
 
-| Código | Tema | O que traz | Caminho |
-|---|---|---|---|
-| `RKNW.368` | `cambio-bcb` | Regulamentação cambial do BCB: as 64 normas vigentes (texto oficial e JSON da API), 15 páginas, os 16 fluxos de câmbio com 432 regras `CBF-*` citando norma e artigo, e a síntese com as lacunas do exchangeos medidas em `233f75eb9` | `knowledge/plataforma/cambio-bcb/` ([índice](../../../knowledge/plataforma/cambio-bcb/index.md)) |
+## Temas
 
-Use antes de mexer em `pkg/bacen/`, `modules/compliance/`, `modules/trade/`, `modules/position/` ou nas regras `RN_FX_*`. Comece pela síntese `RKNW.368.002.01` e cite a regra `CBF-*` e a norma, não a memória.
+Nenhum tema próprio: o conhecimento de câmbio mora no repositório `knowledge`, abaixo.
 
-## Outros temas ligados
+## Ponteiros
 
-Os links de `.claude/knowledge/` apontam para os temas de plataforma que o exchangeos consulta: `iso20022-nativas`, `kafka-e2e`, `cockroachdb-e2e`, `flink-e2e`, `eda`, `auth-e2e`, `golang-e2e`, `ddd-referencias`, `tesouraria-fontes`, `conta-pagamento-e2e`, entre outros. A lista viva é o próprio diretório `.claude/knowledge/`.
+| Código | Assunto | Onde mora |
+|--------|---------|-----------|
+| `RKNW.368` | `cambio-bcb`: normas cambiais do BCB, documentos técnicos do Sistema Câmbio, fluxos de câmbio com as regras `CBF-*` e a síntese com as lacunas do exchangeos | `knowledge/plataforma/cambio-bcb/` ([índice](../../../knowledge/plataforma/cambio-bcb/index.md)); versão 1.6.0 no ramo `docs/rknw-368-cambio-bcb`, ainda fora da `main` |
+
+Use `RKNW.368` antes de mexer em `pkg/bacen/`, `modules/compliance/`, `modules/trade/`, `modules/position/` ou nas regras `RN_FX_*`. Comece pela síntese `RKNW.368.002.01` e cite a regra `CBF-*` e a norma, não a memória.
+
+Os outros temas da plataforma que este repositório consulta estão ligados em `.claude/knowledge/` (links locais, gerados por `knowledge/bin/liga-claude`); a lista viva é o próprio diretório.
