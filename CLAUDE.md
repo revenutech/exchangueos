@@ -14,7 +14,6 @@
 @.claude/context/glossary.md
 @.claude/context/architecture-overview.md
 @.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
 
 > **Catalogos canonicos (nao sao auto-carregados pelo Claude Code).** Consulte-os quando a tarefa pedir:
 >
@@ -125,9 +124,9 @@ Ver [`.claude/agents/`](./.claude/agents/) para definicoes completas.
 
 ## Quando Pedir Ajuda
 
-- Domain modeling dubio: invoke `fx-domain` agent
-- Regulatory compliance unclear: invoke `bacen-compliance` agent
-- Cross-cutting: delegue as trilhas independentes e grandes; o resto, faça direto
+- Dúvida de modelagem de domínio: leia `.claude/agents/fx-domain.md` e `.base/rules/index.md`
+- Dúvida regulatória: leia `.claude/agents/bacen-compliance.md` e o corpus `cambio-bcb` (`RKNW.368`)
+- Delegar a um agente segue o critério da seção Agents acima
 
 ## Comunicacao
 

@@ -1,6 +1,6 @@
 ---
 description: Invoke a specialized subagent (15 disponiveis)
-allowed-tools: [Task]
+allowed-tools: [Agent]
 argument-hint: <agent-name> <prompt>
 ---
 

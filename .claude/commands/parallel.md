@@ -1,6 +1,6 @@
 ---
 description: Delegate large independent tracks to subagents (one per track)
-allowed-tools: [Task]
+allowed-tools: [Agent]
 argument-hint: <task description>
 ---
 

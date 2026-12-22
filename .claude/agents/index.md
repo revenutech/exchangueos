@@ -17,7 +17,7 @@
 
 | Agent | Foco | Quando invocar |
 |-------|------|----------------|
-| **`fx-domain`** | DDD modeling — aggregates, VOs, services, specs | Toda mudanca em `modules/<bc>/domain/` |
+| **`fx-domain`** | DDD modeling — aggregates, VOs, services, specs | Mudança grande e independente em `modules/<bc>/domain/` |
 | **`pricing-quant`** | Pricing math — CIP, NDF, PTAX, MTM, cross-rate | Mudancas em `pkg/pricing/` ou modelagem quant |
 
 ### ISO 20022 & Standards Agents
@@ -39,7 +39,7 @@
 
 | Agent | Foco | Quando invocar |
 |-------|------|----------------|
-| **`database-crdb`** | CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP, SHARED hub TLS | DB schema/migration work |
+| **`database-crdb`** | CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP, TLS verify-full | DB schema/migration work |
 | **`kafka-flink`** | Kafka topics, ACLs, Schema Registry, Flink stateful jobs, CEP fraud | Streaming/messaging work |
 | **`ontology-shacl`** | TTL v1.2.0, OWL 2 DL, SHACL, FIBO alignment, semantic conventions | Ontology work em `.base/ontology/` |
 
@@ -73,7 +73,7 @@ Cada agente em `.claude/agents/<name>.md` segue:
 name: <agent-name>
 description: <one-line description>
 tools: [Read, Edit, Write, Bash, Grep, ...]
-model: opus  # or sonnet
+model: opus  # alias: resolve para o Opus atual
 ---
 
 # Agent: <Name>
