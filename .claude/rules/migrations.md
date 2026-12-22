@@ -22,5 +22,5 @@ paths:
 - Toda tabela exceto refdata: `tenant_id UUID NOT NULL`
 
 ## Sync with ERDs
-- O DDL vive so em `migrations/` (nao existe `.base/dictionary/sql/`)
-- Update Mermaid ERD em `.base/dictionary/domain/erd-<bc>-domain.md`
+- O DDL vive so em `migrations/` (nao existe copia em SQL na `.base/`)
+- Update Mermaid ERD em `.base/erds/erd-<bc>-domain.md` e a tabela em `.base/erds/index.md`; nenhum ERD fora de `.base/erds/` (DV 17703)

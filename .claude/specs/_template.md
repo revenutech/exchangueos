@@ -49,4 +49,4 @@ func TestXxx_ValidationErrors(t *testing.T) { ... }
 - Patterns: `RPTN.091.NNN.01` da plataforma (catalogo e triagem dos `FX-*` antigos em [`.base/patterns/index.md`](../../.base/patterns/index.md))
 - Ontology: .base/ontology/<bc>.ttl
 - Flows: RFLW.024.NNN.NN
-- ERDs: .base/dictionary/domain/erd-<bc>-domain.md
+- ERDs: .base/erds/erd-<bc>-domain.md

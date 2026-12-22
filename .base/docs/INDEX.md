@@ -52,7 +52,8 @@
 | `.base/plans/` | 12 workstreams + 26 milestones + roadmap + versionamento SemVer |
 | `.base/ontology/` | 35 TTL v1.2.0 (core + bridges + shapes + compliance + domains) |
 | `.base/flows/` | 85 flows individuais RFLW.024.NNN.NN |
-| `.base/dictionary/` | 23 ERDs (14 BC + 5 cross-BC + 4 common) + 16 SQL DDL |
+| `.base/erds/` | 5 domain ERDs + table index (`index.md`) + historical `referencia/` |
+| `.base/dictionary/` | Data dictionary items (`RDIC`), generated |
 | `.base/docs/` | Architecture docs auxiliares |
 
 ## .claude/ (Claude Code Configuration)
