@@ -2,19 +2,18 @@
 
 > **Modulo:** ExchangeOS — Standalone FX Module (Revenu Platform)
 > **Ports:** `:8084 HTTP / :9084 gRPC`
-> **Stack:** Go 1.25 + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
+> **Stack:** Go (versão em `go.mod`, hoje 1.26.11) + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
 
 **Antes de codar, consulte a base de contexto pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
 <!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
 
-## Modular Memory Imports
-
-> CLAUDE.md usa `@path/to/file` imports para load modular de memoria. Loaded automaticamente.
+## Contexto importado
 
 @.claude/context/glossary.md
 @.claude/context/architecture-overview.md
 @.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
+
+Desempenho de sessão e metas de latência dos hooks (leia ao mexer em hooks): [`.claude/PERFORMANCE.md`](.claude/PERFORMANCE.md).
 
 > **Catalogos canonicos (nao sao auto-carregados pelo Claude Code).** Consulte-os quando a tarefa pedir:
 >
@@ -35,7 +34,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 - Integration nativa com 13 modulos da plataforma
 - ISO 27001:2022 certification target
 
-## Regras Criticas (NUNCA negociaveis)
+## Regras críticas (não negociáveis)
 
 ### Money & Precisao
 - **NUNCA `float64` para money/rate.** Sempre `decimal.Decimal` (shopspring/decimal)
@@ -92,42 +91,21 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 1. **TDD obrigatorio** em `modules/<bc>/domain/` e `pkg/pricing/` (Red-Green-Refactor)
 2. **Conventional Commits** (`feat(scope):`, `fix(scope):`, `docs(scope):`, etc)
 3. **Entrega sem PR:** um ramo por MS ou tarefa, merge local `--no-ff` na `develop` e SHA à sessão do DV. Push só com ordem do dono e seq no DV (RPLN.050.001.01). A branch protection do remoto (2 aprovadores, commits assinados, checks verdes) vale para quando houver PR.
-4. **Local gates** rodam antes de qualquer commit e push (lefthook); go test e lint só pela fila da máquina (DV 9544)
+4. **Local gates** rodam antes de qualquer commit e push (lefthook); só testes unitários (`go test -short`), e go test e lint só pela fila da máquina (DV 9544; `.claude/rules/tests.md`)
 5. **Workflows:** nos repos de módulo ficam ativos só o CD-Staging e o Dependabot; os demais vivem no baremetal (O194)
 
-## Agents (subagents disponiveis em `.claude/agents/`)
+## Agentes e comandos
 
-Subagentes multiplicam custo e tempo: cada um refaz o contexto e você relê o relatório. Delegue só trilhas grandes e de fato independentes (ex.: módulos sem relação, varredura ampla de arquivos); faça direto o que cabe em poucas chamadas, e não use subagente para revisar o próprio trabalho. Agentes disponíveis:
+Subagentes multiplicam custo e tempo: cada um refaz o contexto e você relê o relatório. Delegue só trilhas grandes e de fato independentes (ex.: módulos sem relação, varredura ampla de arquivos); faça direto o que cabe em poucas chamadas, e não use subagente para revisar o próprio trabalho.
 
-| Agent | Quando usar |
-|-------|-------------|
-| `fx-domain` | Modelagem de domain (aggregates, VOs, specs) — TDD-first |
-| `iso20022` | XSD parsing, message marshaling, BAH handling |
-| `bacen-compliance` | DEC, SCE-*, IOF, classificacao 95 codigos, SISCOAF |
-| `pricing-quant` | CIP formula, NDF, PTAX, cross-rate, MTM |
-| `cls-settlement` | CLS PvP, PayIn cycle, NetReport, fxtr CLS variants |
-| `cfets-confirmation` | CFETS PTPP, fxtr 031-038 |
-| `ontology-shacl` | TTL v1.2.0, SHACL validation, FIBO alignment |
-| `database-crdb` | CockroachDB schemas, migrations, CDC, multi-CCY postings |
-| `kafka-flink` | Kafka topics, ACLs, Flink jobs, EDA patterns |
-| `iam-security` | IdentityOS, KeycloakOS, RBAC, ISO 27001 |
-| `observability-otel` | OTel instrumentation, dashboards, SLI/SLO |
-| `testing-qa` | TDD, E2E, CRUD tests, security gates |
-| `devsecops-cicd` | GitHub Actions, SLSA L3, supply chain, Lefthook |
-| `infra-k8s-terraform` | GKE Autopilot, Terraform GCP, Helm, Vault |
-| `cross-platform` | Task, Makefile, PowerShell, bash POSIX |
+Os 15 agentes estão em [`.claude/agents/`](./.claude/agents/) (catálogo em `index.md`) e os comandos em [`.claude/commands/`](./.claude/commands/).
 
-Ver [`.claude/agents/`](./.claude/agents/) para definicoes completas.
+- Dúvida de modelagem de domínio: leia `.claude/agents/fx-domain.md` e `.base/rules/index.md`
+- Dúvida regulatória: leia `.claude/agents/bacen-compliance.md` e o corpus `cambio-bcb` (`RKNW.368`)
 
-## Comandos (em `.claude/commands/`)
+## Regras por pasta
 
-`/agent`, `/audit`, `/build`, `/dash`, `/lint`, `/milestone`, `/parallel`, `/security-scan`, `/status`, `/test`.
-
-## Quando Pedir Ajuda
-
-- Domain modeling dubio: invoke `fx-domain` agent
-- Regulatory compliance unclear: invoke `bacen-compliance` agent
-- Cross-cutting: delegue as trilhas independentes e grandes; o resto, faça direto
+As regras de `.claude/rules/` com `paths:` só carregam ao abrir arquivo que casa, dentro da pasta da sessão. Em worktree fora dela, leia a regra da área antes de editar.
 
 ## Comunicacao
 

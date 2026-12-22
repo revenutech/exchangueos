@@ -1,12 +1,13 @@
 ---
-glob: ".base/ontology/**/*.ttl"
+paths:
+  - ".base/ontology/**/*.ttl"
 ---
 
 # Rule: .base/ontology/*.ttl
 
 ## Conventions
 - OWL 2 DL profile compliant
-- Header com `owl:versionIRI` + `owl:versionInfo "1.2.0"` + bilingual labels (en/pt)
+- Header com `owl:versionIRI`, `owl:versionInfo "01"`, `dct:hasVersion "1.2.0"` (semver) e bilingual labels (en/pt)
 - Namespace `http://exchangeos.revenu.tech/ontology/<modulo>#`
 - Um TTL por BC em `.base/ontology/<bc>.ttl`, mais o `exchangeos.owl` do modulo
 - Reuso LedgerOS via `owl:imports <http://ledgeros.revenu.tech/ontology/finance>`

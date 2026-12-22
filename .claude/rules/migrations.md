@@ -1,5 +1,6 @@
 ---
-glob: "migrations/*.sql"
+paths:
+  - "migrations/*.sql"
 ---
 
 # Rule: migrations/*.sql

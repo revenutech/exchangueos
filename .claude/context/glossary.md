@@ -4,7 +4,7 @@
 
 ## FX Domain
 
-- **Spot** — FX trade settled em T+2 (default; T+1 USD/CAD)
+- **Spot** — FX trade settled em T+2 (default; T+1 USD/CAD e USD/MXN)
 - **Forward** — FX trade settled em T+N futuro
 - **Swap** — 2 trades simultaneos (near leg + far leg)
 - **NDF (Non-Deliverable Forward)** — cash-settled em USD (BRL/CNY/INR/KRW)

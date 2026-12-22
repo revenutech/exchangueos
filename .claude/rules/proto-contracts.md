@@ -1,5 +1,6 @@
 ---
-glob: "proto/**/*.proto"
+paths:
+  - "proto/**/*.proto"
 ---
 
 # Rule: proto/**/*.proto

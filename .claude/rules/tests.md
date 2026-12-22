@@ -1,5 +1,6 @@
 ---
-glob: "tests/**/*_test.go"
+paths:
+  - "**/*_test.go"
 ---
 
 # Rule: tests/**/*_test.go

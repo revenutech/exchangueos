@@ -1,5 +1,6 @@
 ---
-glob: "pkg/pricing/**/*.go"
+paths:
+  - "pkg/pricing/**/*.go"
 ---
 
 # Rule: pkg/pricing/*.go

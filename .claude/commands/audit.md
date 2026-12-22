@@ -1,6 +1,6 @@
 ---
 description: Run integration audit (4 vetores × 13 modulos)
-allowed-tools: [Bash, Task]
+allowed-tools: [Bash, Agent]
 ---
 
 # /audit

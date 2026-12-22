@@ -1,84 +1,29 @@
-# Performance Best Practices — ExchangeOS Claude Code
+# Performance: Claude Code no ExchangeOS
 
-> Otimizacao para fluxos rapidos + context window eficiente + parallelismo.
+> Referência para quem mantém o `.claude/`. Não é importado pelo `CLAUDE.md`: leia quando for mexer em hooks, cache ou agentes. Modelo e effort: `README.md`, seção «Modelo e effort».
 
 ## 1. Subagentes
 
-Subagentes multiplicam custo e tempo. Delegue raramente, e só quando o ganho supera esse custo:
+Critério no `CLAUDE.md`, seção Agents: só trilhas grandes e independentes, um agente por trilha, todos numa única mensagem; o que cabe em poucas chamadas, faça direto. Cada agente refaz o contexto, então o brief diz o objetivo, os arquivos e o que já foi descartado.
 
-- Sim: tarefas grandes, independentes e paralelizáveis (ex.: investigação ampla em vários módulos).
-- Não: o que cabe em poucas chamadas; revisão ou verificação do próprio trabalho.
-- Prefira um subagente a vários; brief preciso na primeira vez; não refaça o trabalho dele.
-- Vários subagentes independentes: numa única mensagem, para rodarem juntos.
+## 2. Contexto carregado em toda sessão
 
-## 2. Context Window Optimization
+O que entra no `CLAUDE.md`, nos `@imports` e em `.claude/rules/` é pago em toda sessão. O que serve a uma tarefa só vai para `.base/`, `.claude/knowledge/` ou um comando, e o `CLAUDE.md` aponta o caminho.
 
-### Cache .base/plans/ index in context
-- Master `index.md` lido 1x (5min cache)
-- Per-workstream `index.md` lazy-load via glob match
+## 3. Hooks
 
-### Selective reads
-- NUNCA `Read` arquivo grande monolitico (10K+ linhas) sem `offset`/`limit`
-- Use `Grep` com `output_mode: files_with_matches` para descoberta
-- Use `Glob` antes de `Read` (find specific files first)
-
-### Avoid re-reads
-- Se acabou de editar arquivo, NAO Read de novo (edit cache valida)
-
-## 3. Hook Performance
-
-| Hook | SLO | Optimizations |
+| Hook | SLO | Como cumprir |
 |------|-----|---------------|
-| `SessionStart` | < 500ms | Defer heavy checks; show loading hint |
-| `UserPromptSubmit` | < 100ms | Lightweight pattern match only |
-| `PreToolUse` | < 200ms | Block-only patterns; no I/O slow |
-| `PostToolUse` | < 300ms | Log async + non-blocking |
-| `Stop`/`SessionEnd` | < 1s | Cleanup pode demorar mas non-critical |
+| `SessionStart` | < 500ms | Sem checagem pesada |
+| `UserPromptSubmit` | < 100ms | Só casamento de padrão |
+| `PreToolUse` | < 200ms | Só padrões de bloqueio, sem I/O lento |
+| `PostToolUse` | < 300ms | Log sem bloquear |
+| `Stop`/`SessionEnd` | < 1s | Limpeza não crítica |
 
-## 4. Caching Strategy
+## 4. Caches
 
 | Cache | Path | TTL |
 |-------|------|-----|
-| Bash audit | `.claude/cache/bash-audit.log` | 30d (cleanupPeriodDays) |
-| Test results | `~/.cache/go-test-results` | 24h |
-| Build artifacts | `~/.cache/go-build` | 24h |
-| Trivy DB | `~/.cache/trivy` | 1d daily refresh |
-| Session log | `.claude/memory/sessions.log` | infinite |
-| Statusline | (computed every render) | n/a — keep fast |
-
-## 5. Tools Allowlist Optimization
-
-Settings.json `allow` list reduz prompts por permissao (faster UX).
-Tools usados frequentemente DEVEM estar em `allow` ou `ask` (vs `deny` ou unlisted).
-
-## 6. Smart Defaults
-
-- `permissions.defaultMode: "auto"` — modo automatico (ver `settings.json`)
-- `cleanupPeriodDays: 30` — cache pruning automatico
-- `enableAllProjectMcpServers: true` — todos MCP servers de .mcp.json auto-loaded
-
-## 7. Subagent Tool Restrictions
-
-Cada agent em `.claude/agents/<name>.md` define `tools: [Read, Edit, Write, Bash, Grep, Glob]` — restringe ao minimo necessario.
-
-**Anti-pattern:** subagent com TODAS as tools (overhead + risk).
-
-## 8. Memory Hierarchy (CLAUDE.md modular)
-
-Use `@path/to/file` imports em CLAUDE.md para split de memory:
-
-```markdown
-# CLAUDE.md
-
-@.claude/context/glossary.md
-@.claude/context/architecture-overview.md
-@.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
-```
-
-**Gain:** Modular memory loadable per session need.
-
-## 9. Specs/Contract-First Workflow
-
-`specs/<feature>.md` = contract que mantem agents honest.
-Especifica EXACTLY what to build → reduces back-and-forth → faster delivery.
+| Bash audit | `.claude/cache/bash-audit.log` | 30d (`cleanupPeriodDays`) |
+| Build e testes Go | `go env GOCACHE` | gerido pelo Go |
+| Session log | `.claude/memory/sessions.log` | sem limite |

@@ -1,7 +1,7 @@
 # `.claude/` — ExchangeOS Claude Code Configuration
 
 > **Onde o Claude Code procura primeiro** ao trabalhar neste projeto.
-> Reference: [Claude Code docs](https://docs.claude.com/en/docs/claude-code).
+> Reference: [Claude Code docs](https://code.claude.com/docs/en/overview).
 
 ## Estrutura Completa (Best Practices 2026)
 
@@ -20,7 +20,7 @@
 ├── skills/                      # 6 rascunhos de skill (arquivos soltos: nao carregam)
 ├── commands/                    # 10 commands SHORT (status, test, build, lint, etc)
 ├── hooks/                       # 12 HOOKS lifecycle completo
-├── rules/                       # 8 RULES (sem `paths:`: carregam em toda sessao)
+├── rules/                       # 8 RULES (7 com `paths:`; identificadores carrega sempre)
 ├── output-styles/               # 3 OUTPUT STYLES (writing, code-review, tdd)
 │
 ├── scripts/                     # Helper scripts (statusline.sh, etc)
@@ -82,8 +82,10 @@ Os 6 arquivos de `skills/` sao arquivos soltos; o Claude Code so carrega
 
 ## Rules (8)
 
-Nenhum arquivo de `rules/` tem o frontmatter `paths:`, entao todos carregam em
-toda sessao. A coluna abaixo diz a que arquivos cada regra se refere.
+Sete regras têm `paths:` e só carregam quando se abre um arquivo que casa, dentro
+da pasta da sessão. Em worktree fora dela (as tarefas daqui rodam no `/tmp`), leia
+a regra à mão antes de editar. `identificadores-de-mensagem.md` não tem `paths:` e
+carrega em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere.
 
 | Glob | Rule | Refere-se a |
 |------|------|----------------|
@@ -93,7 +95,7 @@ toda sessao. A coluna abaixo diz a que arquivos cada regra se refere.
 | `migrations/*.sql` | `migrations.md` | Edit migration |
 | `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
-| `tests/**/*_test.go` | `tests.md` | Edit test |
+| `**/*_test.go` | `tests.md` | Edit test |
 | (todos) | `identificadores-de-mensagem.md` | Regra da plataforma (copiada) |
 
 ## Output Styles
@@ -109,7 +111,6 @@ Em CLAUDE.md raiz:
 @.claude/context/glossary.md
 @.claude/context/architecture-overview.md
 @.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
 ```
 
 Loaded once per session, cached.
@@ -118,7 +119,7 @@ Loaded once per session, cached.
 
 | Field | Value |
 |-------|-------|
-| `model` | `claude-opus-4-7` |
+| `model` | `claude-opus-5-6` (ver «Modelo e effort») |
 | `cleanupPeriodDays` | `30` — auto-prune cache |
 | `includeCoAuthoredBy` | `true` |
 | `enableAllProjectMcpServers` | `true` — auto-load `.mcp.json` |
@@ -130,6 +131,17 @@ Loaded once per session, cached.
 | `permissions.deny` | 20+ destructive patterns (rm -rf, --no-verify, secrets) |
 | `permissions.ask` | 9 patterns requering confirmation (terraform destroy, etc) |
 | `hooks` | 8 hook events configurados (SessionStart, SessionEnd, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SubagentStop, Notification) |
+
+## Modelo e effort
+
+Conferido em 2026-12-22 na [configuração de modelo do Claude Code](https://code.claude.com/docs/en/model-config)
+e no [guia de prompt do Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6).
+
+- **Sessão:** `claude-opus-5-6`, fixado em `settings.json`; pede Claude Code 2.1.354 ou mais novo. O valor fixado vence o `/model` salvo a cada sessão nova, então troque-o aqui quando mudar de modelo.
+- **Subagentes:** os 15 usam o alias `opus`, que hoje resolve para o Opus 5.6. Agente sem `model:` segue `CLAUDE_CODE_SUBAGENT_MODEL`, quando definida, e depois o modelo da sessão.
+- **Effort:** sem `effortLevel` no projeto; vale o padrão do modelo, `medium`. O mesmo nível não significa o mesmo tanto de raciocínio que no Opus 5.5. Para uma tarefa difícil, suba com `/effort high` na sessão; `effort:` no frontmatter de um agente só com ganho medido.
+- **Prompts:** as linhas de prompt do guia são para quem chama a API; o Claude Code não precisa delas, e elas não entram no `CLAUDE.md`.
+- **Fast mode:** com ele ligado, o alias `opus` pode resolver para o Opus 5.5.
 
 ## MCP Servers (.mcp.json)
 

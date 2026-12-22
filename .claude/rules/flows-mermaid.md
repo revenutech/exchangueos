@@ -1,5 +1,6 @@
 ---
-glob: ".base/flows/**/*.md"
+paths:
+  - ".base/flows/**/*.md"
 ---
 
 # Rule: .base/flows/**/*.md

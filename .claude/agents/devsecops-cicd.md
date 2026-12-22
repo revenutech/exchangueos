@@ -34,7 +34,7 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 7 GitHub Actions workflows (n
 
 ## Workflows
 
-- Add new workflow: copy template + adapt + lint via actionlint + test em PR
+- Add new workflow: copy template + adapt + lint via actionlint (a entrega é sem PR)
 - Add security gate: add to lefthook.yml (Tier 1/2/3 conforme tempo) + CI mirrors local
 
 ## Anti-Patterns (NUNCA fazer)
