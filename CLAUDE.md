@@ -72,7 +72,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 | Decisions (ADR) | `.base/adrs/ADR-NNN-<slug>.md` (`RADR.024\|221..229.FFF.VV`; template `_template.md`) |
 | Domain rules | `.base/rules/<area>.md` (`RRUL`, alias `RN_<AREA>_NNN`; 11 declared); the code cites the alias in `modules/<bc>/domain/specifications/` |
 | Ontology | `.base/ontology/exchangeos.owl` + `.base/ontology/<bc>.ttl` (`RONT.024.001..010.01`) |
-| ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
+| ERDs | `.base/erds/erd-<bc>-domain.md` (todo ERD mora em `.base/erds/`; índice em `index.md`) |
 | Flows | `.base/flows/<subdomain>/RFLW.DDD.FFF.VV.md` (Mermaid; `**Code:**` under the title) |
 | Patterns | `.base/patterns/index.md` (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue (removed 2026-12-19) |
 | API contracts | `proto/exchangeos/v1/*.proto` |

@@ -59,7 +59,7 @@ Spend 30 min in each section:
 | `.base/plans/` | Master plan, 26 milestones (all delivered), CHANGELOG | `.base/plans/index.md` |
 | `.base/ontology/` | 9 OWL 2 DL ontologies | `trade.ttl` |
 | `.base/flows/` | 8 Mermaid sequence diagrams | `trade/RFLW.024.001.01.md` |
-| `.base/dictionary/` | 5 Mermaid erDiagram + sync rule | `erd-trade-domain.md` |
+| `.base/erds/` | 5 Mermaid ERDs + table index | `.base/erds/index.md` |
 | `.base/patterns/` | Patterns (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue | `.base/patterns/index.md` |
 | `cmd/` | 7 binaries (api/worker/migrator/cls-cycle/eod/mq-bridge/cred-rotator) | `cmd/api/main.go` |
 | `modules/` | 14 bounded contexts × {domain, application, infrastructure, api} | `modules/trade/` (canonical template) |

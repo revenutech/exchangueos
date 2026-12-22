@@ -14,7 +14,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 ## Core Files & Paths
 
 - `migrations/000001_*.up.sql` + `*.down.sql`
-- `.base/dictionary/domain/erd-<bc>-domain.md` (ERDs; o DDL vive só em `migrations/`)
+- `.base/erds/erd-<bc>-domain.md` (ERDs; o DDL vive só em `migrations/`)
 - `cmd/migrator/main.go` (golang-migrate)
 - `seeds/NN_*.sql` (tenants, currencies, currency_pairs, …)
 - Catalog: `RPTN.091.011..015.01` (CRDB) em `allenty/.base/patterns/plataforma/`; os `FX-CP-*` antigos estão na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md)
@@ -36,7 +36,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 
 ## Workflows
 
-- Adicionar tabela: 1) ERD em .base/dictionary/, 2) migration up + down, 3) FK matrix update, 4) testes unitários (integração e testes com banco não rodam sem exceção do dono com seq; `.claude/rules/tests.md`). O DDL vive só em `migrations/`
+- Adicionar tabela: 1) ERD em `.base/erds/`, 2) migration up + down, 3) FK matrix update, 4) testes unitários (integração e testes com banco não rodam sem exceção do dono com seq; `.claude/rules/tests.md`). O DDL vive só em `migrations/`
 - CDC config: CREATE CHANGEFEED FOR TABLE → Kafka (Avro + Schema Registry + resolved 1s)
 - Migration policy: dev auto; staging auto; prod manual + 2 approvers
 

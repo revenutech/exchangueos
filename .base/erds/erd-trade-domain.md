@@ -123,7 +123,7 @@ erDiagram
 
 ## Related ERDs
 
-- erd-quote-domain.md (RFQ + Quote)
-- erd-settlement-domain.md (cls_cycles + payin + net_reports)
-- erd-risk-position-domain.md (limits + positions)
-- erd-compliance-admin-domain.md
+- [erd-quote-domain.md](erd-quote-domain.md) (RFQ + Quote)
+- [erd-settlement-domain.md](erd-settlement-domain.md) (cls_cycles + payin + net_reports)
+- [erd-risk-position-domain.md](erd-risk-position-domain.md) (limits + positions)
+- [erd-compliance-admin-domain.md](erd-compliance-admin-domain.md)
