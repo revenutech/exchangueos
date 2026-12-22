@@ -13,17 +13,17 @@
 ├── TELEMETRY.md                 # Usage tracking docs
 ├── .gitignore                   # Exclude cache, telemetry, local
 │
-├── settings.json                # Permissions + model + env + hooks + statusLine (SHARED)
+├── settings.json                # Permissions + model + env + hooks (SHARED)
 ├── settings.local.json          # Personal permissions (GITIGNORED)
 │
 ├── agents/                      # 15 SUBAGENTS especializados
 ├── skills/                      # 6 rascunhos de skill (arquivos soltos: nao carregam)
 ├── commands/                    # 10 commands SHORT (status, test, build, lint, etc)
 ├── hooks/                       # 12 HOOKS lifecycle completo
-├── rules/                       # 8 RULES (7 com `paths:`; identificadores carrega sempre)
+├── rules/                       # 11 RULES (8 com `paths:`; 3 carregam sempre)
 ├── output-styles/               # 3 OUTPUT STYLES (writing, code-review, tdd)
 │
-├── scripts/                     # Helper scripts (statusline.sh, etc)
+├── scripts/                     # Helper scripts (generate-delivery-dashboard.sh)
 ├── context/                     # KNOWLEDGE CACHE (glossary, architecture, business rules)
 ├── memory/                      # CROSS-SESSION CONTEXT (sessions log, agent runs, MCP knowledge graph)
 ├── cache/                       # PERFORMANCE CACHE (gitignored, auto-pruned 30d)
@@ -80,12 +80,11 @@ Os 6 arquivos de `skills/` sao arquivos soltos; o Claude Code so carrega
 - `/audit` — Integration audit completo
 - `/dash` — Delivery dashboard
 
-## Rules (8)
+## Rules (11)
 
-Sete regras têm `paths:` e só carregam quando se abre um arquivo que casa, dentro
+Oito regras têm `paths:` e só carregam quando se abre um arquivo que casa, dentro
 da pasta da sessão. Em worktree fora dela (as tarefas daqui rodam no `/tmp`), leia
-a regra à mão antes de editar. `identificadores-de-mensagem.md` não tem `paths:` e
-carrega em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere.
+a regra à mão antes de editar. As três sem `paths:` carregam em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere.
 
 | Glob | Rule | Refere-se a |
 |------|------|----------------|
@@ -96,7 +95,10 @@ carrega em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere
 | `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
 | `**/*_test.go` | `tests.md` | Edit test |
-| (todos) | `identificadores-de-mensagem.md` | Regra da plataforma (copiada) |
+| arquivos de mensagem (lista no frontmatter) | `identificadores-de-mensagem.md` | Regra da plataforma (gerada; não editar aqui) |
+| (sempre) | `identificadores-de-mensagem-resumo.md` | Resumo da regra acima (gerado) |
+| (sempre) | `fundacoes-antes-de-propor.md` | Fundações a conferir antes de propor ADR ou desenho (gerado) |
+| (sempre) | `padroes-da-plataforma.md` | Padrões da plataforma que valem aqui (gerado) |
 
 ## Output Styles
 
@@ -123,7 +125,6 @@ Loaded once per session, cached.
 | `cleanupPeriodDays` | `30` — auto-prune cache |
 | `includeCoAuthoredBy` | `true` |
 | `enableAllProjectMcpServers` | `true` — auto-load `.mcp.json` |
-| `statusLine` | Custom via `.claude/scripts/statusline.sh` |
 | `env` | Project-wide env vars (EXCHANGEOS_MODULE, LEFTHOOK_QUIET, etc) |
 | `permissions.defaultMode` | `auto` |
 | `permissions.additionalDirectories` | 7 sibling repos (cockroachdb, ledgeros, etc) |

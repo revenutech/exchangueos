@@ -4,11 +4,6 @@
   "cleanupPeriodDays": 30,
   "includeCoAuthoredBy": true,
   "enableAllProjectMcpServers": true,
-  "statusLine": {
-    "type": "command",
-    "command": ".claude/scripts/statusline.sh",
-    "padding": 1
-  },
   "env": {
     "EXCHANGEOS_MODULE": "exchangeos",
     "LEFTHOOK_QUIET": "skips,success",
