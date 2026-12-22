@@ -1,5 +1,6 @@
 ---
-glob: ".base/ontology/**/*.ttl"
+paths:
+  - ".base/ontology/**/*.ttl"
 ---
 
 # Rule: .base/ontology/*.ttl

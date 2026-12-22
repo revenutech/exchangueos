@@ -20,7 +20,7 @@
 ├── skills/                      # 6 rascunhos de skill (arquivos soltos: nao carregam)
 ├── commands/                    # 10 commands SHORT (status, test, build, lint, etc)
 ├── hooks/                       # 12 HOOKS lifecycle completo
-├── rules/                       # 8 RULES (sem `paths:`: carregam em toda sessao)
+├── rules/                       # 8 RULES (7 com `paths:`; identificadores carrega sempre)
 ├── output-styles/               # 3 OUTPUT STYLES (writing, code-review, tdd)
 │
 ├── scripts/                     # Helper scripts (statusline.sh, etc)
@@ -82,9 +82,10 @@ Os 6 arquivos de `skills/` sao arquivos soltos; o Claude Code so carrega
 
 ## Rules (8)
 
-Nenhum arquivo de `rules/` tem o frontmatter `paths:`, entao todos carregam em
-toda sessão. É de propósito: regra com `paths:` não carrega para arquivo de um
-worktree irmão, e as tarefas daqui rodam em worktrees no `/tmp`. A coluna abaixo diz a que arquivos cada regra se refere.
+Sete regras têm `paths:` e só carregam quando se abre um arquivo que casa, dentro
+da pasta da sessão. Em worktree fora dela (as tarefas daqui rodam no `/tmp`), leia
+a regra à mão antes de editar. `identificadores-de-mensagem.md` não tem `paths:` e
+carrega em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere.
 
 | Glob | Rule | Refere-se a |
 |------|------|----------------|
@@ -94,7 +95,7 @@ worktree irmão, e as tarefas daqui rodam em worktrees no `/tmp`. A coluna abaix
 | `migrations/*.sql` | `migrations.md` | Edit migration |
 | `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
-| `tests/**/*_test.go` | `tests.md` | Edit test |
+| `**/*_test.go` | `tests.md` | Edit test |
 | (todos) | `identificadores-de-mensagem.md` | Regra da plataforma (copiada) |
 
 ## Output Styles

@@ -1,5 +1,6 @@
 ---
-glob: "modules/**/domain/**/*.go"
+paths:
+  - "modules/**/domain/**/*.go"
 ---
 
 # Rule: modules/*/domain/*.go

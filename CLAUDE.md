@@ -91,7 +91,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 1. **TDD obrigatorio** em `modules/<bc>/domain/` e `pkg/pricing/` (Red-Green-Refactor)
 2. **Conventional Commits** (`feat(scope):`, `fix(scope):`, `docs(scope):`, etc)
 3. **Entrega sem PR:** um ramo por MS ou tarefa, merge local `--no-ff` na `develop` e SHA à sessão do DV. Push só com ordem do dono e seq no DV (RPLN.050.001.01). A branch protection do remoto (2 aprovadores, commits assinados, checks verdes) vale para quando houver PR.
-4. **Local gates** rodam antes de qualquer commit e push (lefthook); go test e lint só pela fila da máquina (DV 9544)
+4. **Local gates** rodam antes de qualquer commit e push (lefthook); só testes unitários (`go test -short`), e go test e lint só pela fila da máquina (DV 9544; `.claude/rules/tests.md`)
 5. **Workflows:** nos repos de módulo ficam ativos só o CD-Staging e o Dependabot; os demais vivem no baremetal (O194)
 
 ## Agentes e comandos
@@ -102,6 +102,10 @@ Os 15 agentes estão em [`.claude/agents/`](./.claude/agents/) (catálogo em `in
 
 - Dúvida de modelagem de domínio: leia `.claude/agents/fx-domain.md` e `.base/rules/index.md`
 - Dúvida regulatória: leia `.claude/agents/bacen-compliance.md` e o corpus `cambio-bcb` (`RKNW.368`)
+
+## Regras por pasta
+
+As regras de `.claude/rules/` com `paths:` só carregam ao abrir arquivo que casa, dentro da pasta da sessão. Em worktree fora dela, leia a regra da área antes de editar.
 
 ## Comunicacao
 
