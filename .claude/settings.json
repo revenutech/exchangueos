@@ -104,7 +104,15 @@
       "Bash(.claude/scripts/*)",
       "Bash(.claude/hooks/*)",
       "WebFetch",
-      "WebSearch"
+      "WebSearch",
+      "mcp__plugin_revenu_revenu-mcp__revenu_contexto",
+      "mcp__plugin_revenu_revenu-mcp__revenu_artefato",
+      "mcp__plugin_revenu_revenu-mcp__revenu_precedencia",
+      "mcp__plugin_revenu_revenu-mcp__revenu_modulo",
+      "mcp__plugin_revenu_revenu-mcp__revenu_comunicacao",
+      "mcp__plugin_revenu_revenu-mcp__revenu_impacto",
+      "mcp__plugin_revenu_revenu-mcp__revenu_id",
+      "mcp__plugin_revenu_revenu-mcp__revenu_estado"
     ],
     "deny": [
       "Bash(rm -rf /*)",
@@ -147,7 +155,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/session-start.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/session-start.sh"
+          }
         ]
       }
     ],
@@ -155,7 +166,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/user-prompt-submit.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/user-prompt-submit.sh"
+          }
         ]
       }
     ],
@@ -163,19 +177,28 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/pre-bash.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/pre-bash.sh"
+          }
         ]
       },
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/pre-write.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/pre-write.sh"
+          }
         ]
       },
       {
         "matcher": "mcp__*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/on-mcp-call.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/on-mcp-call.sh"
+          }
         ]
       }
     ],
@@ -183,13 +206,19 @@
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/on-file-save.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/on-file-save.sh"
+          }
         ]
       },
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/post-bash.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/post-bash.sh"
+          }
         ]
       }
     ],
@@ -197,7 +226,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/session-stop.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/session-stop.sh"
+          }
         ]
       }
     ],
@@ -205,7 +237,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/subagent-stop.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/subagent-stop.sh"
+          }
         ]
       }
     ],
@@ -213,7 +248,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/notification.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/notification.sh"
+          }
         ]
       }
     ],
@@ -221,7 +259,10 @@
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": ".claude/hooks/session-end.sh" }
+          {
+            "type": "command",
+            "command": ".claude/hooks/session-end.sh"
+          }
         ]
       }
     ]
