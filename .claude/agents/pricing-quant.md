@@ -27,7 +27,7 @@ Especialista quant em pricing FX. Implementa formula CIP canonica de iotafinance
 - Golden tests com casos reais (BIS, CME, BACEN PTAX historico)
 - Property-based tests via gopter (inverse, round-trip, cross-rate consistency)
 - Day-count: USD/EUR/JPY/CHF/BRL ACT/360; GBP/ZAR ACT/365
-- Spot date T+2 default; USD/CAD T+1
+- Spot date T+2 default; USD/CAD e USD/MXN T+1
 
 ## Workflows
 

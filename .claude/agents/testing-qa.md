@@ -22,6 +22,8 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 
 ## Conventions & Rules
 
+- O que se roda é o de `.claude/rules/tests.md` (DV 2397, 4839, 9564, 9544): só teste unitário, pela fila da máquina. Integração, e2e, testes com banco e testcontainers não rodam sem exceção do dono com seq; o que este arquivo diz sobre eles vale para escrevê-los e para quando houver exceção.
+
 - TDD: Red → Green → Refactor obrigatorio em domain + pricing
 - Test name cita RN_FX_NNN (`TestRN_FX_010_PvP_CLS_Eligible`)
 - Coverage domain >= 80% (target 90% em hardening)
@@ -35,7 +37,7 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 ## Workflows
 
 - Add CRUD test BC: ~20 tests cobrindo Create/Read/Update/Delete/List/Bulk + idempotency + tenant-isolation + version-conflict + audit
-- Add E2E cenario: 1) docker-compose up, 2) trigger flow via API, 3) require.Eventually para state, 4) assert audit log Merkle valid, 5) cleanup automatic
+- Add E2E cenario: 1) com a exceção do dono, docker-compose up, 2) trigger flow via API, 3) require.Eventually para state, 4) assert audit log Merkle valid, 5) cleanup automatic
 - Add golden test pricing: 1) input from BIS/CME real case, 2) expected output, 3) assert decimal match com epsilon zero
 
 ## Anti-Patterns (NUNCA fazer)

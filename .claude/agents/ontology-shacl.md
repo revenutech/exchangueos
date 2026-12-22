@@ -21,7 +21,7 @@ Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo e
 ## Conventions & Rules
 
 - Namespace `http://exchangeos.revenu.tech/ontology/<modulo>#`
-- Per-module versionInfo `1.2.0` no header
+- Header por módulo: `owl:versionInfo "01"` e `dct:hasVersion "1.2.0"` (semver), como nos TTL existentes
 - OWL 2 DL profile compliant (validate via Apache Jena)
 - SHACL pyshacl validate em CI
 - HermiT consistency check passing
@@ -30,7 +30,7 @@ Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo e
 
 ## Workflows
 
-- Adicionar nova classe: 1) decide modulo, 2) edita TTL com class declaration + properties + comments + skos:closeMatch FIBO, 3) update SHACL shape, 4) add fixture test, 5) bump versionInfo
+- Adicionar nova classe: 1) decide modulo, 2) edita TTL com class declaration + properties + comments + skos:closeMatch FIBO, 3) update SHACL shape, 4) add fixture test, 5) bump de `dct:hasVersion` e `owl:versionIRI`
 - Validar ontologia: `pyshacl -s shapes/*.ttl -d core/*.ttl` (quando houver shapes)
 - FIBO mapping: `skos:closeMatch <fibo-class>` ou `rdfs:subClassOf <fibo-class>`
 
