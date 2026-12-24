@@ -8,7 +8,7 @@
 - **Master index:** [`index.md`](./index.md)
 - **Roadmap:** [`roadmap/master-plan.md`](./roadmap/master-plan.md)
 - **Milestones:** [`milestones/`](./milestones/)
-- **Version + Changelog:** [`version.md`](./version.md) + [`CHANGELOG.md`](./CHANGELOG.md)
+- **Version + Changelog:** [`version.md`](./version.md) + [`changelog.md`](./changelog.md)
 
 ## Quick Start
 
