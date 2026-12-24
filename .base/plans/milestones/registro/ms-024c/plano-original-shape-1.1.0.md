@@ -27,7 +27,7 @@ Build the real cron-driven rotator that orchestrates monthly OAuth2 `client_secr
 - [ ] Locking via Vault `kv/locks/cred-rotator/<secret>` to prevent concurrent rotations
 - [ ] Emits `audit_event(type='SECRET_ROTATED', secret_id, previous_hash, new_hash, rotated_at, actor='cred-rotator')`
 - [ ] Slack notification to `#exchangeos-security` on success + page on failure
-- [ ] Helm CronJob template `templates/cred-rotator-cronjob.yaml` scheduled monthly (1st of month, 03:00 UTC)
+- [ ] Helm CronJob template `templates/cred-rotator-cronjob.yaml` scheduled monthly (1st of month, 00:00 BRT (03:00 UTC))
 - [ ] Integration test against KeycloakOS testcontainer + Vault dev-server
 - [ ] Metric `secret_rotation_last_success_timestamp{secret}` for alerting on miss
 - [ ] Runbook entry covering emergency rollback (`scripts/cred-rollback.sh <secret>`)
