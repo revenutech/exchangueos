@@ -3,7 +3,7 @@
 
 **Code:** `ledgeros:RPLN.050.001.01` (fonte única; este arquivo não o redefine)
 **Status:** EXTERNO
-**Fonte:** `ledgeros@b57b48ba7e23` (origin/develop)
+**Fonte:** `ledgeros@6ffd638a7cb1` (origin/develop)
 **Módulo:** `exchangeos`
 **Gerado por:** `allenty:tools/unif-espelho/gera_espelho.py` (DV 16415). Não edite à mão; gere de novo.
 
@@ -31,7 +31,7 @@
 | RFLW no plano | 🟡 | 8 RFLW, todos DRAFT; 8/8 no plano; dono e chamadores a ler |
 | gRPC | ⬜ | a medir; `proto/exchangeos` sem `buf.yaml` na raiz (ls); provas a medir |
 
-Ref medida: `origin/develop` @ `7c5dc3eec26f` (MS-084 e MS-102, v3.823.378); origin/develop @ 8a604d0c5
+Ref medida: `origin/develop` @ `7c5dc3eec26f` (ledgeros:MS-084 e ledgeros:MS-102, v3.823.378); origin/develop @ 8a604d0c5
 
 ## RMLS locais que citam o plano
 
