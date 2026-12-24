@@ -91,7 +91,7 @@ Background ░░░░░░░░░░░░░░░░░░░░  MS-024k
 - **HIGH:** AccountOS + PaymentOS ainda em legacy inline insecure — backward compat 6 meses
 - **MEDIUM:** Multi-region CRDB custo justifica apenas com CLS production access
 
-Ver [`risk-register.md`](../00-governance/risk-register.md) para 90+ riscos identificados.
+Ver `risk-register.md` (`00-governance/risk-register.md`, não existe) para 90+ riscos identificados.
 
 ## Status
 

@@ -6,6 +6,7 @@
 **Depende de:** exchangeos MS-023s (entregue) · **Abre:** exchangeos MS-024m
 **Owner:** All BC owners + Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024i/plano-original-shape-1.1.0.md](../registro/ms-024i/plano-original-shape-1.1.0.md)
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 39 tarefa(s) numerada(s), 34 aberta(s)
 
 ## Por quê
 

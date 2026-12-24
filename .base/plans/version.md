@@ -1,6 +1,6 @@
 # Allenty ExchangeOS — Version
 
-**Current:** `4.23.0`
+**Current:** `4.23.1`
 
 ## Policy
 
