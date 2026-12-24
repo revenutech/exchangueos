@@ -2,6 +2,10 @@
 
 > Sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [SemVer](https://semver.org/).
 
+## [4.23.1] — 2026-12-24
+### Mudado
+- MS, fases e tarefas no padrão do .base/plans (Anexo U do ledgeros:RPLN.050.001.01)
+
 ## [4.23.0] — 2026-05-26
 
 ### Added — Local CRUD admin API + sample data for every table
@@ -208,7 +212,7 @@ Total plan inventory: **39 milestones** (26 MS-023 delivered + 13 MS-024 backlog
 **13 new milestone files** under `milestones/backlog/`:
 
 - **MS-024a** — LGPD Erasure Worker. `cmd/erasure-worker/` + plan JSON schema + transactional executor + 4-eyes enforcement + audit event emit + outbox propagation + Helm CronJob (manual trigger only) + integration test.
-- **MS-024b** — Archival Cron Worker. `cmd/archiver/` + `archive_policy` config table (migration 000010) + parquet/zstd writer to GCS Coldline + SHA256 in `archive_manifest` + retention-after hard-delete + outbox event + Helm CronJob 05:00 UTC + restore-from-archive drill harness.
+- **MS-024b** — Archival Cron Worker. `cmd/archiver/` + `archive_policy` config table (migration 000010) + parquet/zstd writer to GCS Coldline + SHA256 in `archive_manifest` + retention-after hard-delete + outbox event + Helm CronJob 02:00 BRT (05:00 UTC) + restore-from-archive drill harness.
 - **MS-024c** — Credential Rotator real loop. `cmd/cred-rotator/` driven by `secrets-catalog.yaml` (14 M2M clients) + KeycloakOS admin API + Vault writes + rolling restart of consumers + Vault locking + audit emit + monthly Helm CronJob + Slack notifications + emergency rollback script.
 - **MS-024d** — Live Sanctions Providers. 4 providers (OFAC SDN + UN 1267 + EU restrictive measures + COAF) behind common `SanctionsProvider` interface + inverted-index cache + Jaro-Winkler scorer + `cmd/sanctions-refresher/` hourly cron with stagger + 24h staleness alert + last-snapshot fallback + fixture-driven CI tests.
 - **MS-024e** — Full BACEN Nature Code Catalogue. CSV source-of-truth (`data/bacen/nature-codes-circ-3690-v<date>.csv`) + `go generate` codegen → `pkg/bacen/codes_full.go` with 95 codes + golden corpus 200+ phrases + accuracy gate ≥ 95% + CI drift check.
@@ -801,7 +805,7 @@ Four milestones now ACTIVE (MS-023a + MS-023b + MS-023c + MS-023d).
 **(c) MS-023d Settlement opened (BACKLOG → ACTIVE):**
 - `modules/cls_settlement/domain/cycle.go` — `CLSCycle` aggregate root. Lifecycle: OPEN → PAY_IN_WINDOW → SETTLING → CLOSED/FAILED. `OpenCycle(input)` anchors deadlines to CET (`Europe/Zurich` location with tzdata-missing fallback to fixed +01:00) at hours 07/08/09/10/12. `AttachTrade` is idempotent + maintains sorted UUID list + forbidden after SETTLING. `EnterPayInWindow`/`EnterSettling`/`Close`/`Fail` lifecycle methods. Optimistic `version` field + recordEvent outbox hook. `DeadlineFor("PIN1"/"PIN2"/"PIN3")` accessor.
 - `modules/cls_settlement/domain/events.go` — 6 events: cycle.opened, trade_attached, payin_opened, settling, closed, failed (all `.v1`).
-- **8 CLSCycle tests** including CET anchor verification (08:00 CEST = 06:00 UTC on 2026-05-22), bad-input matrix, AttachTrade idempotence, AttachTrade post-settling rejection, full happy-path event trail (5 events), Fail requires reason + terminal-then-forbidden, version increments, DeadlineFor unknown band.
+- **8 CLSCycle tests** including CET anchor verification (08:00 CEST = 03:00 BRT (06:00 UTC) on 2026-05-22), bad-input matrix, AttachTrade idempotence, AttachTrade post-settling rejection, full happy-path event trail (5 events), Fail requires reason + terminal-then-forbidden, version increments, DeadlineFor unknown band.
 - `modules/payin/domain/payin.go` — `PayInInstruction` aggregate. `NewPayInInstruction(in)` validates and creates PENDING. `Submit(at)` checks deadline and auto-fails returning `ErrDeadlineMissed` when past. `Confirm(at)` requires SUBMITTED. `Fail(at, reason)` from any non-terminal. 4 events: created, submitted, confirmed, failed.
 - **8 PayIn tests** including happy create + 6 bad-input matrix + before/after deadline behaviour + confirm-before-submit rejected + Fail-requires-reason + full 3-event trail (created+submitted+confirmed).
 - `modules/netreport/domain/netreport.go` — `NetReport` value with `NetSettlement = GrossPayIn - GrossPayOut` (computed at construction). `IsReceivable()` / `IsPayable()` helpers.

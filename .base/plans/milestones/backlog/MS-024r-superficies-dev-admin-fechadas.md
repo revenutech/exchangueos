@@ -4,6 +4,7 @@
 **Status:** BACKLOG
 **Owner:** Platform + Security
 **Origem:** achado crítico **CIS-APP-01** da auditoria CISO de código (Core, 2026-11-28), bloco 4 do plano de harmonia (RPLN.050), que o exchangeos conduz. Decisão do dono nesta sessão em 2026-11-28 (DV seq 4631): MS nova, com a 1.1 e a 1.3 já implementadas e a 1.2 citando a linha espelhada 917.
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 14 tarefa(s) numerada(s), 14 aberta(s)
 
 ## Por quê
 

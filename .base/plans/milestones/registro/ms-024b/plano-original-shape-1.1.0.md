@@ -28,7 +28,7 @@ Implement `cmd/archiver/main.go` as a Kubernetes CronJob runner that ages CRDB r
 - [ ] Hard-delete after `retention_after` for non-legal-hold tables
 - [ ] Outbox event `archival.batch_completed.v1` per batch
 - [ ] Metrics: `archive_jobs_completed_total`, `archive_batch_rows`, `archive_batch_bytes`, `archive_pending_rows{table}`
-- [ ] Helm `templates/archiver-cronjob.yaml` running 05:00 UTC daily (= 02:00 SP year-round)
+- [ ] Helm `templates/archiver-cronjob.yaml` running 02:00 BRT (05:00 UTC) daily (= 02:00 SP year-round)
 - [ ] Restore-from-archive harness `scripts/archive-restore-test.sh` for quarterly drill
 - [ ] Integration test covering: archive batch → manifest written → rows marked → hard-delete after retention
 - [ ] Grafana panel added to FinOps dashboard showing storage growth + cost projection

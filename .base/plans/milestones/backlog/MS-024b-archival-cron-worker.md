@@ -4,6 +4,7 @@
 **Status:** BACKLOG
 **Owner:** Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024b/plano-original-shape-1.1.0.md](../registro/ms-024b/plano-original-shape-1.1.0.md)
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 16 tarefa(s) numerada(s), 14 aberta(s)
 
 ## Por quê
 
@@ -38,7 +39,7 @@ Implementar `cmd/archiver/main.go` como CronJob Kubernetes que envelhece linhas 
 ### Etapa 1.5 — Binário + deploy
 
 - **1.9** `RTSK.024.1009.01` ✏️ `cmd/archiver/main.go` com flags `--policy-table`, `--batch-size`, `--max-tables`. *Aceite:* binário aceita flags, orquestra políticas 1-N. *Entrega:* `cmd/archiver/main.go`. *Escopo:* `cmd/archiver/`. *Depende:* `RTSK.024.1002.01`, `RTSK.024.1003.01`, `RTSK.024.1005.01`, `RTSK.024.1006.01`, `RTSK.024.1007.01`, `RTSK.024.1008.01`. *Espera:* sessão dona — implementação. [registro](../registro/README.md)
-- **1.10** `RTSK.024.1010.01` ✏️ Helm CronJob `archiver-cronjob.yaml` rodando 05:00 UTC (= 02:00 SP). *Aceite:* manifesto renderiza, agenda aplica. *Entrega:* `deploy/helm/exchangeos/templates/archiver-cronjob.yaml`. *Escopo:* `deploy/helm/exchangeos/`. *Depende:* `RTSK.024.1009.01`. *Espera:* Baremetal — pipeline do Helm. [registro](../registro/README.md)
+- **1.10** `RTSK.024.1010.01` ✏️ Helm CronJob `archiver-cronjob.yaml` rodando 02:00 BRT (05:00 UTC) (= 02:00 SP). *Aceite:* manifesto renderiza, agenda aplica. *Entrega:* `deploy/helm/exchangeos/templates/archiver-cronjob.yaml`. *Escopo:* `deploy/helm/exchangeos/`. *Depende:* `RTSK.024.1009.01`. *Espera:* Baremetal — pipeline do Helm. [registro](../registro/README.md)
 
 ### Etapa 1.6 — Restauração e observabilidade externa
 

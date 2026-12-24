@@ -4,6 +4,7 @@
 **Status:** BACKLOG
 **Owner:** Settlement + Compliance + Risk
 **Origem:** auditoria profunda da Core (2026-11-28, 177 lacunas em 31 MS, guarda-chuva RPLN.050). O exchangeos conduz a metade câmbio da **MS-W** e é par da **MS-M**, que a LedgerOS conduz. Decisão do dono nesta sessão em 2026-11-28 (DV seq 4628): MS nova para a PRD-23, a PRD-25 na MS-024o 1.1 e a linha-par da MS-M aqui.
+**Medido em** 2026-12-24 19:57 BRT, exchangeos@develop 5f081e272: 7 tarefa(s) numerada(s), 7 aberta(s)
 
 ## Por quê
 

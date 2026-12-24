@@ -5,7 +5,7 @@
 >
 > **Ciclos:**
 > - **MS-023a..x** (26 milestones) — **DELIVERED** — planning + scaffolding + foundations
-> - **MS-024a..n** (14 milestones; MS-024n **DELIVERED** em 2026-11-08, demais **BACKLOG**) — production-hardening: close the gap from "design done" to "running production with traffic"
+> - **MS-024a..u** (21 milestones; MS-024a, e, h, l e n **DELIVERED**, as outras 16 **BACKLOG**) — production-hardening: close the gap from "design done" to "running production with traffic"
 
 ## Folder Convention
 
@@ -61,7 +61,7 @@ Ver [`roadmap/status-dashboard.md`](../roadmap/status-dashboard.md) para tabela 
 
 26 milestones MS-023a..x + 2 sub-milestones (MS-023d2, MS-023f2). All in `delivered/`.
 
-### Cycle MS-024 — Production hardening (14 milestones; MS-024n DELIVERED 2026-11-08, demais BACKLOG)
+### Cycle MS-024 — Production hardening (21 milestones; MS-024a, e, h, l e n DELIVERED, as outras 16 BACKLOG)
 
 Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 

@@ -3732,16 +3732,16 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Relacao |
 |-----------|---------|
-| [Allenty v3.8.0](allenty-v3.8.0-onboardos-accountos-plan.md) | Pattern de referencia (estrutura, fases) |
-| [ISO 20022 Full Coverage Plan](03-ontology/iso20022-full-coverage-plan.md) | Fase 3 — FX & Bank Loan: ExchangeOS realiza esta fase |
-| [Platform Topology](01-architecture/revenu-platform-topology.md) | ExchangeOS (Tier 3, :8084) |
-| [ADR Dual-Ledger](00-governance/decision-records/ADR-014-dual-ledger-strategy.md) | ExchangeOS usa LedgerGateway estendido (multi-CCY) |
-| [ADR Microservice Architecture](00-governance/decision-records/ADR-001-microservice-architecture.md) | Padrao de modulo canonico |
-| [PaymentOS](../../../paymentos/) | Modelo para IBM MQ + Kafka messaging |
-| [AuthorityOS](../../../authorityos/) | Modelo para estrutura de pastas + BACEN integracoes |
-| [AccountOS](../../../accountos/) | Modelo para LedgerGateway + dual-ledger pattern |
-| [TreasuryOS FX module](../../../treasuryos/modules/fx/) | Codigo legado a migrar/integrar |
-| [ledgeros iso20022-fx-bridge](../../../ledgeros/src/internal/ontology/iso20022-fx-bridge/) | Stub existente a ser expandido pelo ExchangeOS |
+| Allenty v3.8.0 (`allenty-v3.8.0-onboardos-accountos-plan.md`, não existe) | Pattern de referencia (estrutura, fases) |
+| ISO 20022 Full Coverage Plan (`03-ontology/iso20022-full-coverage-plan.md`, não existe) | Fase 3 — FX & Bank Loan: ExchangeOS realiza esta fase |
+| Platform Topology (`01-architecture/revenu-platform-topology.md`, não existe) | ExchangeOS (Tier 3, :8084) |
+| ADR Dual-Ledger (`00-governance/decision-records/ADR-014-dual-ledger-strategy.md`, não existe) | ExchangeOS usa LedgerGateway estendido (multi-CCY) |
+| ADR Microservice Architecture (`00-governance/decision-records/ADR-001-microservice-architecture.md`, não existe) | Padrao de modulo canonico |
+| [PaymentOS](../../../../paymentos-revenu/) | Modelo para IBM MQ + Kafka messaging |
+| [AuthorityOS](../../../../authorityos-revenu/) | Modelo para estrutura de pastas + BACEN integracoes |
+| [AccountOS](../../../../accountos-revenu/) | Modelo para LedgerGateway + dual-ledger pattern |
+| [TreasuryOS FX module](../../../../treasuryos/modules/fx/) | Codigo legado a migrar/integrar |
+| [ledgeros iso20022-fx-bridge](../../../../ledgeros/src/internal/ontology/iso20022-fx-bridge/) | Stub existente a ser expandido pelo ExchangeOS |
 | [Lei 14.286/2021 — Novo Marco Cambial](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14286.htm) | Base legal DEC |
 | [Res. BCB 277/2022](https://www.bcb.gov.br/) | Operacionalizacao cambio |
 | [ISO 20022 FX Domain](https://www.iso20022.org/iso-20022-message-definitions?business-domain%5B0%5D=21) | Catalogo oficial (Business Domain ID 21) — fonte primaria |
@@ -3802,12 +3802,12 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [`cockroachdb/modules/authorityos/`](../../../cockroachdb/modules/authorityos/) | **Pattern de referencia adopted** (TLS shared CA + isolated cluster) |
-| [`cockroachdb/modules/onboardos/`](../../../cockroachdb/modules/onboardos/) | Idem reference adopted |
-| [`accountos/docker-compose.local.yml`](../../../accountos/docker-compose.local.yml) | Pattern legado a migrar (inline insecure) |
-| [`paymentos/docker-compose.local.yml`](../../../paymentos/docker-compose.local.yml) | Idem legado |
-| [`accountos/migrations/`](../../../accountos/migrations/) | Schema reference para tenant SoT + multi-CCY balance |
-| [`paymentos/proto/paymentos/v1/`](../../../paymentos/proto/paymentos/v1/) | Reference para cross-border PIX proto |
+| `cockroachdb/modules/authorityos/` (removido) | **Pattern de referencia adopted** (TLS shared CA + isolated cluster) |
+| `cockroachdb/modules/onboardos/` (removido) | Idem reference adopted |
+| [`accountos/docker-compose.local.yml`](../../../../accountos-revenu/docker-compose.local.yml) | Pattern legado a migrar (inline insecure) |
+| [`paymentos/docker-compose.local.yml`](../../../../paymentos-revenu/docker-compose.local.yml) | Idem legado |
+| [`accountos/migrations/`](../../../../accountos-revenu/migrations/) | Schema reference para tenant SoT + multi-CCY balance |
+| [`paymentos/proto/paymentos/v1/`](../../../../paymentos-revenu/proto/paymentos/v1/) | Reference para cross-border PIX proto |
 | [CockroachDB CHANGEFEED](https://www.cockroachlabs.com/docs/stable/change-data-capture-overview.html) | CDC patterns canonical |
 | [CockroachDB CHANGEFEED to Kafka](https://www.cockroachlabs.com/docs/stable/changefeed-sinks.html#kafka) | Sink config |
 | [Avro Schema Registry](https://docs.confluent.io/platform/current/schema-registry/index.html) | CDC payload format |
@@ -3820,10 +3820,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [`ledgeros/.pre-commit-config.yaml`](../../../ledgeros/.pre-commit-config.yaml) | Pattern de referencia para fallback Python |
-| [`authorityos/.pre-commit-config.yaml`](../../../authorityos/.pre-commit-config.yaml) | Idem |
-| [`paymentos/.pre-commit-config.yaml`](../../../paymentos/.pre-commit-config.yaml) | Idem |
-| [LedgerOS GP-TST (05-testing.md)](../../../ledgeros/.base/plans/01-architecture/patterns/05-testing.md) | 120 GP-TST-* patterns (TDD foundation) |
+| [`ledgeros/.pre-commit-config.yaml`](../../../../ledgeros/.pre-commit-config.yaml) | Pattern de referencia para fallback Python |
+| [`authorityos/.pre-commit-config.yaml`](../../../../authorityos-revenu/.pre-commit-config.yaml) | Idem |
+| [`paymentos/.pre-commit-config.yaml`](../../../../paymentos-revenu/.pre-commit-config.yaml) | Idem |
+| [LedgerOS GP-TST (05-testing.md)](../../../../ledgeros/.base/plans/01-architecture/patterns/05-testing.md) | 120 GP-TST-* patterns (TDD foundation) |
 | [Lefthook](https://lefthook.dev/) | Git hooks Go-based (recomendado) |
 | [pre-commit](https://pre-commit.com/) | Python alternative (fallback) |
 | [Conventional Commits](https://www.conventionalcommits.org/) | Commit message standard |
@@ -3854,13 +3854,13 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [`cockroachdb/` shared hub](../../../cockroachdb/) | **Pattern de referencia COMPLETO** (CockroachDB + TLS shared CA + Makefile + scripts) |
-| [`cockroachdb/modules/authorityos/`](../../../cockroachdb/modules/authorityos/) | **REFERENCIA primaria** — espelhar 100% para ExchangeOS |
-| [`cockroachdb/modules/authorityos/INTEGRATION.md`](../../../cockroachdb/modules/authorityos/INTEGRATION.md) | Guia de integracao FX adaptado |
-| [`cockroachdb/Makefile`](../../../cockroachdb/Makefile) | Hub Makefile com 30+ targets (env, network, certs, new-module, up, down, sql, expose, etc) |
-| [`cockroachdb/scripts/new-module.sh`](../../../cockroachdb/scripts/new-module.sh) | Scaffold script (gera node cert + docker-compose) |
-| [`cockroachdb/scripts/gen-certs.sh`](../../../cockroachdb/scripts/gen-certs.sh) | Shared CA generation |
-| [`cockroachdb/scripts/init-module-db.sh`](../../../cockroachdb/scripts/init-module-db.sh) | DB init script idempotente |
+| `cockroachdb/` shared hub (`cockroachdb/`, removido) | **Pattern de referencia COMPLETO** (CockroachDB + TLS shared CA + Makefile + scripts) |
+| `cockroachdb/modules/authorityos/` (removido) | **REFERENCIA primaria** — espelhar 100% para ExchangeOS |
+| `cockroachdb/modules/authorityos/INTEGRATION.md` (removido) | Guia de integracao FX adaptado |
+| `cockroachdb/Makefile` (removido) | Hub Makefile com 30+ targets (env, network, certs, new-module, up, down, sql, expose, etc) |
+| `cockroachdb/scripts/new-module.sh` (removido) | Scaffold script (gera node cert + docker-compose) |
+| `cockroachdb/scripts/gen-certs.sh` (removido) | Shared CA generation |
+| `cockroachdb/scripts/init-module-db.sh` (removido) | DB init script idempotente |
 | [testcontainers-go](https://golang.testcontainers.org/) | Test infrastructure |
 | [testcontainers CockroachDB module](https://golang.testcontainers.org/modules/cockroachdb/) | Helper especifico |
 | [CockroachDB v24.3.32 Docker image](https://hub.docker.com/r/cockroachdb/cockroach) | Versao alinhada com authorityos |
@@ -3873,9 +3873,9 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS GP-OBS Observability (07)](../../../ledgeros/.base/plans/01-architecture/patterns/07-observability.md) | **Pattern de referencia 88 GP-OBS-* patterns** — espelhado em FX-OTEL-* |
-| [LedgerOS GP-Gateway Observability (63)](../../../ledgeros/.base/plans/01-architecture/patterns/63-gateway-observability.md) | Gateway-specific patterns |
-| [LedgerOS Observability Plan](../../../ledgeros/.base/plans/06-infrastructure/observability.md) | Architecture reference + collector pipeline |
+| [LedgerOS GP-OBS Observability (07)](../../../../ledgeros/.base/plans/01-architecture/patterns/07-observability.md) | **Pattern de referencia 88 GP-OBS-* patterns** — espelhado em FX-OTEL-* |
+| [LedgerOS GP-Gateway Observability (63)](../../../../ledgeros/.base/plans/01-architecture/patterns/63-gateway-observability.md) | Gateway-specific patterns |
+| [LedgerOS Observability Plan](../../../../ledgeros/.base/plans/06-infrastructure/observability.md) | Architecture reference + collector pipeline |
 | [OpenTelemetry Documentation](https://opentelemetry.io/docs/) | Reference oficial |
 | [OpenTelemetry Go SDK](https://pkg.go.dev/go.opentelemetry.io/otel) | Implementation |
 | [OpenTelemetry Semantic Conventions v1.27.0](https://opentelemetry.io/docs/specs/semconv/) | Naming standards |
@@ -3906,14 +3906,14 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS IdentityOS Orchestrator](../../../ledgeros/.base/plans/05-integrations/identityos-orchestrator.md) | **Pattern de referencia IdentityOS** (12th core engine, :8084/:9084) |
-| [LedgerOS AU-KC Keycloak Core (115)](../../../ledgeros/.base/plans/01-architecture/patterns/115-auth-keycloak-core.md) | 25 Keycloak patterns base |
-| [LedgerOS AU-KK KrakenD+Keycloak (116)](../../../ledgeros/.base/plans/01-architecture/patterns/116-auth-krakend-keycloak.md) | Gateway integration |
-| [LedgerOS AU-SR Scopes RBAC (117)](../../../ledgeros/.base/plans/01-architecture/patterns/117-auth-scopes-rbac.md) | Scope catalog reference |
-| [LedgerOS Auth OAuth2 Core (66)](../../../ledgeros/.base/plans/01-architecture/patterns/66-auth-oauth2-core.md) | OAuth2 foundations |
-| [LedgerOS Auth High Security (71)](../../../ledgeros/.base/plans/01-architecture/patterns/71-auth-high-security.md) | FAPI 2.0, mTLS, BACEN SPI |
-| [IdentityOS repo (proto + modules)](../../../identityos/) | gRPC contracts |
-| [KeycloakOS repo](../../../keycloakos/) | Keycloak v26.5.3 setup |
+| [LedgerOS IdentityOS Orchestrator](../../../../ledgeros/.base/plans/05-integrations/identityos-orchestrator.md) | **Pattern de referencia IdentityOS** (12th core engine, :8084/:9084) |
+| [LedgerOS AU-KC Keycloak Core (115)](../../../../ledgeros/.base/plans/01-architecture/patterns/115-auth-keycloak-core.md) | 25 Keycloak patterns base |
+| [LedgerOS AU-KK KrakenD+Keycloak (116)](../../../../ledgeros/.base/plans/01-architecture/patterns/116-auth-krakend-keycloak.md) | Gateway integration |
+| [LedgerOS AU-SR Scopes RBAC (117)](../../../../ledgeros/.base/plans/01-architecture/patterns/117-auth-scopes-rbac.md) | Scope catalog reference |
+| [LedgerOS Auth OAuth2 Core (66)](../../../../ledgeros/.base/plans/01-architecture/patterns/66-auth-oauth2-core.md) | OAuth2 foundations |
+| [LedgerOS Auth High Security (71)](../../../../ledgeros/.base/plans/01-architecture/patterns/71-auth-high-security.md) | FAPI 2.0, mTLS, BACEN SPI |
+| [IdentityOS repo (proto + modules)](../../../../identityos-revenu/) | gRPC contracts |
+| [KeycloakOS repo](../../../../keycloakos-revenu/) | Keycloak v26.5.3 setup |
 | [Keycloak Documentation v26.5](https://www.keycloak.org/documentation) | Reference oficial |
 | [Keycloak Organizations](https://www.keycloak.org/docs/latest/server_admin/#_organizations) | Multi-tenancy |
 | [Keycloak Vault SPI](https://www.keycloak.org/docs/latest/server_admin/index.html#_vault-administration) | Secret management |
@@ -3937,10 +3937,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS ISO 27000 Framework](../../../ledgeros/.base/plans/08-security/iso27000-security-framework.md) | **Pattern de referencia** — adoption framework |
-| [LedgerOS ISO 27001 IAM Mapping](../../../ledgeros/.base/plans/08-security/iso27001-iam-mapping.md) | **93 controls mapping reference** |
-| [LedgerOS IAM Scope Catalog](../../../ledgeros/.base/plans/08-security/iam-scope-catalog.md) | Scope catalog pattern |
-| [LedgerOS OAuth2 Zero Trust](../../../ledgeros/.base/plans/08-security/oauth2-zero-trust-plan.md) | Zero-trust architecture |
+| [LedgerOS ISO 27000 Framework](../../../../ledgeros/.base/plans/08-security/iso27000-security-framework.md) | **Pattern de referencia** — adoption framework |
+| [LedgerOS ISO 27001 IAM Mapping](../../../../ledgeros/.base/plans/08-security/iso27001-iam-mapping.md) | **93 controls mapping reference** |
+| [LedgerOS IAM Scope Catalog](../../../../ledgeros/.base/plans/08-security/iam-scope-catalog.md) | Scope catalog pattern |
+| [LedgerOS OAuth2 Zero Trust](../../../../ledgeros/.base/plans/08-security/oauth2-zero-trust-plan.md) | Zero-trust architecture |
 | [ISO/IEC 27000:2022 — Overview & vocabulary](https://www.iso.org/standard/73906.html) | ISMS vocabulary |
 | [ISO/IEC 27001:2022 — ISMS Requirements](https://www.iso.org/standard/27001) | **Certification target** (93 Annex A controls) |
 | [ISO/IEC 27002:2022 — Information security controls](https://www.iso.org/standard/75652.html) | Implementation guidance per control |
@@ -3965,7 +3965,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS gRPC patterns (44-51)](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia GP-ARC/PB/STR/PRF/SEC/OPS/INT/PS** — espelhado em FX-GRPC-* |
+| [LedgerOS gRPC patterns (44-51)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia GP-ARC/PB/STR/PRF/SEC/OPS/INT/PS** — espelhado em FX-GRPC-* |
 | [gRPC official docs](https://grpc.io/docs/) | Reference |
 | [gRPC Go](https://pkg.go.dev/google.golang.org/grpc) | Implementation |
 | [Buf](https://buf.build/docs) | Workspace, lint, breaking, codegen |
@@ -3977,7 +3977,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS API patterns (06, 27, 88)](../../../ledgeros/.base/plans/01-architecture/patterns/) | Pattern de referencia API design |
+| [LedgerOS API patterns (06, 27, 88)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | Pattern de referencia API design |
 | [OpenAPI 3.1 Specification](https://spec.openapis.org/oas/v3.1.0) | Spec standard |
 | [OpenAPI Initiative](https://www.openapis.org/) | Governance |
 | [RFC 7807 Problem Details](https://datatracker.ietf.org/doc/html/rfc7807) | Error format |
@@ -3995,7 +3995,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS AsyncAPI patterns (52-59)](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia AP-FND/SCH/BND/SEC/TOOL/TST/FE/PS** — espelhado em FX-ASYNC-* |
+| [LedgerOS AsyncAPI patterns (52-59)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia AP-FND/SCH/BND/SEC/TOOL/TST/FE/PS** — espelhado em FX-ASYNC-* |
 | [AsyncAPI 3.0 Specification](https://www.asyncapi.com/docs/reference/specification/v3.0.0) | Spec standard |
 | [AsyncAPI Initiative](https://www.asyncapi.com/) | Governance |
 | [AsyncAPI Studio](https://studio.asyncapi.com/) | Visual editor |
@@ -4011,7 +4011,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS DS-* (127-devsecops-cicd-patterns.md)](../../../ledgeros/.base/plans/01-architecture/patterns/127-devsecops-cicd-patterns.md) | **Pattern de referencia DS-FLOW/CI/SEC/CD/SC/OPS** — espelhado em FX-DS-* |
+| [LedgerOS DS-* (127-devsecops-cicd-patterns.md)](../../../../ledgeros/.base/plans/01-architecture/patterns/127-devsecops-cicd-patterns.md) | **Pattern de referencia DS-FLOW/CI/SEC/CD/SC/OPS** — espelhado em FX-DS-* |
 | [GitHub Actions Documentation](https://docs.github.com/en/actions) | Workflows + OIDC |
 | [SLSA Framework Level 3](https://slsa.dev/spec/v1.0/levels#build-l3) | Supply chain assurance |
 | [Sigstore / Cosign](https://docs.sigstore.dev/) | Keyless signing |
@@ -4091,7 +4091,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS CP-* patterns (36-43)](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia CP-ARC/SD/TX/GO/MR/CDC/SEC/PS** — espelhado em FX-CP-* |
+| [LedgerOS CP-* patterns (36-43)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia CP-ARC/SD/TX/GO/MR/CDC/SEC/PS** — espelhado em FX-CP-* |
 | [CockroachDB Documentation](https://www.cockroachlabs.com/docs/stable/) | Reference oficial |
 | [CockroachDB Multi-Region](https://www.cockroachlabs.com/docs/stable/multiregion-overview.html) | REGIONAL BY ROW, follower reads, survival goals |
 | [CockroachDB CDC (CHANGEFEED)](https://www.cockroachlabs.com/docs/stable/change-data-capture-overview.html) | CDC para Kafka |
@@ -4103,7 +4103,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS KP-* patterns (12-19)](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia KP-DES/PRC/CFG/OPS/SEC/SP/SER/PS** — espelhado em FX-KP-* |
+| [LedgerOS KP-* patterns (12-19)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia KP-DES/PRC/CFG/OPS/SEC/SP/SER/PS** — espelhado em FX-KP-* |
 | [Apache Kafka Documentation](https://kafka.apache.org/documentation/) | Reference oficial v3.5+ |
 | [Confluent Kafka Best Practices](https://docs.confluent.io/platform/current/index.html) | Best practices industriais |
 | [KIP-500 (KRaft)](https://cwiki.apache.org/confluence/display/KAFKA/KIP-500%3A+Replace+ZooKeeper+with+a+Self-Managed+Metadata+Quorum) | Sem Zookeeper |
@@ -4117,7 +4117,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS FP-* patterns (28-35)](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia FP-ARC/ST/TM/CEP/CN/SQL/OPS/PS** — espelhado em FX-FP-* |
+| [LedgerOS FP-* patterns (28-35)](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia FP-ARC/ST/TM/CEP/CN/SQL/OPS/PS** — espelhado em FX-FP-* |
 | [Apache Flink Documentation](https://nightlies.apache.org/flink/flink-docs-stable/) | Reference oficial 1.18+ |
 | [Flink Stateful Processing](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/state/) | ValueState, MapState, BroadcastState |
 | [Flink Time + Watermarks](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/) | Event time, watermarks |
@@ -4132,10 +4132,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS patterns/](../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia GP-* + RP-***, espelhado em FX-GP-*/FX-DDD-*/FX-EDA-* |
-| [LedgerOS GP-ERR (01-error-handling.md)](../../../ledgeros/.base/plans/01-architecture/patterns/01-error-handling.md) | 38 patterns base; FX-GP-013..030 espelham/estendem |
-| [LedgerOS GP-EVT (09-event-messaging.md)](../../../ledgeros/.base/plans/01-architecture/patterns/09-event-messaging.md) | 140 patterns Kafka/EDA; FX-EDA-* espelha/estende |
-| [LedgerOS RP-* (118-revenu-platform-patterns.md)](../../../ledgeros/.base/plans/01-architecture/patterns/118-revenu-platform-patterns.md) | RP-DLG-*, RP-MOD-*, RP-COM-* — extendidos via FX-DDD-017 (ACL), FX-DDD-016 (hexagonal) |
+| [LedgerOS patterns/](../../../../ledgeros/.base/plans/01-architecture/patterns/) | **Pattern de referencia GP-* + RP-***, espelhado em FX-GP-*/FX-DDD-*/FX-EDA-* |
+| [LedgerOS GP-ERR (01-error-handling.md)](../../../../ledgeros/.base/plans/01-architecture/patterns/01-error-handling.md) | 38 patterns base; FX-GP-013..030 espelham/estendem |
+| [LedgerOS GP-EVT (09-event-messaging.md)](../../../../ledgeros/.base/plans/01-architecture/patterns/09-event-messaging.md) | 140 patterns Kafka/EDA; FX-EDA-* espelha/estende |
+| [LedgerOS RP-* (118-revenu-platform-patterns.md)](../../../../ledgeros/.base/plans/01-architecture/patterns/118-revenu-platform-patterns.md) | RP-DLG-*, RP-MOD-*, RP-COM-* — extendidos via FX-DDD-017 (ACL), FX-DDD-016 (hexagonal) |
 | [Vernon — Implementing Domain-Driven Design](https://www.informit.com/store/implementing-domain-driven-design-9780321834577) | DDD foundation — aggregates, VOs, sagas, BCs |
 | [Evans — DDD Blue Book](https://www.dddcommunity.org/book/evans_2003/) | Ubiquitous Language, Context Map |
 | [Hexagonal Architecture — Cockburn](https://alistair.cockburn.us/hexagonal-architecture/) | Ports & Adapters base |
@@ -4155,10 +4155,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [AuthorityOS ERDs](../../../authorityos/.base/docs/erds/) | **Pattern de referencia** — Mermaid `erDiagram` + ASCII + SQL DDL + .mmd standalone files |
-| [AuthorityOS DDL CockroachDB](../../../authorityos/.base/docs/erds/sql/authorityos_ddl_cockroachdb.sql) | Exemplo concreto de DDL completo de modulo Revenu |
-| [AuthorityOS rules ERD domain](../../../authorityos/rules/erd-risk-domain.md) | Template ASCII + Mermaid por dominio |
-| [AuthorityOS ERD-CCS](../../../authorityos/.base/docs/erds/ERD-CCS.md) | Exemplo concreto de ERD com Mermaid + ASCII tecnico detalhado |
+| [AuthorityOS ERDs](../../../../authorityos-revenu/.base/erds/) | **Pattern de referencia** — Mermaid `erDiagram` + ASCII + SQL DDL + .mmd standalone files |
+| [AuthorityOS DDL CockroachDB](../../../../authorityos-revenu/.base/erds/sql/authorityos_ddl_cockroachdb.sql) | Exemplo concreto de DDL completo de modulo Revenu |
+| [AuthorityOS rules ERD domain](../../../../authorityos-revenu/.base/erds/erd-risk-domain.md) | Template ASCII + Mermaid por dominio |
+| [AuthorityOS ERD-CCS](../../../../authorityos-revenu/.base/erds/ERD-CCS.md) | Exemplo concreto de ERD com Mermaid + ASCII tecnico detalhado |
 | [Mermaid erDiagram syntax](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) | Sintaxe oficial Mermaid para ERDs |
 | [CockroachDB Reference](https://www.cockroachlabs.com/docs/stable/) | Tipos, indices, constraints, partitioning |
 | [SchemaSpy](http://schemaspy.org/) | ERD-as-code generation a partir do DDL |
@@ -4168,10 +4168,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [PaymentOS Flows](../../../paymentos/.base/flows/) | **Pattern de referencia (organizacao por modulo/integracao)** — espelhado 100% |
-| [LedgerOS Flows](../../../ledgeros/.base/flows/) | Pattern de referencia adicional + naming RFLW |
-| [AuthorityOS flow-template](../../../authorityos/.base/flows/templates/flow-template.md) | Template base (Mermaid sequence + flowchart + metadata YAML) |
-| [PaymentOS payment-order-create example](../../../paymentos/.base/flows/paymentos/payment-order-create.md) | Exemplo concreto de flow real (RFLW.021.001.01) |
+| [PaymentOS Flows](../../../../paymentos-revenu/.base/flows/) | **Pattern de referencia (organizacao por modulo/integracao)** — espelhado 100% |
+| [LedgerOS Flows](../../../../ledgeros/.base/flows/) | Pattern de referencia adicional + naming RFLW |
+| [AuthorityOS flow-template](../../../../authorityos-revenu/.base/flows/templates/flow-template.md) | Template base (Mermaid sequence + flowchart + metadata YAML) |
+| [PaymentOS payment-order-create example](../../../../paymentos-revenu/.base/flows/paymentos/payment-order-create.md) | Exemplo concreto de flow real (RFLW.021.001.01) |
 | [Mermaid Live Editor](https://mermaid.live/) | Lint manual de diagrams |
 | [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli) | Lint + render em CI |
 
@@ -4179,10 +4179,10 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 | Documento | Uso no plano |
 |-----------|--------------|
-| [LedgerOS Ontology v0.5.0](../../../ledgeros/.base/aasc/ontology/) | **Pattern de referencia espelhado 100%** — folder structure, namespaces, TTL header template |
-| [LedgerOS finance.ttl v1.2.0](../../../ledgeros/.base/aasc/ontology/core/finance.ttl) | Reuso direto via owl:imports |
-| [LedgerOS iso20022.ttl + business-model.ttl + business-components.ttl](../../../ledgeros/.base/aasc/ontology/core/) | Reuso direto |
-| [LedgerOS iso20022-fx-bridge.ttl](../../../ledgeros/.base/aasc/ontology/core/iso20022-fx-bridge.ttl) | Bridge inicial — ExchangeOS estende |
+| [LedgerOS Ontology v0.5.0](../../../../ledgeros/.base/aasc/ontology/) | **Pattern de referencia espelhado 100%** — folder structure, namespaces, TTL header template |
+| [LedgerOS finance.ttl v1.2.0](../../../../ledgeros/.base/aasc/ontology/core/finance.ttl) | Reuso direto via owl:imports |
+| [LedgerOS iso20022.ttl + business-model.ttl + business-components.ttl](../../../../ledgeros/.base/aasc/ontology/core/) | Reuso direto |
+| [LedgerOS iso20022-fx-bridge.ttl](../../../../ledgeros/.base/aasc/ontology/core/iso20022-fx-bridge.ttl) | Bridge inicial — ExchangeOS estende |
 | [FIBO (EDM Council)](https://spec.edmcouncil.org/fibo/) | Canonical base ontology |
 | [FIBO FND/Accounting/CurrencyAmount](https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/) | Money, Currency, ExchangeRate |
 | [FIBO DER/DerivativesContracts](https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/) | Forwards, Swaps, Options FX scope |
@@ -4617,7 +4617,7 @@ Cada test file segue o template §17.6 (Create happy + duplicates + validation +
 
 ## 10. ExchangeOS Semantic Ontology Suite (`.base/aasc/ontology/`)
 
-> **Pattern de referencia:** [LedgerOS Ontology v0.5.0](../../../ledgeros/.base/aasc/ontology/) — espelha 100% a estrutura e convencoes.
+> **Pattern de referencia:** [LedgerOS Ontology v0.5.0](../../../../ledgeros/.base/aasc/ontology/) — espelha 100% a estrutura e convencoes.
 > **Padrao formal:** OWL 2 DL (Description Logic), serializado em Turtle (TTL).
 > **Versao inicial:** `1.2.0` (alinhado com convencao LedgerOS para arquivos de dominio individuais como `finance.ttl v1.2.0`).
 > **Canonical base:** FIBO (Financial Industry Business Ontology — EDM Council).
@@ -4989,7 +4989,7 @@ cls:CLSBank_BIC a cls:CLSSettlementMember ;
 
 ## 13. ExchangeOS ERDs Suite (`.base/erds/`)
 
-> **Pattern de referencia:** [AuthorityOS ERDs](../../../authorityos/.base/docs/erds/) — usa Mermaid `erDiagram` + ASCII tecnico + SQL DDL + `.mmd` standalone files + scripts. Adapta-se a `.base/erds/` por solicitacao explicita.
+> **Pattern de referencia:** [AuthorityOS ERDs](../../../../authorityos-revenu/.base/erds/) — usa Mermaid `erDiagram` + ASCII tecnico + SQL DDL + `.mmd` standalone files + scripts. Adapta-se a `.base/erds/` por solicitacao explicita.
 > **Database alvo:** **CockroachDB** (alinhado com restante da Revenu Platform).
 > **Sync com `migrations/`:** ERDs sao a documentacao canonica; `migrations/000001-N` SQL files sao a fonte de verdade executavel. Tools validam consistencia bidirecional.
 > **Naming convention dos arquivos:**
@@ -5507,7 +5507,7 @@ erDiagram
 
 ## 14. ExchangeOS Patterns Suite (Golang + DDD + EDA)
 
-> **Pattern de referencia:** LedgerOS [`01-architecture/patterns/`](../../../ledgeros/.base/plans/01-architecture/patterns/) com prefixos **GP-*** (Go Patterns), **RP-*** (Revenu Platform), **ISO-***, etc.
+> **Pattern de referencia:** LedgerOS [`01-architecture/patterns/`](../../../../ledgeros/.base/plans/01-architecture/patterns/) com prefixos **GP-*** (Go Patterns), **RP-*** (Revenu Platform), **ISO-***, etc.
 > **Convencao adotada para ExchangeOS:** prefixos **FX-GP-*** (Golang aplicado a FX), **FX-DDD-*** (Domain-Driven Design), **FX-EDA-*** (Event-Driven Architecture).
 > **Localizacao:** `.base/plans/01-architecture/patterns/` (mesmo path do LedgerOS).
 > **Total:** **120 patterns** documentados (40 FX-GP + 35 FX-DDD + 45 FX-EDA).
@@ -7009,7 +7009,7 @@ revenu-platform/exchangeos/.base/plans/01-architecture/patterns/
 
 ## 12. ExchangeOS Flows Suite (`.base/flows/`)
 
-> **Pattern de referencia:** [PaymentOS Flows](../../../paymentos/.base/flows/) + [LedgerOS Flows](../../../ledgeros/.base/flows/) — organizacao **por modulo/integracao** (nao por flow-type a la AuthorityOS).
+> **Pattern de referencia:** [PaymentOS Flows](../../../../paymentos-revenu/.base/flows/) + [LedgerOS Flows](../../../../ledgeros/.base/flows/) — organizacao **por modulo/integracao** (nao por flow-type a la AuthorityOS).
 > **Naming convention:** `RFLW.<DOMAIN>.<FAMILY>.<VERSION>` — domain code **024** atribuido ao ExchangeOS.
 > **Formato:** Markdown + Mermaid sequence diagram + Mermaid flowchart de erros + metadata YAML.
 > **Traceability:** cada flow aponta para o arquivo Go correspondente em `modules/*/application/` ou `modules/*/domain/services/`.
@@ -7447,7 +7447,7 @@ flowchart TD
 
 ## 15. ExchangeOS IAM Integration + ISO 27000-27005 Coverage
 
-> **Pattern de referencia:** [LedgerOS IdentityOS Orchestrator](../../../ledgeros/.base/plans/05-integrations/identityos-orchestrator.md), [LedgerOS ISO 27000 Framework](../../../ledgeros/.base/plans/08-security/iso27000-security-framework.md), [LedgerOS ISO 27001 IAM Mapping](../../../ledgeros/.base/plans/08-security/iso27001-iam-mapping.md), [LedgerOS AU-KC Keycloak Patterns](../../../ledgeros/.base/plans/01-architecture/patterns/115-auth-keycloak-core.md).
+> **Pattern de referencia:** [LedgerOS IdentityOS Orchestrator](../../../../ledgeros/.base/plans/05-integrations/identityos-orchestrator.md), [LedgerOS ISO 27000 Framework](../../../../ledgeros/.base/plans/08-security/iso27000-security-framework.md), [LedgerOS ISO 27001 IAM Mapping](../../../../ledgeros/.base/plans/08-security/iso27001-iam-mapping.md), [LedgerOS AU-KC Keycloak Patterns](../../../../ledgeros/.base/plans/01-architecture/patterns/115-auth-keycloak-core.md).
 > **Componentes:** **IdentityOS** (`:8084 HTTP / :9084 gRPC`) + **KeycloakOS** (v26.5.3) + **KrakenD** (API Gateway, JWT validation no edge) + **Vault** (secrets, SPI integration).
 > **Flow padrao:** OAuth2 Client Credentials Grant (RFC 6749 4.4) com client_id/client_secret para M2M; OIDC Authorization Code + PKCE para user-facing.
 
@@ -8982,7 +8982,7 @@ Mesmo procedimento para `paymentos`. **Recomendacao:** propor migration via PR a
 
 > **Premissa central:** **zero push falho ao GitHub**. Tudo que o CI valida no PR DEVE rodar primeiro localmente via git hooks. Desenvolvedor que passou pre-push NUNCA tem PR vermelho.
 > **Stack:** lefthook (git hooks Go-based) + `.pre-commit-config.yaml` (fallback Python) + Makefile targets + go test + Trivy/gosec/govulncheck/gitleaks + testcontainers-go.
-> **Pattern de referencia:** [`ledgeros/.pre-commit-config.yaml`](../../../ledgeros/.pre-commit-config.yaml), [`authorityos/.pre-commit-config.yaml`](../../../authorityos/.pre-commit-config.yaml), [LedgerOS GP-TST 120 patterns](../../../ledgeros/.base/plans/01-architecture/patterns/05-testing.md).
+> **Pattern de referencia:** [`ledgeros/.pre-commit-config.yaml`](../../../../ledgeros/.pre-commit-config.yaml), [`authorityos/.pre-commit-config.yaml`](../../../../authorityos-revenu/.pre-commit-config.yaml), [LedgerOS GP-TST 120 patterns](../../../../ledgeros/.base/plans/01-architecture/patterns/05-testing.md).
 
 ### 18.1 TDD Workflow (Red-Green-Refactor)
 
@@ -9480,7 +9480,7 @@ gh pr create
 
 ## 17. Deploy Local + CRUD Tests Integration (CockroachDB shared hub)
 
-> **Pattern de referencia:** [`revenu-platform/cockroachdb/modules/authorityos/`](../../../cockroachdb/modules/authorityos/) — espelha 100% a convencao TLS shared CA + per-module isolated cluster + shared network `revenu-platform-net`.
+> **Pattern de referencia:** `revenu-platform/cockroachdb/modules/authorityos/` (`cockroachdb/modules/authorityos/`, removido) — espelha 100% a convencao TLS shared CA + per-module isolated cluster + shared network `revenu-platform-net`.
 > **Stack:** CockroachDB v24.3.32 + Docker + shared CA (`cockroachdb/certs/`) + per-module cert (`cockroachdb/modules/exchangeos/certs/`) + testcontainers-go para integration tests.
 
 ### 17.1 Arquitetura de Deploy Local
@@ -10053,7 +10053,7 @@ Carrega via `make crdb-seed`.
 
 ## 16. ExchangeOS Telemetry (OpenTelemetry Native para Go)
 
-> **Pattern de referencia LedgerOS:** [`07-observability.md`](../../../ledgeros/.base/plans/01-architecture/patterns/07-observability.md) (GP-OBS-* 88 patterns) + [`06-infrastructure/observability.md`](../../../ledgeros/.base/plans/06-infrastructure/observability.md).
+> **Pattern de referencia LedgerOS:** [`07-observability.md`](../../../../ledgeros/.base/plans/01-architecture/patterns/07-observability.md) (GP-OBS-* 88 patterns) + [`06-infrastructure/observability.md`](../../../../ledgeros/.base/plans/06-infrastructure/observability.md).
 > **Stack OTel:** OpenTelemetry Go SDK v1.x + OTel Collector v0.110+ + Tempo + Mimir/Prometheus + Loki + Grafana + dual export Cloud Operations (GCP).
 > **Pacote canonico:** `pkg/telemetry/` (compartilhado) + `internal/telemetry/` (config).
 

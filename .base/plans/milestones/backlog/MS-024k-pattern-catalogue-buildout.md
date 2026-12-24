@@ -4,6 +4,7 @@
 **Status:** BACKLOG
 **Owner:** Distributed — one pattern per code review
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024k/plano-original-shape-1.1.0.md](../registro/ms-024k/plano-original-shape-1.1.0.md)
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 22 tarefa(s) numerada(s), 18 aberta(s)
 
 ## Por quê
 

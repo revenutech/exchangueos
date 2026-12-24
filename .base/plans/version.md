@@ -1,6 +1,6 @@
 # Allenty ExchangeOS — Version
 
-**Current:** `4.23.0`
+**Current:** `4.23.1`
 
 ## Policy
 
@@ -61,7 +61,7 @@ Allenty ExchangeOS follows [SemVer](https://semver.org/):
 
 ## Sources of Truth
 
-- **Monolithic snapshot (v3.11.7):** [`_archive/allenty-v3.11.7-monolithic-plan.md`](../_archive/allenty-v3.11.7-monolithic-plan.md) — preserved as historical reference
+- **Monolithic snapshot (v3.11.7):** [`_archive/allenty-v3.11.7-monolithic-plan.md`](_archive/allenty-v3.11.7-monolithic-plan.md) — preserved as historical reference
 - **Master index:** [`index.md`](./index.md) — entry point for navigating modular plan
 - **Roadmap:** [`roadmap/master-plan.md`](./roadmap/master-plan.md) — high-level vision + milestones timeline
 - **Milestones:** [`milestones/`](./milestones/) — 24+ milestones individuais
