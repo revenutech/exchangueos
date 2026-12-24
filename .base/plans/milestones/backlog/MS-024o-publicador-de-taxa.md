@@ -6,6 +6,7 @@
 **Depende de:** treasuryos ADR-006 `RADR.283.001.01` · **Abre:** treasuryos MS-016 2.3
 **Owner:** Pricing + Platform
 **Origem:** decisão do dono por select na Core em 2026-11-12, a pedido da TreasuryOS (treasuryos MS-016 2.3: o recálculo por taxa passa a ser disparado pela `cambio.taxa_publicada` do exchangeos).
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 3 tarefa(s) numerada(s), 3 aberta(s)
 
 ## Por quê
 

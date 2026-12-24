@@ -191,7 +191,7 @@ Gain: 100% delivery em 19 sprints (~5 meses @ 14d cada).
 | CockroachDB Dedicated cost | CRDB Cloud API | Daily |
 | Kafka MSK cost | AWS/GCP Billing | Daily |
 
-Detail in [`08-security/iso27004-fx-security-metrics.md`](../08-security/iso27004-fx-security-metrics.md).
+Detail in `08-security/iso27004-fx-security-metrics.md` (não existe).
 
 ---
 
@@ -287,7 +287,7 @@ Cada milestone DELIVERED gera entry em `closures/` com retrospective:
 - [`status-dashboard.md`](./status-dashboard.md) — Per-workstream progress
 - [`../milestones/`](../milestones/) — Milestone files
 - [`../milestones/index.md`](../milestones/index.md) — Milestones catalog
-- [`../00-governance/open-questions.md`](../00-governance/open-questions.md) — 108 open questions
-- [`../00-governance/risk-register.md`](../00-governance/risk-register.md) — 90+ risks
-- [`../10-quality/sli-slo-catalog.md`](../10-quality/sli-slo-catalog.md) — SLI/SLO definitions
-- [`../08-security/iso27004-fx-security-metrics.md`](../08-security/iso27004-fx-security-metrics.md) — Security metrics
+- `../00-governance/open-questions.md` (não existe) — 108 open questions
+- `../00-governance/risk-register.md` (não existe) — 90+ risks
+- `../10-quality/sli-slo-catalog.md` (não existe) — SLI/SLO definitions
+- `../08-security/iso27004-fx-security-metrics.md` (não existe) — Security metrics

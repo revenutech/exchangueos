@@ -28,7 +28,7 @@
 
 ## Integration Matrix (13 modulos)
 
-Ver [`00-governance/integration-audit.md`](../00-governance/integration-audit.md) para matrix completa 4 vetores × 13 modulos.
+Ver `00-governance/integration-audit.md` (não existe) para matrix completa 4 vetores × 13 modulos.
 
 ## Sources
 

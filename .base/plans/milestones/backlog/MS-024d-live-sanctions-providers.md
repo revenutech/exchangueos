@@ -6,6 +6,7 @@
 **Depende de:** — · **Abre:** exchangeos MS-024g · exchangeos MS-024j · exchangeos MS-024m
 **Owner:** Compliance + Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024d/plano-original-shape-1.1.0.md](../registro/ms-024d/plano-original-shape-1.1.0.md)
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 22 tarefa(s) numerada(s), 9 aberta(s)
 
 ## Por quê
 

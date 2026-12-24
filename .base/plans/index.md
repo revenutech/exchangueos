@@ -60,7 +60,7 @@ para padrões da plataforma ou para ADRs deste módulo (2026-12-19). Os números
 
 ## Open Questions Status
 
-- **108 open questions** acumuladas (ver [`00-governance/open-questions.md`](./00-governance/open-questions.md))
+- **108 open questions** acumuladas (ver `00-governance/open-questions.md` (não existe))
 - Prioridade critica: 3c (categoria licenca BACEN), 4a (cloud provider GCP), 9a (Lefthook vs pre-commit), 10a (shared hub TLS day-1)
 
 ## Sources

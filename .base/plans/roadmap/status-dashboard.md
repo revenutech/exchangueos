@@ -1,10 +1,80 @@
 # ExchangeOS — Status Dashboard
 
-> **Versao:** 1.0.0
-> **Last update:** 2026-05-24
-> **Format:** Live dashboard updated per sprint
+**Version:** 4.23.1 · **Unificação:** `ledgeros:RPLN.050.001.01`
+**Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280
 
-## Overall Status
+## Milestones por estado
+
+| Estado | MS | Quais |
+|---|---|---|
+| ACTIVE 🟡 | 0 | — |
+| BACKLOG ⬜ | 16 | MS-024b, MS-024c, MS-024d, MS-024f, MS-024g, MS-024i, MS-024j, MS-024k, MS-024m, MS-024o, MS-024p, MS-024q, MS-024r, MS-024s, MS-024t, MS-024u |
+| DELIVERED ✅ | 31 | MS-023a, MS-023b, MS-023c, MS-023d, MS-023d2, MS-023e, MS-023f, MS-023f2, MS-023g, MS-023h, MS-023i, MS-023j, MS-023k, MS-023l, MS-023m, MS-023n, MS-023o, MS-023p, MS-023q, MS-023r, MS-023s, MS-023t, MS-023u, MS-023v, MS-023w, MS-023x, MS-024a, MS-024e, MS-024h, MS-024l, MS-024n |
+| CANCELLED ⛔ | 0 | — |
+| **Total** | **47** | pastas = [índice](../milestones/index.md) = este quadro |
+
+## Tarefas por MS
+
+| MS | Estado | Tarefas | Abertas |
+|---|---|---|---|
+| [MS-024b](../milestones/backlog/MS-024b-archival-cron-worker.md) | BACKLOG | 16 | 14 |
+| [MS-024c](../milestones/backlog/MS-024c-cred-rotator.md) | BACKLOG | 17 | 17 |
+| [MS-024d](../milestones/backlog/MS-024d-live-sanctions-providers.md) | BACKLOG | 22 | 9 |
+| [MS-024f](../milestones/backlog/MS-024f-bacen-submission-adapters.md) | BACKLOG | 19 | 16 |
+| [MS-024g](../milestones/backlog/MS-024g-siscoaf-cos-submission.md) | BACKLOG | 16 | 13 |
+| [MS-024i](../milestones/backlog/MS-024i-crud-test-suite-completion.md) | BACKLOG | 39 | 34 |
+| [MS-024j](../milestones/backlog/MS-024j-e2e-scenario-completion.md) | BACKLOG | 12 | 12 |
+| [MS-024k](../milestones/backlog/MS-024k-pattern-catalogue-buildout.md) | BACKLOG | 22 | 18 |
+| [MS-024m](../milestones/backlog/MS-024m-production-deployment.md) | BACKLOG | 29 | 29 |
+| [MS-024o](../milestones/backlog/MS-024o-publicador-de-taxa.md) | BACKLOG | 3 | 3 |
+| [MS-024p](../milestones/backlog/MS-024p-cambio-varejo-app.md) | BACKLOG | 17 | 17 |
+| [MS-024q](../milestones/backlog/MS-024q-cambio-interbancario-liquidacao-registro.md) | BACKLOG | 7 | 7 |
+| [MS-024r](../milestones/backlog/MS-024r-superficies-dev-admin-fechadas.md) | BACKLOG | 14 | 14 |
+| [MS-024s](../milestones/backlog/MS-024s-linhas-par-harmonia.md) | BACKLOG | 18 | 18 |
+| [MS-024t](../milestones/backlog/MS-024t-remessa-e-nao-residente.md) | BACKLOG | 6 | 6 |
+| [MS-024u](../milestones/backlog/MS-024u-trade-finance.md) | BACKLOG | 7 | 7 |
+| [MS-023a](../milestones/delivered/MS-023a-foundation-scaffolding.md) | DELIVERED | — | 0 |
+| [MS-023b](../milestones/delivered/MS-023b-refdata-pricing-quote.md) | DELIVERED | — | 0 |
+| [MS-023c](../milestones/delivered/MS-023c-trade-core.md) | DELIVERED | — | 0 |
+| [MS-023d](../milestones/delivered/MS-023d-settlement-cls-non-cls.md) | DELIVERED | — | 0 |
+| [MS-023d2](../milestones/delivered/MS-023d2-cfets-capture-confirmation.md) | DELIVERED | — | 0 |
+| [MS-023e](../milestones/delivered/MS-023e-risk-position-ledger.md) | DELIVERED | — | 0 |
+| [MS-023f](../milestones/delivered/MS-023f-compliance-core-admin.md) | DELIVERED | — | 0 |
+| [MS-023f2](../milestones/delivered/MS-023f2-bacen-integration-suite.md) | DELIVERED | — | 0 |
+| [MS-023g](../milestones/delivered/MS-023g-eda-e2e.md) | DELIVERED | — | 0 |
+| [MS-023h](../milestones/delivered/MS-023h-production.md) | DELIVERED | — | 0 |
+| [MS-023i](../milestones/delivered/MS-023i-allenty-documentation.md) | DELIVERED | — | 0 |
+| [MS-023j](../milestones/delivered/MS-023j-ontology-suite.md) | DELIVERED | — | 0 |
+| [MS-023k](../milestones/delivered/MS-023k-flows-suite.md) | DELIVERED | — | 0 |
+| [MS-023l](../milestones/delivered/MS-023l-erds-suite.md) | DELIVERED | — | 0 |
+| [MS-023m](../milestones/delivered/MS-023m-patterns-app-layer.md) | DELIVERED | — | 0 |
+| [MS-023n](../milestones/delivered/MS-023n-patterns-infra-layer.md) | DELIVERED | — | 0 |
+| [MS-023o](../milestones/delivered/MS-023o-patterns-devsecops-iac.md) | DELIVERED | — | 0 |
+| [MS-023p](../milestones/delivered/MS-023p-api-contracts-suite.md) | DELIVERED | — | 0 |
+| [MS-023q](../milestones/delivered/MS-023q-iam-iso27000-coverage.md) | DELIVERED | — | 0 |
+| [MS-023r](../milestones/delivered/MS-023r-telemetry-otel.md) | DELIVERED | — | 0 |
+| [MS-023s](../milestones/delivered/MS-023s-local-deploy-crud-tests.md) | DELIVERED | — | 0 |
+| [MS-023t](../milestones/delivered/MS-023t-local-quality-gates.md) | DELIVERED | — | 0 |
+| [MS-023u](../milestones/delivered/MS-023u-database-sync-cross-module.md) | DELIVERED | — | 0 |
+| [MS-023v](../milestones/delivered/MS-023v-integration-verification-gap-closure.md) | DELIVERED | — | 0 |
+| [MS-023w](../milestones/delivered/MS-023w-cross-platform-tooling.md) | DELIVERED | — | 0 |
+| [MS-023x](../milestones/delivered/MS-023x-precommit-hard-enforcement.md) | DELIVERED | — | 0 |
+| [MS-024a](../milestones/delivered/MS-024a-lgpd-erasure-worker.md) | DELIVERED | — | 0 |
+| [MS-024e](../milestones/delivered/MS-024e-full-bacen-nature-codes.md) | DELIVERED | — | 0 |
+| [MS-024h](../milestones/delivered/MS-024h-complete-postgres-repos.md) | DELIVERED | — | 0 |
+| [MS-024l](../milestones/delivered/MS-024l-crdb-hub-cross-repo-pr.md) | DELIVERED | — | 0 |
+| [MS-024n](../milestones/delivered/MS-024n-vuln-klauspost-compress.md) | DELIVERED | 3 | 0 |
+
+## Audit Trail
+
+| Date | Author | Change |
+|------|--------|--------|
+| 2026-12-24 | Allenty | v4.23.1: MS, fases e tarefas no padrão do .base/plans (Anexo U do RPLN.050.001.01) |
+
+## Overall Status (retrato de 2026-05-24, legado)
+
+> O quadro medido está em «Milestones por estado», acima. Daqui para baixo, o retrato de 2026-05-24, versão 1.0.0 do dashboard, sem atualização.
+
 
 | Metric | Value |
 |--------|-------|
@@ -76,7 +146,7 @@
 - Cross-platform: 7
 - Other: 14
 
-Ver [`00-governance/open-questions.md`](../00-governance/open-questions.md) para detalhamento.
+Ver `00-governance/open-questions.md` (não existe) para detalhamento.
 
 ## Next Action
 
