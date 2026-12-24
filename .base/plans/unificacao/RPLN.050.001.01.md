@@ -1,4 +1,5 @@
 # Espelho do plano de unificação (ponteiro EXTERNO)
+<!-- base-lint: espelho -->
 
 **Code:** `ledgeros:RPLN.050.001.01` (fonte única; este arquivo não o redefine)
 **Status:** EXTERNO
