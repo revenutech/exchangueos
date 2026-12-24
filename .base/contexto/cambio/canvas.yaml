@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ddd-crew/bounded-context-canvas/7e473463fd6f5ad8cf84c2d894725705518fc977/tools/yaml-version/bounded-context-canvas.schema.json
+#
+# Bounded Context Canvas v5 — contexto Cambio (exchangeos)
+#
+# Formato: Bounded Context Canvas v5 da DDD Crew, versão YAML
+#   https://github.com/ddd-crew/bounded-context-canvas/tree/7e473463fd6f5ad8cf84c2d894725705518fc977/tools/yaml-version
+#   © DDD Crew, licença CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+# Obra derivada do molde da Revenu (allenty `templates/base/contexto/_contexto/canvas.yaml`),
+# sob a mesma licença.
+#
+# Norma: ledgeros ADR-087 D2, D3 e D5 e Anexo C C-03 do RPLN.050.001.01, sem campo extra.
+# relationship: notação do CML, com este contexto à esquerda. Pacotes, ACL, ADRs e
+# fluxos ficam no revenu.yaml da raiz; os termos, no glossario.md ao lado.
+#
+# Medição (2026-12-24, sobre develop 20d998d3; catálogo do ledgeros em develop d735db5ac):
+#   - messages: a única que o código da develop carimba é a xkyc.027.001.01 (snapshot das listas restritivas;
+#     pkg/sanctions/announce.go:38), sem consumidor no catálogo. Sem colaborador, não há
+#     aresta; ver open_questions.
+#   - xfxt.001.001.01 e xpay.012.001.01 declaram o exchangeos emissor, e a xpay.013.001.01, consumidor: nenhum
+#     código da develop as cita. Entram quando o código existir.
+#   - fxtr, admi e camt em pkg/iso20022 são formatos de borda (CLS e CFETS), sem transporte ligado.
+#   - business_decisions: os RRUL ENFORCED e AUDIT de `.base/rules/index.md`; as PROPOSED ficam fora.
+#   - fronteira com o treasuryos: exchangeos ADR-008 (PROPOSED) e ADR-009 (DRAFT), treasuryos ADR-006 (PROPOSED) e
+#     as decisões T-D2, T-D14 e T-D16 do treasuryos `.base/plans/02-integracao-nativa-na-plataforma.md`.
+#
+# Validar:
+#   check-jsonschema --schemafile <allenty>/templates/base/contexto/canvas-v5/revenu-canvas.schema.json canvas.yaml
+
+name: Cambio
+
+purpose: >-
+  Negociar e liquidar câmbio de cliente e interbancário: cotar, registrar a operação, acompanhar a posição em
+  moeda e os limites, liquidar por CLS ou CFETS, classificar a natureza da operação, calcular o IOF e triar as
+  partes contra listas restritivas. O câmbio de mesa e o hedge são decididos pelo TreasuryOS; o lançamento é do
+  LedgerOS.
+
+strategic_classification:
+  # O core da plataforma é razão, conta, pagamento e onboarding/KYC (Anexo C C-04, D-6).
+  domain: supporting
+  business_model:
+    - revenue
+    - compliance
+  evolution: custom built
+
+domain_roles:
+  - execution context
+
+# Quem inicia a comunicação com este contexto.
+inbound_communication:
+  # A imagem padrão só serve a API administrativa HTTP (internal/adminapi/registry.go:12); os
+  # serviços gRPC ficam atrás da build tag grpcgen (cmd/api/grpc_register_default.go:11; ADR-012).
+  - collaborator: Operador de câmbio
+    type: user interaction
+    relationship: null
+    messages: []
+
+# Com quem este contexto inicia a comunicação.
+outbound_communication:
+  # Listas restritivas públicas, lidas pelo sanctions-refresher (ACL-EXC-01 a 04;
+  # cmd/sanctions-refresher/main.go:85).
+  - collaborator: OFAC
+    type: external system
+    relationship: "[D,ACL]<-[U,PL] OFAC"
+    messages: []
+  - collaborator: ONUCSNU
+    type: external system
+    relationship: "[D,ACL]<-[U,PL] ONUCSNU"
+    messages: []
+  - collaborator: UESancoes
+    type: external system
+    relationship: "[D,ACL]<-[U,PL] UESancoes"
+    messages: []
+  - collaborator: COAF
+    type: external system
+    relationship: "[D,ACL]<-[U,PL] COAF"
+    messages: []
+  # Validação do token pelo JWKS dos emissores confiados (internal/auth/jwks.go:46).
+  - collaborator: KeycloakOS
+    type: bounded context
+    relationship: "[D,CF]<-[U,OHS] KeycloakOS"
+    messages: []
+
+ubiquitous_language:
+  - term: Operação de câmbio (FXTrade)
+    definition: >-
+      Contrato de compra e venda de moeda de cliente ou interbancário. Não é o negócio de mesa do TreasuryOS
+      (TreasuryFXDeal, RDIC.283.100.01).
+  - term: Cotação
+    definition: Preço oferecido para um par, com validade curta (ExchangeRateQuote, RDIC.024.103.01).
+  - term: Posição de câmbio
+    definition: >-
+      Comprado, vendido e líquido do banco por moeda. Não é a posição de liquidez do TreasuryOS.
+  - term: Ciclo CLS
+    definition: O dia de liquidação pagamento contra pagamento (PvP) na CLS.
+  - term: Natureza da operação
+    definition: O código do BCB que classifica a finalidade do câmbio.
+  - term: Snapshot das listas restritivas
+    definition: Versão publicada das listas de sanção (SnapshotDeListasRestritivas, RDIC.024.112.01).
+
+business_decisions:
+  - RRUL.024.001.01 # RN_FX_026
+  - RRUL.221.001.01 # RN_FX_001
+  - RRUL.221.002.01 # RN_FX_002
+  - RRUL.223.001.01 # RN_FX_010
+  - RRUL.228.001.01 # RN_FX_028
+  - RRUL.228.002.01 # RN_FX_037
+
+assumptions:
+  - >-
+    É deste contexto: câmbio de cliente e interbancário, da cotação à liquidação (CLS e CFETS); a posição de
+    câmbio; a taxa e a PTAX; a natureza e o IOF; e a triagem das partes contra listas restritivas.
+  - >-
+    Câmbio que NÃO é daqui, é do TreasuryOS: o negócio de mesa com banda e limite por contraparte
+    (RRUL.283.*), a decisão de hedge (T-D16) e o saldo dos nostros. O TreasuryOS decide e o ExchangeOS
+    executa o hedge.
+  - >-
+    NÃO é deste contexto: contabilidade e saldo (LedgerOS, ADR-007); trilho em reais, STR e Pix (PaymentOS,
+    ADR-008); conta e titular (AccountOS); posição cambial da carteira de investimento (InvestOS, modules/fx).
+  - >-
+    O alvo é uma posição de câmbio única aqui, com o negócio de mesa registrado como contrato (T-D2) e a taxa
+    publicada só por este contexto (T-D14). Nada disso está no código: ApplyTradeLeg não tem chamador e não há
+    publicador de taxa.
+  - >-
+    As ADRs do módulo estão PROPOSED ou DRAFT; a fronteira de câmbio se apoia também nas decisões T-D do dono
+    (2026-10-26), registradas no treasuryos.
+  - >-
+    Os 14 bounded contexts da ADR-010 (PROPOSED) são módulos de um contexto só até haver exceção declarada
+    (ADR-087 P1; C-09). amendment e settlement ainda não têm código.
+
+verification_metrics:
+  - Operação de câmbio liquidada sem lançamento no LedgerOS (alvo 0; hoje nenhum lançamento sai do módulo).
+  - Posições de câmbio do banco mantidas fora deste contexto (alvo 0; hoje o negócio de mesa fica no TreasuryOS).
+  - Mensagem emitida pelo código fora do catálogo do msgrepo (`msgrepo drift`, meta 0).
+  - Mudanças que também exigem mudança em outro módulo, contadas por git log.
+
+open_questions:
+  - >-
+    A ADR-010 (PROPOSED) divide o módulo em 14 bounded contexts, e a ADR-087 P1 diz um módulo, um contexto. O
+    arquiteto aceita um só, ou declara exceção?
+  - >-
+    xpay.012.001.01 (emissor) e xpay.013.001.01 (consumidor): o catálogo e o canvas do PaymentOS declaram a
+    aresta, e a develop não tem o código. A exchangeos MS-024q trata da liquidação interbancária.
+  - >-
+    xfxt.001.001.01 (taxa publicada) declara o exchangeos emissor, e nada a emite. A emissão é a exchangeos
+    MS-024o 1.1 (RTSK.024.2001.01). O consumidor treasuryos citado lá não está no catálogo.
+  - A xkyc.027.001.01 é emitida e não tem consumidor declarado. Quem consome o snapshot das listas?
+  - >-
+    A ADR-009 (DRAFT) prevê chamada gRPC ao TreasuryOS para o hedge; a treasuryos MS-039 prevê só eventos, com
+    três jogos de nomes. Qual contrato vale?
+  - >-
+    O fetcher da PTAX (modules/refdata/infrastructure/olinda) e a submissão ao BCB (pkg/bacen/submission) não
+    têm chamador fora de teste: as arestas com o BCB entram quando forem ligadas.
+  - >-
+    O RN_FX_NNN existe em três módulos (exchangeos, treasuryos e investos) com sentidos diferentes. Quem
+    renomeia? Aqui valem os códigos RRUL.
