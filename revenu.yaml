@@ -1,0 +1,84 @@
+# revenu.yaml do exchangeos: domínio e governança do módulo.
+#
+# Norma: ledgeros ADR-087 D2, D4 e D5. Esquema: revenu.yaml/v1, em
+# ledgeros/.base/contexto/revenu-yaml/v1/revenu.schema.json. Validar:
+#   check-jsonschema --schemafile <ledgeros>/.base/contexto/revenu-yaml/v1/revenu.schema.json revenu.yaml
+#
+# Levantado no código da develop, em 2026-12-24.
+#
+# Fora desta versão, com o motivo:
+#   - `agregados`: vazio até a E2.5 (ledgeros MS-081); nenhum canvas de agregado foi aprovado.
+#   - `stubs`: vazio porque não há stub de módulo por omissão; o que falta não está escrito. Os publicadores
+#     noop de CLS e pay-in (internal/container/container.go:269) são o repositório em
+#     memória, e não um colaborador substituído.
+#   - ACL da PTAX (modules/refdata/infrastructure/olinda) e da submissão ao BCB (pkg/bacen/submission): sem
+#     chamador fora de teste, e o GC2 reprova ACL sem chamador.
+#   - ACL do ledgeros, do paymentos e do treasuryos: não há código que fale com eles (dependencias: [] no
+#     modules.yaml).
+#   - `bandeiras`: o inventário das variáveis que mudam proteção não foi feito.
+esquema: revenu.yaml/v1
+modulo: exchangeos
+dono:
+  sessao: ExchangeOS
+
+contextos:
+  # Um módulo, um contexto (ADR-087 P1). A ADR-010 do módulo (PROPOSED) fala em 14 bounded contexts; aqui são
+  # módulos do Câmbio até o arquiteto declarar exceção.
+  - nome: Cambio
+    canvas: .base/contexto/cambio/canvas.yaml
+    # Fora: amendment e settlement (só .gitkeep) e o técnico (cmd, internal/* e pkg/* restantes).
+    pacotes:
+      - modules/trade
+      - modules/quote
+      - modules/position
+      - modules/risk
+      - modules/cls_settlement
+      - modules/payin
+      - modules/netreport
+      - modules/cfets_capture
+      - modules/cfets_confirmation
+      - modules/compliance
+      - modules/refdata
+      - modules/admin
+      - pkg/bacen
+      - pkg/pricing
+      - pkg/sanctions
+    glossario: .base/contexto/cambio/glossario.md
+
+agregados: []
+
+# Listas restritivas públicas: o upstream é regulador ou organismo, e não vai convergir (C-07).
+# Chamador: cmd/sanctions-refresher/main.go:85.
+acl:
+  - id: ACL-EXC-01
+    pacote: pkg/sanctions/ofac
+    upstream: externo:ofac
+    natureza: permanente
+  - id: ACL-EXC-02
+    pacote: pkg/sanctions/un
+    upstream: externo:onu
+    natureza: permanente
+  - id: ACL-EXC-03
+    pacote: pkg/sanctions/eu
+    upstream: externo:uniao-europeia
+    natureza: permanente
+  - id: ACL-EXC-04
+    pacote: pkg/sanctions/coaf
+    upstream: externo:coaf
+    natureza: permanente
+
+stubs: []
+
+# Nenhuma ADR do módulo está ACCEPTED (.base/adrs/index.md); só a da plataforma obriga.
+adrs:
+  - ledgeros:ADR-087
+
+fluxos:
+  - RFLW.024.001.01
+  - RFLW.024.002.01
+  - RFLW.024.010.01
+  - RFLW.024.020.01
+  - RFLW.024.030.01
+  - RFLW.024.040.01
+  - RFLW.024.050.01
+  - RFLW.024.060.01
