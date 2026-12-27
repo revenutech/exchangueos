@@ -8,7 +8,7 @@ area: xfxt
 classe: C
 urn: urn:revenu:msg:xsd:xfxt.001.001.01
 nome: taxa de câmbio publicada
-definicao: 'O exchangeos publicou UMA cotação de câmbio de um par de moedas (tipo PTAX, BALANCETE, POSICAO ou CLIENTE; compra e venda com 8 casas; janela PTAX só na PTAX; fonte; versão que sobe a cada correção do mesmo rate_id). Uma cotação por mensagem, não lista. Substitui como fonte a xtry.009.001.01 e a xtry.010.001.01, que saem a WITHDRAWN quando a treasuryos tirar os MustID (MS-079 1.9). Classe C: a ISO 20022 não tem mensagem de publicação de taxa de câmbio (BJ-031). Nota do emissor: a fonte MANUAL é só contingência, com quem publicou e o motivo no audit do exchangeos, fora do payload.'
+definicao: 'O exchangeos publicou UMA cotação de câmbio de um par de moedas (tipo PTAX, BALANCETE, POSICAO ou CLIENTE; compra e venda com 8 casas; janela PTAX só na PTAX; fonte; versão que sobe a cada correção do mesmo rate_id). Uma cotação por mensagem, não lista. Substitui como fonte a xtry.009.001.01 e a xtry.010.001.01, que saem a WITHDRAWN quando a treasuryos tirar os MustID (RMLS.050.003.01 (MS-079) 1.9). Classe C: a ISO 20022 não tem mensagem de publicação de taxa de câmbio (BJ-031). Nota do emissor: a fonte MANUAL é só contingência, com quem publicou e o motivo no audit do exchangeos, fora do payload.'
 dono: exchangeos
 emissores:
     - exchangeos

@@ -1,4 +1,4 @@
-<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ a5d7294e0532 por allenty tools/contexto/regra_mensagens.py. Não edite à mão (DV 17639). -->
+<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ fd0b83a9d63f por allenty tools/contexto/regra_mensagens.py. Não edite à mão (DV 17639). -->
 # Identificadores de mensagem: o mínimo
 
 > `RRUL.060.027.01` · resumo gerado; o texto inteiro está em `.claude/rules/identificadores-de-mensagem.md` e carrega quando se abre arquivo de mensagem.
