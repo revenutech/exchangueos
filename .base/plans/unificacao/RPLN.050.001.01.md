@@ -3,7 +3,7 @@
 
 **Code:** `ledgeros:RPLN.050.001.01` (fonte única; este arquivo não o redefine)
 **Status:** EXTERNO
-**Fonte:** `ledgeros@ab6c8055a582` (origin/develop)
+**Fonte:** `ledgeros@3a6fd6ccaedc` (origin/develop)
 **Módulo:** `exchangeos`
 **Gerado por:** `allenty:tools/unif-espelho/gera_espelho.py` (Allenty 16415). Não edite à mão; gere de novo.
 
@@ -38,6 +38,5 @@ Ref medida: `origin/develop` @ `7c5dc3eec26f` (ledgeros:MS-084 e ledgeros:MS-102
 - `RMLS.024.024.01`: `.base/plans/milestones/backlog/MS-024s-linhas-par-harmonia.md`
 - `RMLS.024.025.01`: `.base/plans/milestones/backlog/MS-024t-remessa-e-nao-residente.md`
 - `RMLS.024.026.01`: `.base/plans/milestones/backlog/MS-024u-trade-finance.md`
-- `sem RMLS no cabeçalho`: `.base/plans/milestones/registro/ms-078-rc18/2026-11-23-7-5-inventario-bcb-a32a.md`
 
 Estados: ✅ medido e conforme; ☑️ provado sem N2; 🔄 só em ramo local; 🟡 parcial; ⬜ ausente; ⛔ não se aplica.

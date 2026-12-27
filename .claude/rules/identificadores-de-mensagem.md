@@ -16,7 +16,7 @@ paths:
   - "seeds/12_compliance_admin.sql"
 ---
 
-<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ 4255aed6e686 (sha256 db43fb605dbf) por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (Allenty 17367). -->
+<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ 4255aed6e686 (sha256 db43fb605dbf) · corpo a378bd4520a1 por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (Allenty 17367). -->
 # Regra: Identificadores de mensagem não se substituem
 
 > `RRUL.060.027.01` · PROPOSED · dona da norma: LedgerOS. Os caminhos sem repositório são do ledgeros.
