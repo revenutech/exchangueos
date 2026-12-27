@@ -8,13 +8,13 @@
 | | |
 |---|---|
 | **Data** | 2026-10-22 (registro no índice) |
-| **Contexto** | `.claude/rules/identificadores-de-mensagem.md` (incidente ledgeros MS-057 § 13: 52 constantes de evento copiadas entre módulos sem referência ao catálogo) · `go.mod` |
+| **Contexto** | `.claude/rules/identificadores-de-mensagem.md` (incidente ledgeros `RMLS.060.055.01` (MS-057) § 13: 52 constantes de evento copiadas entre módulos sem referência ao catálogo) · `go.mod` |
 | **Supersede** | Nada |
 | **Relacionados** | ADR-060 e ADR-061 do `ledgeros` (`ledgeros/.base/plans/00-governance/decision-records/`) · `ADR-002` (`RADR.024.002.01`) · catálogo `ledgeros/.base/aasc/iso20022/` |
 
 ## Contexto
 
-Um fato de negócio tem uma definição no catálogo da plataforma (`RN_MSG_004`). Quando cada módulo copia as constantes, os gates de cada módulo ficam verdes e o consumidor não recebe nada: é o incidente ledgeros MS-057 § 13, descrito na regra de identificadores.
+Um fato de negócio tem uma definição no catálogo da plataforma (`RN_MSG_004`). Quando cada módulo copia as constantes, os gates de cada módulo ficam verdes e o consumidor não recebe nada: é o incidente ledgeros `RMLS.060.055.01` (MS-057) § 13, descrito na regra de identificadores.
 
 Medido em 2026-12-19:
 
@@ -48,5 +48,5 @@ Medido em 2026-12-19:
 
 | Alternativa | Por que ficou de fora |
 |---|---|
-| Manter cópias locais das constantes | é o defeito do ledgeros MS-057 § 13: duas cópias divergem sem nada acusar |
+| Manter cópias locais das constantes | é o defeito do ledgeros `RMLS.060.055.01` (MS-057) § 13: duas cópias divergem sem nada acusar |
 | Gerar as constantes por módulo a partir do catálogo (`go generate`) | não registrada na época |

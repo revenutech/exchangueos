@@ -35,7 +35,7 @@ Medido em 2026-12-19:
 2. A fronteira de câmbio fica assim:
    - **câmbio de cliente:** do exchangeos;
    - **câmbio de mesa:** do `treasuryos` (`283`);
-   - **contabilidade:** do `ledgeros` (ADR-007);
+   - **contabilidade:** do `ledgeros` (`RADR.024.007.01`, ADR-007);
    - **trilho de pagamento:** do `paymentos`.
 3. Os módulos se falam por contrato: gRPC, eventos do catálogo e CDC. Ninguém reescreve o que é do outro.
 

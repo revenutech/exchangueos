@@ -46,7 +46,7 @@ Depois do cabeçalho, opcional, a tabela `Data · Contexto · Supersede ·
 Relacionados` (é ali que regras, fluxos e MS se citam: «Relacionados» não
 fundamenta). Seções obrigatórias: `## Contexto`, `## Decisão`,
 `## Consequências`, `## Alternativas`. Toda citação de MS leva o módulo
-(`exchangeos MS-024p`, `onboardos MS-163`).
+(`exchangeos MS-024p`, `onboardos-revenu:RMLS.426.008.01` (MS-163)).
 
 ## 2. Status
 
