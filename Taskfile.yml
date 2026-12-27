@@ -129,7 +129,7 @@ tasks:
       - go test -race -count=1 -short ./...
 
   test:integration:
-    desc: Integration tests (need a CRDB; forbidden without an owner exception, DV 2397/4839/9564)
+    desc: Integration tests (need a CRDB; forbidden without an owner exception, Allenty 2397/4839/9564)
     cmds:
       - go test -race -count=1 -tags=integration ./tests/integration/...
 

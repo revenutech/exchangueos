@@ -127,7 +127,7 @@ assumptions:
     Os 14 bounded contexts da ADR-010 (PROPOSED) são módulos de um contexto só até haver exceção declarada
     (ADR-087 P1; C-09). amendment e settlement ainda não têm código.
   - >-
-    O alias RN_FX_NNN é só deste módulo (DV 15348). No treasuryos o prefixo passou a RN_TFX e no investos a
+    O alias RN_FX_NNN é só deste módulo (Allenty 15348). No treasuryos o prefixo passou a RN_TFX e no investos a
     RN_IFX; os códigos RRUL não mudaram.
 
 verification_metrics:
