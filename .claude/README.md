@@ -1,29 +1,29 @@
 # `.claude/` — ExchangeOS Claude Code Configuration
 
 > **Onde o Claude Code procura primeiro** ao trabalhar neste projeto.
-> Reference: [Claude Code docs](https://docs.claude.com/en/docs/claude-code).
+> Reference: [Claude Code docs](https://code.claude.com/docs/en/overview).
 
 ## Estrutura Completa (Best Practices 2026)
 
 ```
 .claude/
 ├── README.md                    # Este arquivo
-├── PERFORMANCE.md               # Parallel batching + context optimization
+├── PERFORMANCE.md               # Delegation criterion + context optimization
 ├── NOTIFICATIONS.md             # Notification routing config
 ├── TELEMETRY.md                 # Usage tracking docs
 ├── .gitignore                   # Exclude cache, telemetry, local
 │
-├── settings.json                # Permissions + model + env + hooks + statusLine (SHARED)
+├── settings.json                # Permissions + model + env + hooks (SHARED)
 ├── settings.local.json          # Personal permissions (GITIGNORED)
 │
-├── agents/                      # 15 SUBAGENTS especializados parallel-ready
-├── skills/                      # 6 SLASH COMMANDS especializados
-├── commands/                    # 9 commands SHORT (status, test, build, lint, etc)
+├── agents/                      # 15 SUBAGENTS especializados
+├── skills/                      # 6 rascunhos de skill (arquivos soltos: nao carregam)
+├── commands/                    # 10 commands SHORT (status, test, build, lint, etc)
 ├── hooks/                       # 12 HOOKS lifecycle completo
-├── rules/                       # 7 RULES path-scoped (glob match)
+├── rules/                       # 11 RULES (8 com `paths:`; 3 carregam sempre)
 ├── output-styles/               # 3 OUTPUT STYLES (writing, code-review, tdd)
 │
-├── scripts/                     # Helper scripts (statusline.sh, etc)
+├── scripts/                     # Helper scripts (generate-delivery-dashboard.sh)
 ├── context/                     # KNOWLEDGE CACHE (glossary, architecture, business rules)
 ├── memory/                      # CROSS-SESSION CONTEXT (sessions log, agent runs, MCP knowledge graph)
 ├── cache/                       # PERFORMANCE CACHE (gitignored, auto-pruned 30d)
@@ -48,24 +48,12 @@
 | `SessionEnd` | `session-end.sh` | Final cleanup + metrics |
 | (manual) | `pre-push.sh` | Type-check + tests antes do push |
 
-## Subagents Parallel Pattern
+## Subagents: criterio de delegacao
 
-Para tarefas cross-cutting, spawn agents **em paralelo**:
-
-```
-/parallel "Implementar PayIn ACK end-to-end"
-
-→ Spawns simultaneamente:
-  - fx-domain (modelagem)
-  - iso20022 (camt.063 marshaling)
-  - database-crdb (migration)
-  - kafka-flink (publish event)
-  - bacen-compliance (validate)
-  - observability-otel (spans)
-  - testing-qa (TDD tests)
-
-→ Consolida → diff coerente
-```
+Subagentes multiplicam custo e tempo. Delegue so trilhas grandes e de fato
+independentes, um subagente por trilha; faca direto o que cabe em poucas
+chamadas; nao use subagente para revisar o proprio trabalho (`CLAUDE.md`,
+`PERFORMANCE.md`, `/parallel`).
 
 15 subagents:
 - Domain: `fx-domain`, `pricing-quant`
@@ -74,15 +62,11 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 - Data: `database-crdb`, `kafka-flink`, `ontology-shacl`
 - Operations: `observability-otel`, `testing-qa`, `devsecops-cicd`, `infra-k8s-terraform`, `cross-platform`
 
-## Slash Commands (15 total)
+## Slash Commands (10)
 
-### Skills (workflows complexos com YAML frontmatter)
-- `/fx-trade-book` — Book trade end-to-end multi-agent
-- `/fx-pricing-test` — Golden tests CIP/NDF/cross-rate
-- `/bacen-compliance-check` — Full BACEN validation
-- `/ontology-validate` — SHACL + OWL 2 DL profile
-- `/integration-audit` — 4-vector × 13-module matrix
-- `/cost-savings-report` — Weekly cost reporting
+### Skills (rascunhos)
+Os 6 arquivos de `skills/` sao arquivos soltos; o Claude Code so carrega
+`skills/<nome>/SKILL.md`, entao nenhum vira slash command. Ver `skills/index.md`.
 
 ### Commands (operacoes basicas)
 - `/status` — Project health check
@@ -91,13 +75,18 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 - `/lint` — All linters
 - `/security-scan` — SAST + SCA + secrets + container + IaC
 - `/agent <name> <prompt>` — Invoke especifico
-- `/parallel <task>` — Spawn multi-agents
+- `/parallel <task>` — Delegar trilhas grandes e independentes
 - `/milestone <list|show|start|complete>`
 - `/audit` — Integration audit completo
+- `/dash` — Delivery dashboard
 
-## Rules Path-Scoped (7 rules — auto-load via glob)
+## Rules (11)
 
-| Glob | Rule | Carrega quando |
+Oito regras têm `paths:` e só carregam quando se abre um arquivo que casa, dentro
+da pasta da sessão. Em worktree fora dela (as tarefas daqui rodam no `/tmp`), leia
+a regra à mão antes de editar. As três sem `paths:` carregam em toda sessão. A coluna abaixo diz a que arquivos cada regra se refere.
+
+| Glob | Rule | Refere-se a |
 |------|------|----------------|
 | `modules/**/domain/**/*.go` | `modules-domain.md` | Edit domain layer |
 | `pkg/pricing/**/*.go` | `pkg-pricing.md` | Edit pricing |
@@ -105,7 +94,11 @@ Para tarefas cross-cutting, spawn agents **em paralelo**:
 | `migrations/*.sql` | `migrations.md` | Edit migration |
 | `.base/ontology/**/*.ttl` | `ontology-ttl.md` | Edit TTL |
 | `.base/flows/**/*.md` | `flows-mermaid.md` | Edit flow |
-| `tests/**/*_test.go` | `tests.md` | Edit test |
+| `**/*_test.go` | `tests.md` | Edit test |
+| arquivos de mensagem (lista no frontmatter) | `identificadores-de-mensagem.md` | Regra da plataforma (gerada; não editar aqui) |
+| (sempre) | `identificadores-de-mensagem-resumo.md` | Resumo da regra acima (gerado) |
+| (sempre) | `fundacoes-antes-de-propor.md` | Fundações a conferir antes de propor ADR ou desenho (gerado) |
+| (sempre) | `padroes-da-plataforma.md` | Padrões da plataforma que valem aqui (gerado) |
 
 ## Output Styles
 
@@ -120,7 +113,6 @@ Em CLAUDE.md raiz:
 @.claude/context/glossary.md
 @.claude/context/architecture-overview.md
 @.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
 ```
 
 Loaded once per session, cached.
@@ -129,18 +121,28 @@ Loaded once per session, cached.
 
 | Field | Value |
 |-------|-------|
-| `model` | `claude-opus-4-7` |
+| `model` | `claude-opus-5-6` (ver «Modelo e effort») |
 | `cleanupPeriodDays` | `30` — auto-prune cache |
 | `includeCoAuthoredBy` | `true` |
 | `enableAllProjectMcpServers` | `true` — auto-load `.mcp.json` |
-| `statusLine` | Custom via `.claude/scripts/statusline.sh` |
 | `env` | Project-wide env vars (EXCHANGEOS_MODULE, LEFTHOOK_QUIET, etc) |
-| `permissions.defaultMode` | `acceptEdits` (smart UX) |
+| `permissions.defaultMode` | `auto` |
 | `permissions.additionalDirectories` | 7 sibling repos (cockroachdb, ledgeros, etc) |
 | `permissions.allow` | 80+ Bash patterns + WebFetch + WebSearch |
 | `permissions.deny` | 20+ destructive patterns (rm -rf, --no-verify, secrets) |
 | `permissions.ask` | 9 patterns requering confirmation (terraform destroy, etc) |
-| `hooks` | 8 hook events configurados (Session*, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SubagentStop, Notification) |
+| `hooks` | 8 hook events configurados (SessionStart, SessionEnd, UserPromptSubmit, PreToolUse, PostToolUse, Stop, SubagentStop, Notification) |
+
+## Modelo e effort
+
+Conferido em 2026-12-22 na [configuração de modelo do Claude Code](https://code.claude.com/docs/en/model-config)
+e no [guia de prompt do Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6).
+
+- **Sessão:** `claude-opus-5-6`, fixado em `settings.json`; pede Claude Code 2.1.354 ou mais novo. O valor fixado vence o `/model` salvo a cada sessão nova, então troque-o aqui quando mudar de modelo.
+- **Subagentes:** os 15 usam o alias `opus`, que hoje resolve para o Opus 5.6. Agente sem `model:` segue `CLAUDE_CODE_SUBAGENT_MODEL`, quando definida, e depois o modelo da sessão.
+- **Effort:** sem `effortLevel` no projeto; vale o padrão do modelo, `medium`. O mesmo nível não significa o mesmo tanto de raciocínio que no Opus 5.5. Para uma tarefa difícil, suba com `/effort high` na sessão; `effort:` no frontmatter de um agente só com ganho medido.
+- **Prompts:** as linhas de prompt do guia são para quem chama a API; o Claude Code não precisa delas, e elas não entram no `CLAUDE.md`.
+- **Fast mode:** com ele ligado, o alias `opus` pode resolver para o Opus 5.5.
 
 ## MCP Servers (.mcp.json)
 

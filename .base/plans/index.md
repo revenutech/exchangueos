@@ -38,34 +38,12 @@ ExchangeOS e o modulo canonico de **Foreign Exchange (FX)** da Revenu Platform �
 - **Milestones active:** [`milestones/active/`](./milestones/active/) — em progresso (max 2)
 - **Milestones delivered:** [`milestones/delivered/`](./milestones/delivered/) — completados
 
-## Pattern Catalog (Master)
+## Padrões
 
-ExchangeOS adiciona **20 catalogos** de patterns ao Allenty (continua a numeracao apos LedgerOS GP-/RP-/AU-/AP-/CP-/KP-/FP-/DS-):
-
-| Catalog | Quantity | Path |
-|---------|----------|------|
-| FX-GP-* (Golang) | 40 | [`01-architecture/patterns/200-fx-golang-patterns.md`](./01-architecture/patterns/200-fx-golang-patterns.md) |
-| FX-DDD-* (Domain-Driven Design) | 35 | [`01-architecture/patterns/201-fx-ddd-patterns.md`](./01-architecture/patterns/201-fx-ddd-patterns.md) |
-| FX-EDA-* (Event-Driven Architecture) | 45 | [`01-architecture/patterns/202-fx-eda-patterns.md`](./01-architecture/patterns/202-fx-eda-patterns.md) |
-| FX-CP-* (CockroachDB) | 50 | [`01-architecture/patterns/205-fx-cockroachdb-patterns.md`](./01-architecture/patterns/205-fx-cockroachdb-patterns.md) |
-| FX-KP-* (Kafka) | 60 | [`01-architecture/patterns/206-fx-kafka-patterns.md`](./01-architecture/patterns/206-fx-kafka-patterns.md) |
-| FX-FP-* (Apache Flink) | 40 | [`01-architecture/patterns/207-fx-flink-patterns.md`](./01-architecture/patterns/207-fx-flink-patterns.md) |
-| FX-DS-* (DevSecOps & CI-CD) | 50 | [`01-architecture/patterns/210-fx-devsecops-cicd-patterns.md`](./01-architecture/patterns/210-fx-devsecops-cicd-patterns.md) |
-| FX-K8S-* (Kubernetes) | 40 | [`01-architecture/patterns/211-fx-kubernetes-patterns.md`](./01-architecture/patterns/211-fx-kubernetes-patterns.md) |
-| FX-IAC-* (Terraform + GCP) | 40 | [`01-architecture/patterns/212-fx-terraform-gcp-patterns.md`](./01-architecture/patterns/212-fx-terraform-gcp-patterns.md) |
-| FX-DOC-* (Docker & Container) | 20 | [`01-architecture/patterns/213-fx-docker-container-patterns.md`](./01-architecture/patterns/213-fx-docker-container-patterns.md) |
-| FX-GRPC-* (gRPC) | 55 | [`01-architecture/patterns/220-fx-grpc-patterns.md`](./01-architecture/patterns/220-fx-grpc-patterns.md) |
-| FX-API-* (REST/OpenAPI/CRUD) | 50 | [`01-architecture/patterns/221-fx-api-rest-patterns.md`](./01-architecture/patterns/221-fx-api-rest-patterns.md) |
-| FX-ASYNC-* (AsyncAPI 3.0) | 45 | [`01-architecture/patterns/222-fx-asyncapi-patterns.md`](./01-architecture/patterns/222-fx-asyncapi-patterns.md) |
-| FX-IAM-* (IAM + RBAC + ISO 27001) | 50 | [`01-architecture/patterns/230-fx-iam-rbac-patterns.md`](./01-architecture/patterns/230-fx-iam-rbac-patterns.md) |
-| FX-OTEL-* (OpenTelemetry Go) | 60 | [`01-architecture/patterns/240-fx-opentelemetry-patterns.md`](./01-architecture/patterns/240-fx-opentelemetry-patterns.md) |
-| FX-TEST-* (Testing strategy) | 40 | [`01-architecture/patterns/250-fx-testing-patterns.md`](./01-architecture/patterns/250-fx-testing-patterns.md) |
-| FX-QA-* (TDD + E2E + Security Local Gates) | 35 | [`01-architecture/patterns/260-fx-qa-tdd-e2e-patterns.md`](./01-architecture/patterns/260-fx-qa-tdd-e2e-patterns.md) |
-| FX-SYNC-* (Database Sync + Cross-Module) | 40 | [`01-architecture/patterns/270-fx-sync-cross-module-patterns.md`](./01-architecture/patterns/270-fx-sync-cross-module-patterns.md) |
-| FX-INT-* (Integration Verification) | 25 | [`01-architecture/patterns/280-fx-integration-verification-patterns.md`](./01-architecture/patterns/280-fx-integration-verification-patterns.md) |
-| FX-XOS-* (Cross-Platform Tooling) | 20 | [`01-architecture/patterns/290-fx-cross-platform-patterns.md`](./01-architecture/patterns/290-fx-cross-platform-patterns.md) |
-| FX-COMMIT-* (Pre-Commit HARD Enforcement) | 25 | [`01-architecture/patterns/300-fx-precommit-enforcement-patterns.md`](./01-architecture/patterns/300-fx-precommit-enforcement-patterns.md) |
-| **TOTAL** | **850 patterns** | [`01-architecture/patterns/index.md`](./01-architecture/patterns/index.md) |
+Os padrões vivem em [`../patterns/index.md`](../patterns/index.md) (`RPTN`): os da plataforma
+que o exchangeos aplica e a triagem do antigo catálogo `FX-*`, cujos 27 padrões escritos foram
+para padrões da plataforma ou para ADRs deste módulo (2026-12-19). Os números antigos
+(«850 patterns», 20 catálogos) eram metas sem texto.
 
 ## Foco em Standards
 

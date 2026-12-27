@@ -1,0 +1,1412 @@
+{
+ "repo": "exchangeos",
+ "dataset": "revenu-core",
+ "dataset_id": "16217efd-f324-58a7-81e1-d6ae8db269ba",
+ "caminhos": [
+  ".base/plans",
+  ".base/flows",
+  ".base/adrs",
+  ".base/rules",
+  ".base/patterns",
+  ".base/contexto-agente"
+ ],
+ "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+ "versao": "—",
+ "sincronizado_em": "2026-12-19T22:44:42-03:00",
+ "pipeline_versao": "ms004-minima-1",
+ "cognee_versao": "1.6.5-local",
+ "documentos": {
+  ".base/adrs/ADR-001-hub-crdb-compartilhado-com-tls.md": {
+   "sha256": "3037801b89ba7c32844b63c82b4e3f5da85108b78bf130756f26c01068a63cf9",
+   "data_id": "16cada6a-eab3-5663-83e9-718943851ff0",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-002-fxtr-unico-na-borda.md": {
+   "sha256": "f0d93fbd0fd0a10901cfcae3cba629406f29eaac2934f0bf72284dca179af910",
+   "data_id": "5d374d4f-54fc-574a-bfa2-33d88efe4ee7",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-003-decimal-para-dinheiro-e-taxa.md": {
+   "sha256": "e9a6df8037cae8525effaab6b17617370852d07189a00c3aeb6fe51f948804d7",
+   "data_id": "6799ea98-7b2a-571c-b38a-d64a3f1299fb",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-004-portas-8084-9084.md": {
+   "sha256": "14bc968d5ed62c3528ab6121659b268369adddcd28ee351d5569edd0b5c8fc72",
+   "data_id": "26bf0601-af00-5558-8fe0-2b1298c8c19d",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-005-lefthook-em-camadas.md": {
+   "sha256": "428d242dd55679d7636f5d42c9a9344928f7679839704176ccbaaa5bdf889ced",
+   "data_id": "26ba08fc-de01-5a1c-a432-d0c0ace8cc2b",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-006-revenu-common-no-lugar-das-copias.md": {
+   "sha256": "db3f497f4b7cbd4924e34d9fa548d2ff6a8b2a9dd83d6901934acd2e8c8c91d0",
+   "data_id": "1d6b26ed-cd4e-561f-8610-a844b9838719",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-007-dual-ledger-ledgeros-autoridade.md": {
+   "sha256": "d59aa826cedffaa09974f5bb87c34b6d1eec3edbe7183f565df4a2cecaec0e03",
+   "data_id": "ab9f991c-6583-5e05-9486-47bdb22e0fa3",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-008-modulo-proprio.md": {
+   "sha256": "8a05ce86773c4962203a2347d5c177fd34e83087cda29e61ed98dfb2a056d39d",
+   "data_id": "b2ca95c1-6e5d-5c7c-ab32-c333f7f03d7c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-009-cambio-de-varejo-como-produto-proprio.md": {
+   "sha256": "ec5807c116a45a67be2b237e1c5c3cef63963a597f512f724c86f95f2f2963e1",
+   "data_id": "16f45595-62cc-56c0-96c3-106b73734fe6",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-010-quatorze-bounded-contexts-ddd.md": {
+   "sha256": "00d37ae1c32c6e0f42857876d1b384a2982a0fafdd7201eef9151f18272075f6",
+   "data_id": "376f6000-8ebd-5b23-9411-18517225d64a",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-011-outbox-transacional.md": {
+   "sha256": "9d7df343471c3940865970d21008d072a5d2ffac58a461e985966db9c596f9fc",
+   "data_id": "75e7541f-e790-51f0-bac1-d9908011e307",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-012-integracoes-opcionais-por-build-tag.md": {
+   "sha256": "b607a7bd7eddcd7799a418ca18a5f41e53ba222f8d4cb1b7f1954b5546f0ce2b",
+   "data_id": "ef2a4e63-2df0-5cf9-9662-becf93f7eaa1",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-013-workload-identity-federation-sem-chave-json.md": {
+   "sha256": "98f1323a7c677d01ff2886cfdef7480752cd47620c4e815e87e2e156f462a778",
+   "data_id": "26637571-ffdf-588a-a143-33e5b52f33ca",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-014-gitops-com-argo-cd.md": {
+   "sha256": "49c698754f7ce7e272a1727b16632853068ac8fcaf8127e5819ac328343bd99e",
+   "data_id": "0201f098-a5c5-564f-bbae-0d1add1dbd37",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/ADR-015-canary-com-argo-rollouts.md": {
+   "sha256": "b1e3fa741ffb7e0c7ddf5c982d815b8424e7f412fe801eff6a0e519668958ac3",
+   "data_id": "504f9438-3caf-5f47-9657-d140c3516296",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/CHANGELOG.md": {
+   "sha256": "f5ff056006863403232964b4d9de917179ca87674e36dbd09adaaa867f119529",
+   "data_id": "602e704d-3a12-5179-8c1d-7c98b89a2b12",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T12:02:51-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/CONVENTIONS.md": {
+   "sha256": "4f0875451a1911776affea8452a8eb92513eb82049b039f3f83ad55d72384a34",
+   "data_id": "a169b3a6-d73e-5c72-b90d-fd017eb47a0c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/_template.md": {
+   "sha256": "00f989a01160a0912ee0c9a70762889dfe9b4a94f25c1da902ee6c520439ec4f",
+   "data_id": "130cf708-259b-504e-aaa4-aafcfecb0429",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T12:02:51-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/changelog.d/2026-12-19-adr-010-a-015-3f07.md": {
+   "sha256": "acaacf528be83988cef94947684efae80ba8f5ea20c6d838781170679d2bfd90",
+   "data_id": "f5248872-d9e9-572e-b4b5-333cb9028f19",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/changelog.d/2026-12-19-catalogo-unico-bfc7.md": {
+   "sha256": "05772646600f1dd5bc92246b3326284b03475a16375839149a8e23fed1cade39",
+   "data_id": "35a1f657-b41f-52ff-9f99-ef96626b9028",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/index.md": {
+   "sha256": "545cf372633bf32f75f43c011787857c941cc3d86b4078dca456202fee6cb8e6",
+   "data_id": "fd5e1487-603e-5971-aa80-3e92b74c2d41",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/CHANGELOG.md": {
+   "sha256": "eb834a4859d40efaac2cb65cd1dc4a7342683c9d046a5f24742d7332634bc218",
+   "data_id": "70eafebb-3e0a-5571-957a-360814923fb9",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/CONVENTIONS.md": {
+   "sha256": "7467f877cdc1b07789615ecbc1ddc7e5a0822e0a5ab4d9170686e970a56726ff",
+   "data_id": "92e09c0b-80b3-5a64-9d2c-8122dea7ac17",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/cfets/RFLW.024.040.01.md": {
+   "sha256": "400f9103f646a0084e833c81b4a9a20b0b6148f44d7e7924730586acd08f2833",
+   "data_id": "ce653c7f-e057-58bc-b9d1-097add8541d8",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/changelog.d/2026-12-19-code-no-cabecalho-2785.md": {
+   "sha256": "65a94fc966e731ac2368fa30a67afb72810bdc3a272a4f9fad44a5a39226b8cf",
+   "data_id": "8cf1fbb7-b302-5414-ac75-69e0ab7af212",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/cls_settlement/RFLW.024.020.01.md": {
+   "sha256": "d50a2a63e42f20eeb355f9dacd2965aa908b90af54aaf1dafbb1de148c9c3aaf",
+   "data_id": "3f0cb145-707e-5e64-a8a9-70112c3c45d6",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/compliance/RFLW.024.030.01.md": {
+   "sha256": "7a376d619fa93f12e32de1759b8c485695e358f0b7200d1e28ba751046902dba",
+   "data_id": "eb6a4f10-0666-5013-b534-4635df06c6a2",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/eod/RFLW.024.050.01.md": {
+   "sha256": "c9b32f2951419a6a52a1c1f4ab7d51e06c4fffbc85248f01cd6ba502617b7925",
+   "data_id": "c32233ff-5c42-50d1-a53e-eebffe244f98",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/index.md": {
+   "sha256": "b0cc9c6654882aa682755c87f08517366ed57b1e2553367e2c09fd357872103c",
+   "data_id": "162f69f8-0f9e-5650-ac28-9d2c17af3d17",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/quote/RFLW.024.010.01.md": {
+   "sha256": "ff645b928a4188d1cf9823074b5d79fbb639a42c8bccf6c980ef5bb471f32753",
+   "data_id": "41b15c3c-8d9b-5514-819c-aa1445daabd2",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/risk/RFLW.024.060.01.md": {
+   "sha256": "c769bdd426a1066ee8d99381b84d0cb9dfd744465700c3a53559800f3e2263ed",
+   "data_id": "fd8c3aa6-e6b6-5721-9d8a-e47043c07d1f",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/trade/RFLW.024.001.01.md": {
+   "sha256": "507418935a7a560e2853c0c6fb0d409dc2f2990a411e28cba678d159f3d9f806",
+   "data_id": "1238cf3c-9a6b-52ca-a60e-a8ebfa273ffc",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/flows/trade/RFLW.024.002.01.md": {
+   "sha256": "a45b6e447c949798716239db352a42b76273a60e7c59a7e3e3ad675b0d62f108",
+   "data_id": "b792662a-e857-5a6f-9fe0-c68181e121a6",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/patterns/_template.md": {
+   "sha256": "d6cdffc993041af778af29a42469254ed3b248be7c6c79b350e761d76c53f9b5",
+   "data_id": "f72ef2a2-5468-54bf-b20d-aada0f10451d",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/patterns/index.md": {
+   "sha256": "0534ac6d2491c92bb67c754f130ef7a91dbf517228f2d4934bf228bec694e0e6",
+   "data_id": "f22d766e-651b-52f8-8824-f5851c7ca266",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/00-governance/index.md": {
+   "sha256": "67aadbd07b1474d3fd6fbae7309e115a6253c60d39ace74f53a5fab4295607bb",
+   "data_id": "30cc47d5-d264-5726-a829-a570a71a1c6a",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/index.md": {
+   "sha256": "71c95e6df1ab879d0880f40a81d7798ea593e115d34b14d05839d6f3b4c6c0f3",
+   "data_id": "20ffaec9-ae8c-5de5-837b-bb0690acb459",
+   "commit": "a6bd467e916f73c7684dd220d18560ffbc962cf0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-10T10:19:18-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/200-fx-golang-patterns.md": {
+   "sha256": "bad6a4c0b474490959f8b6d916bb9e18df860828dad2223498637d9f0834235c",
+   "data_id": "18ef286f-7a10-5ad3-8f4e-732f03a9ee09",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/201-fx-ddd-patterns.md": {
+   "sha256": "73f17e3217da2af95ef75d9daadc1be121bef99418af9c096e724ca1324114f7",
+   "data_id": "8c386d7d-3f4e-57fd-8cc4-3eb95704f906",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/202-fx-eda-patterns.md": {
+   "sha256": "9113925f8b6fc90ad6569d7be2b1bfc45d1c6e64468915ba7165935eb1a4921b",
+   "data_id": "52be1482-3c89-59f0-830c-3478ee86d672",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/205-fx-cockroachdb-patterns.md": {
+   "sha256": "b7bea51cfe36abe6c0631f80c2e5d1598d8b5e08a645841acbe15f2f3acca55e",
+   "data_id": "ae72567b-c18b-56e9-a163-5044c3b9499c",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/206-fx-kafka-patterns.md": {
+   "sha256": "f8daad6554765bbd49d66c519054f7a2112c98284dc51c01071ef99885c52a37",
+   "data_id": "caeeab25-61e1-5d43-927a-a30eb67d400c",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/210-fx-devsecops-cicd-patterns.md": {
+   "sha256": "dbdc96963694dd85bb378d55303dd9a546c9f7406b699850cb743d052abaa97a",
+   "data_id": "5b64f076-d0b6-5960-aee8-150097d1a263",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/README.md": {
+   "sha256": "28084a19f03a607187d69d30b893e0af035c969df96074dadfacdc05d4ed9f7b",
+   "data_id": "7157cccd-20d8-5653-817d-bef5ecd08f50",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/01-architecture/patterns/TEMPLATE.md": {
+   "sha256": "524b46ba1ef691366c67ed62ee5e14356bbc10cbec5f63cdd9a345a33f7d7214",
+   "data_id": "9322ed43-fb48-5414-b58c-19c5d60fc6fb",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/02-core-domain/index.md": {
+   "sha256": "0084681244015f8d63a307ffe9ceb97c6968b35e87ae948331e303adce030ab8",
+   "data_id": "24c98ffd-6158-5894-9de7-7088d1e02b78",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/03-ontology/index.md": {
+   "sha256": "364b17058a35b9db05f364639f36064a3a43ada6b02326d9733928b0c0f1f465",
+   "data_id": "cb3cba7d-4b8e-5317-b28d-1285c0f0cdd1",
+   "commit": "dafbd2726d2f0d22eab22197839343904432bf4f",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-12-12T04:10:16-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/04-dsl-compiler/index.md": {
+   "sha256": "6db362e379b20035d71ee7a6606d98ece755dae3bc4495c34c4ac5e61fd007e9",
+   "data_id": "b7b91803-93ca-5a7a-a91b-26856fcd3b29",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/05-integrations/index.md": {
+   "sha256": "a5ded07691ca8d50cdcc010d6a87c4400301219c6f8d64e66d74d9469d5e4262",
+   "data_id": "882ced4c-9148-5e0a-a603-779f0764bfe2",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/06-infrastructure/index.md": {
+   "sha256": "7326cfc834f373ad620ef21c9d7971824c9451e8ff43021053e54eaaac3f06ef",
+   "data_id": "4627c07b-ec7b-5b91-af5c-be202452d0a3",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/07-cicd/index.md": {
+   "sha256": "00eeb078958b05f1884e2ad6f261c92382d250109024eac62d9dd1705d3b476d",
+   "data_id": "5557d337-a9ca-5c4c-80a9-429b3fc34abd",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/08-security/index.md": {
+   "sha256": "91b7f5fe9758c76524a342639c851bd91d4c571c9fdce2d187e3b8eddec8ef63",
+   "data_id": "66af35c9-16b1-5488-a2a0-1954fa5465ac",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/09-compliance/index.md": {
+   "sha256": "c28631cc95c8603121008d398747c4392f28d15a287b4d2188290b2594ad6e6b",
+   "data_id": "ef8c883d-f3a0-5fc2-9db8-c425b84a3d25",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/10-quality/index.md": {
+   "sha256": "03c0fab4ae8e1900ec44907e44d0d183277a11f0b8e2cb91d06bb715e41168b9",
+   "data_id": "5061508a-4182-5fb2-af7c-d1606baf7e8f",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/11-sdd/index.md": {
+   "sha256": "52547ca8ad3dfb268efaabc950072455db66dd4d30efa1dbccee6f75a9ecacb1",
+   "data_id": "1b8ee71a-167a-5810-9cde-3505d914edbc",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/CHANGELOG.md": {
+   "sha256": "d2b32164e890c9cf39e6710c8540a6b59a61a5a076d398b7876d9592327d191a",
+   "data_id": "e9143beb-70b1-55b1-99ee-7b6d7beafe43",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/README.md": {
+   "sha256": "6041b73d95e2f931578d521e384428591b02b3387f145d511c498d65d9031dff",
+   "data_id": "33f192e2-8c9b-5378-969e-27983a0d982c",
+   "commit": "dafbd2726d2f0d22eab22197839343904432bf4f",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-12-12T04:10:16-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/index.md": {
+   "sha256": "c0e2fcd4b130c7e80a3b74fdf296fff151e9457a42caf27078725f3969f0c057",
+   "data_id": "3565fdcf-e53a-5b67-b794-d84f41b0c455",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/integracao-mobile/README.md": {
+   "sha256": "9c7b9986390cc0b6a311fd5f2f3022fe536dd14bd2c7a82acabdee07606e2244",
+   "data_id": "04bbc0a1-0565-5476-a5b7-e7b0a2a36384",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024b-archival-cron-worker.md": {
+   "sha256": "16088042d84748958619fcf827872f131aa81d4c56fefeb399aafc69f8e7d339",
+   "data_id": "d411c085-1cc9-55ce-9fe0-c049044245b6",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024c-cred-rotator.md": {
+   "sha256": "4842cea0961f5385685ea4592d835cd7fbee36994ff45f52f58a7fb1c2886f5d",
+   "data_id": "92d0af2b-52f5-5edb-a6cf-acb921d01535",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024d-live-sanctions-providers.md": {
+   "sha256": "b9cbdb4f32309f582aef5963bc8d8174fd07b9fd2ae074da2991a77782f19eb7",
+   "data_id": "abe7d111-24c5-5b3a-b305-83006327781c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024f-bacen-submission-adapters.md": {
+   "sha256": "9571dc33baf509e5ed35a408f0f0f260a3c6c147d6f1c0e90a1a7adcf37be3f0",
+   "data_id": "d04cfc11-5c39-5fd6-9bdd-438b2c800acc",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024g-siscoaf-cos-submission.md": {
+   "sha256": "60d7bf570cb4ec4d9b3d5db3f03816eb964e3557f6b5f4f8c584dc3cf7e7ab93",
+   "data_id": "b9e07235-fee8-567b-99d6-972afb34efac",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024i-crud-test-suite-completion.md": {
+   "sha256": "a5a69a4486dd3074f89ea906b5f2f2ca12228de002b6aee08a940e5001404f6e",
+   "data_id": "50d447a6-91aa-5a7e-99ce-c132a7fb006c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024j-e2e-scenario-completion.md": {
+   "sha256": "26a30b35dcd89a255cf7da8e26978b0c614857d952f254e5870318246381ecab",
+   "data_id": "a51eae08-92e9-5bbc-9624-9831472bb3c6",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024k-pattern-catalogue-buildout.md": {
+   "sha256": "dcdd3953b010c7b7473d273d5eb86f9de0a2d401d14e0b01db9fb53f9cee05d4",
+   "data_id": "d5cfc8cd-71cb-5cf6-9d6f-8d58fe4c74d0",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024m-production-deployment.md": {
+   "sha256": "2f7875a0f1d091446a553103881c6053af9c8029d4ffb6cf2e8f360d4c98a879",
+   "data_id": "189c4870-4305-5658-a05b-adb53f53648e",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024o-publicador-de-taxa.md": {
+   "sha256": "0a14c2182c8d2b20ce4c3fa4a74750b15dfd2b59b36be33c0f70be2cb7ae3b12",
+   "data_id": "4313d540-157a-5415-955e-477f14dfd6dd",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024p-cambio-varejo-app.md": {
+   "sha256": "fc783013b9722e13afd7309189d2bb84c039ceb640c9a3ca3bd2dbbf2ecd9f79",
+   "data_id": "db468f74-97fa-514f-901f-769024fe4da0",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024q-cambio-interbancario-liquidacao-registro.md": {
+   "sha256": "4485fda30df997896e6d1c808f253004d6a1705f5e86df160c12f4a6d2524d8d",
+   "data_id": "98d46886-cbe6-5949-a9a3-6a5896853bcc",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024r-superficies-dev-admin-fechadas.md": {
+   "sha256": "5a9441d78ad9249d9415f6a0b3b0bd6953424b3f94e72707050522a11afc1465",
+   "data_id": "179ebe76-c32b-5a93-8ccc-a7ef3c36638c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024s-linhas-par-harmonia.md": {
+   "sha256": "dee77baeb4fba53773e5860ade66659f9711f75d1ba9ba4e9f1ac30eae857b6d",
+   "data_id": "6a428e29-1fdb-5757-8d55-437020a7417c",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024t-remessa-e-nao-residente.md": {
+   "sha256": "80dfaf69bfc43bd308c94a062bc72cbca81f835ccc7b45d499a22794b77fe138",
+   "data_id": "d967a0b2-8b8c-5ad9-9c18-2fc31be248c3",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/backlog/MS-024u-trade-finance.md": {
+   "sha256": "d884b522bc00b4a5bc42cec6d8efe7032ab87d29bdb4e26e6522bb7544a5580a",
+   "data_id": "f8876321-2d35-55c0-b2fe-ad4259ef8bc2",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023a-foundation-scaffolding.md": {
+   "sha256": "056558cfad49351c2a08e1413ead46ac44f0ce205a0e62be0fd51bb6be812e20",
+   "data_id": "044031eb-c0e4-54a3-adf5-22fc7870adaa",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023b-refdata-pricing-quote.md": {
+   "sha256": "ef31df828c5ccf7bc31a65398795373867bcb4c272409ad69c42672a8fdcf38e",
+   "data_id": "772d7ecd-af82-5a7c-a81c-d8b03f6d7a87",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023c-trade-core.md": {
+   "sha256": "ed01d1c9725e12c896ace3ec6289976a0222d6a4b84d9e67833a02b2c43f9c11",
+   "data_id": "e2d92277-427e-5d1b-9576-88f0a4e3a2eb",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023d-settlement-cls-non-cls.md": {
+   "sha256": "9b6368d94a644107e365dc6f50667ee0fbc4d6448b10e4a9033ebe584f3aa91c",
+   "data_id": "f7eec18c-8317-5435-ad0f-4521d9f0b7c5",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023d2-cfets-capture-confirmation.md": {
+   "sha256": "e06a542f88c67d1ee1b218d9fc2f5d3251a56a6e0311a340573e98e9e6ae620e",
+   "data_id": "7fbbc57c-801f-5e5b-bde5-66a17a58c8b3",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023e-risk-position-ledger.md": {
+   "sha256": "2cb944e1dededc7d66dd2a636b58a6ffd7f3e33360be810fe811a3e4f83182bf",
+   "data_id": "8b7962d9-7dc6-5cf1-8377-63791c37fee9",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023f-compliance-core-admin.md": {
+   "sha256": "b1e2b77763239ab378ecee73d54e66b4520621db3a0f0a9c2d1e50c4356a069e",
+   "data_id": "cb2d12b4-bf42-568a-b0e7-96d87a030123",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023f2-bacen-integration-suite.md": {
+   "sha256": "e1b2dcb3bb66ba3efee8967b6aa63581337c36b1dc5f37951821f33dc7ffa96a",
+   "data_id": "315982e6-b72e-5653-b023-0e66425d46bb",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023g-eda-e2e.md": {
+   "sha256": "170c15374a39c54169def2e2ce3b92a2b1e227358cb150bf49d2918af85971c5",
+   "data_id": "cb556b87-840a-5eef-b8d1-8bc259b73ed7",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023h-production.md": {
+   "sha256": "2085da8e6d9d0c371ef2b1df508a62a65743864122c4ab93818fafa231c50299",
+   "data_id": "1e7c5d34-fb04-5c36-b644-b333e7a98e6a",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023i-allenty-documentation.md": {
+   "sha256": "2e087cb94bc178d5dacbd713a6b8b39aa2d92f225b41afdaf97e70723cf42939",
+   "data_id": "4f16455a-57f6-5532-90ca-443f6efa5de3",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023j-ontology-suite.md": {
+   "sha256": "6d8a9c8a849ac8af17da127d58be3817d4de31c3028d83a3c3cbc81a9807a930",
+   "data_id": "3ad7ea58-8d88-5b6f-8d7d-5b175e91daf2",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023k-flows-suite.md": {
+   "sha256": "8ab5dda5e758d23ff3e30f65770e9aef419992d383a79680101ed44a1838d573",
+   "data_id": "e3fe5432-069d-5265-b017-0288622814c6",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023l-erds-suite.md": {
+   "sha256": "953db932a933ea2733a325c89c797e28a44d270f4ae1bbaa4b4a0281c9e03af1",
+   "data_id": "608eed67-27ab-540a-b215-36175d6a5586",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023m-patterns-app-layer.md": {
+   "sha256": "32e5c1ef9f6728c249f66d95c0975a7660011763c1690d7b23e44a33b5e48d6e",
+   "data_id": "2cae4537-53e1-5735-a9f6-6cd3ca70fd0e",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023n-patterns-infra-layer.md": {
+   "sha256": "dc4746ad89ce7c5cc508abf196a830a5a8a3c003ddd0b3199aafeb897b11bcd8",
+   "data_id": "755b2a3c-a484-5b76-b1cb-ed7a1dbd1983",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023o-patterns-devsecops-iac.md": {
+   "sha256": "aa3bc4fae770d6de9513462edeecfdf5c8b446810062d1bd32fda5c3381a9602",
+   "data_id": "fc279c8a-5d62-5d7d-8c67-acc1671b0b85",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023p-api-contracts-suite.md": {
+   "sha256": "4f5ecf3501e30280b54e923c7896fe2a5deb060c439d4d01ddc1655df06d4e83",
+   "data_id": "03529ce9-2cdc-50ed-90b3-b4262b0ae9f2",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023q-iam-iso27000-coverage.md": {
+   "sha256": "0a75222aca9142df9af42c7f73ffe61bf12c6d65f120de0e68f6c5ad282f8a86",
+   "data_id": "c47dc15c-d4da-526a-a414-9b1bfdc469fe",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023r-telemetry-otel.md": {
+   "sha256": "4baa4443718a354ab76e3a8b7559bfbddbfd2e96b71f660c405d5570b24b7b79",
+   "data_id": "4e43f6b8-27ce-5b94-8fa6-5e466e86dab6",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023s-local-deploy-crud-tests.md": {
+   "sha256": "8a6ddfbd4710f08025aa52ec6e9622900b4c51d7b2f4f767e0faa476603f9bfd",
+   "data_id": "54f3e80c-31d3-5a79-b9a2-3310e375944d",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023t-local-quality-gates.md": {
+   "sha256": "b341793118f334746e40033cf0d17f3aecb4a15b8377e021a10ccea85c2d143c",
+   "data_id": "86835731-7dda-5e07-9c82-3aa46ddac55b",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023u-database-sync-cross-module.md": {
+   "sha256": "e4580e27d8a8870802db651c64af59b24f29ac2d149828b0f0620635f51e0027",
+   "data_id": "3bb4ba14-725d-5969-89f4-337df40e3dfb",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023v-integration-verification-gap-closure.md": {
+   "sha256": "959dfae00f49df5c34cfd5770065661fa7a85e620aa1762333c121eb7000d9f7",
+   "data_id": "f8913279-b0af-5772-98a7-e33f4613f28e",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023w-cross-platform-tooling.md": {
+   "sha256": "f4a11d32904e467bb933e6e60e1ba4fc412fd2815e86366e6da4e060902e5a27",
+   "data_id": "b6031c90-6d7b-5c0a-891d-2311a8ad6690",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-023x-precommit-hard-enforcement.md": {
+   "sha256": "7b7451bb9d1792c157ba4eb5b4b26199cdb103ad92e940d019db1450b6d99ce1",
+   "data_id": "89d94c6d-5491-5d98-bb21-b204ff5a8431",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-024a-lgpd-erasure-worker.md": {
+   "sha256": "c9e79c8eb1f2742bfda9d34449476ada81de031df2662b7527081df2bc77b01f",
+   "data_id": "c59dca68-8470-5ca6-b0ab-1f8851bf775c",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-024e-full-bacen-nature-codes.md": {
+   "sha256": "863777b2ac5e83ca61d5252ea3d3c212592aa2946a788a3897e054a7e039cd39",
+   "data_id": "0210b0f4-9429-5171-b26e-557d41e989c0",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-024h-complete-postgres-repos.md": {
+   "sha256": "cb30291f9a6aafb62bf6a55af5c6b40bf497c0f1f1ba69a92f58ce10e1a92a15",
+   "data_id": "46e50108-9f8a-5dd0-87bf-5057ad2aee9d",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-024l-crdb-hub-cross-repo-pr.md": {
+   "sha256": "1ca30121af1c6714167f0b88ebd459ff696e8e3c8037060deecdf69156131aaa",
+   "data_id": "2a632636-aad8-5a3e-8350-e33dbaf514ea",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/delivered/MS-024n-vuln-klauspost-compress.md": {
+   "sha256": "1112f0d4ba86db04be1b13d1fd98d1a0fb19a2a19f8046469df05c123f2df218",
+   "data_id": "50fc2a75-5d2d-5aa5-ab22-2f0366ad0bab",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/index.md": {
+   "sha256": "9ce8e56a9deb135bf3de7ba75f3611d01e95bccf03745fa5f8a8f8491dc7edab",
+   "data_id": "61187d74-e8e0-52d2-bd23-344e853f1315",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/README.md": {
+   "sha256": "cfc5e87f71f628568939d2412ace735c2557452e2bc0736b5efb03bcd6465f66",
+   "data_id": "e958cd15-5f0a-5577-99a8-b4e98ed6ef70",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024b/2026-11-10-archive-tables-e09d.md": {
+   "sha256": "a06c3555ff5d4cea6bbc1cffed02f40a9ad0b7bdcba64425a370189ca95747b2",
+   "data_id": "e05f16bf-482f-548a-8c18-08f4b5776507",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024b/2026-11-10-policy-loader-c6b3.md": {
+   "sha256": "25c3ef9ec6d9b093260d933b99e0efc18099d57c99c498865c1d6da551c276f2",
+   "data_id": "283a614d-f616-53f6-8a20-bc7497c5f76e",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024b/plano-original-shape-1.1.0.md": {
+   "sha256": "4f70e4c1967825c249365b960093577f46a5924f6dc90ba195f406c2a597cb07",
+   "data_id": "ed6da48c-c36b-577e-9f20-3691df7cc304",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024c/plano-original-shape-1.1.0.md": {
+   "sha256": "f10eafcad00af92c169342f2235b838bcb7697f3d6d60b524acc1cbbff7e5375",
+   "data_id": "9a670ca0-f396-5d7b-85ce-e82b0f0dbe20",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-10-sanctions-provider-61f0.md": {
+   "sha256": "eda0aa86ff333ba24d6aa5e38c91492864fb7adb0866eb859d48306b13f27dfa",
+   "data_id": "8d91e558-0ad9-579c-89eb-452a6cb6caed",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-audit-hits-3c9d.md": {
+   "sha256": "8c1c7244b91e7540ab1bfcf728f23d5e64b181a6e6ae7fbbd4871b6fb13f9ded",
+   "data_id": "f297123c-05c6-5e35-9f0c-50c2a6e1ead4",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-cache-a3f1.md": {
+   "sha256": "65d73eac7e25ed60ce10a54c9a78a174c4a653c1f3336bd8f0e6a014bdd95d2c",
+   "data_id": "85ab50e4-26a2-5150-ba4f-79948ddbcef6",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-coaf-f126.md": {
+   "sha256": "39b7a512439bbf7f6e290a47e5e2dfc8900dc99027a132fc17d2cb039ca30975",
+   "data_id": "ba2bf034-40dc-5531-ab1c-d3555f9423fd",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-eu-e9a0.md": {
+   "sha256": "0683e3373215f2073404925fcfd66c8c438847fdfa176a45fbb1b07c6187eead",
+   "data_id": "66a12c6a-29a0-514d-b59b-d5b2b5b585e5",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-fallback-2b8c.md": {
+   "sha256": "373d7cc471f9844815dd2d656958c02388814aed0aad6d233453308897997a30",
+   "data_id": "fcfcf836-78c3-5d7b-a942-46c4308d51b0",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-frescor-1a7b.md": {
+   "sha256": "2e8a5b4832cbd7b9af4a5d093d41ab69c15f50c4b38cf161a4b21c1103e1df4c",
+   "data_id": "9af1f8b4-fb12-5454-8d75-7e5097b7b29d",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-gostring-5ebf.md": {
+   "sha256": "e04db1b5552ff89999e581dc10ccb22d5fb9247c05293da9ee46c96cbe6548fb",
+   "data_id": "36aad7ae-7273-51d1-92ab-c436b3247d50",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-ofac-b7c2.md": {
+   "sha256": "a99e6a73e516bb5950ccbae22410e9661305dced6594b32079416eb8412773b5",
+   "data_id": "9006f828-c610-5bc9-9d17-b9eb5cbdc9db",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-refresher-0c5d.md": {
+   "sha256": "20002ad88617b1fef2d47b8f0244b65b968aceaf910a19a8d09e75d697d986e7",
+   "data_id": "fe3888e4-2857-513e-a01f-ef57f20546d5",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-screen-providers-4dae.md": {
+   "sha256": "ca0e1bf248efda722c379d8d6a13046b5b68f8bbd50c41503fa371b758966cac",
+   "data_id": "b0db6063-0598-5ceb-b70c-39b96a390648",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-12-un-d4e8.md": {
+   "sha256": "d5f32dcc43eff52c98eaaf86284bb686bae67e7d6237fdede0853e6cffc181cc",
+   "data_id": "64e01a5a-e11c-56e6-af8c-dac7e463e3a7",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-audit-hits-provada-b2f7.md": {
+   "sha256": "b48a304b28e1b5dbbe62ec62c0ea9b8dd75be850a54222c2e8f90dc1532de8ad",
+   "data_id": "11433f27-c810-53a0-8566-1cac716f32ce",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-cache-provada-f79c.md": {
+   "sha256": "0dfac86be699bd6b73de85cd25c693129ab1f20281f1af16b405e6c0943fe8ea",
+   "data_id": "d9d6cbb4-5e1d-50b2-a45b-1ef715391f90",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-coaf-provada-113b.md": {
+   "sha256": "9050181ea33e570274ef9cf74ee79091ab5ccda6a64a860ed76036ac7dd90721",
+   "data_id": "95b66e61-43e7-5ee8-9d70-cd9029b36c69",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-eu-provada-4285.md": {
+   "sha256": "ada12ab795cee20528fdb131b5cf61054ae7f53031faf7e5b855f69c60a35459",
+   "data_id": "6c14a583-8565-533a-8f68-6de3212172f2",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-fallback-provada-24f3.md": {
+   "sha256": "a098773a680d59f4818fe7983713999f6c2613e56b2ec34e315fd315ecb405d4",
+   "data_id": "0c885ee3-4660-5848-b026-4795e21976c6",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-frescor-provada-485e.md": {
+   "sha256": "6726b837e254c4e4d603fc5bf52207111b55e40c2ed21ddc96ff500604fa1d24",
+   "data_id": "586a3b64-6920-51f8-b75b-acfa4363b4df",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-gostring-provada-8850.md": {
+   "sha256": "c33ba682894f4cd1a237fc7bb16e68fc31470eed07dd9a1096c6da709e4da4c4",
+   "data_id": "93f076e3-4713-59f6-a3a7-11ef9158020e",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-lint-ratchet-provada-70cb.md": {
+   "sha256": "7280f493ff43b06711668f4eb6835a5c6f733b644f0a3e475352894306acd028",
+   "data_id": "d7618ae7-cf3f-5f8c-b9e7-e82e2957e7cc",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-perf-gate-provada-288d.md": {
+   "sha256": "9a2648075007a27c6881a1494f0acbb494e53625615cc46d02e4443b8a55d5c9",
+   "data_id": "28bc6c27-0d2d-51dc-9b95-ebb402533515",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-refresher-provada-8246.md": {
+   "sha256": "b58bd84ea4204eb9e0e376bede1f7f00eeb8888ad3ba69d8e9d33ea9cb022b98",
+   "data_id": "63328cb8-9ba5-5f42-8184-5be0206da5a3",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-21-screen-providers-provada-ca20.md": {
+   "sha256": "2844f36bf17f3fdb99fd3ea8f8ebcc97aec9e850be50028ed7fb3d8c71f70d24",
+   "data_id": "1f6d5d74-6938-54c2-b8cf-493053d16b65",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/2026-11-22-load100k-provada-5b19.md": {
+   "sha256": "71db9af8aff47a8216b10a41223385377811b5fdb0257a05043a00eafd07444c",
+   "data_id": "f595f565-2a5f-564e-b452-41d193211da8",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024d/plano-original-shape-1.1.0.md": {
+   "sha256": "e0d3cf98948ad086dbe4628855582d4679a628a98300b66203fe107bc10e6fa5",
+   "data_id": "b8e6e9d1-d8b9-51a5-b4e5-dc0fb1de06dd",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024f/2026-11-10-bacen-mock-d2e6.md": {
+   "sha256": "a88a9ff50ec09ef3264366d10f7ede877cab2eae51070be1bb022fea0c776e7a",
+   "data_id": "dbbdeff6-8f71-5846-abe7-4d08fa5f5449",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024f/2026-11-10-marshal-7b2a.md": {
+   "sha256": "7d62fd473027d87160bd8d645316de6f03f59277eba145e71e6b1f55500e9d5f",
+   "data_id": "5b3fdf78-2476-50e8-a5e3-070c96867223",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024f/2026-11-10-submitter-9c1d.md": {
+   "sha256": "d6096143aecea27b00e94b21f7edecc57bee6a8c77d5be3b876a28117e38bafe",
+   "data_id": "bea2b2c5-7432-55bb-8496-b258ba6ade01",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024f/plano-original-shape-1.1.0.md": {
+   "sha256": "b266ff8418a826588767de967a3d9241ea2b627db78855f25ba6d072ef0a3780",
+   "data_id": "d2a9473e-e86f-5312-b3f9-69d6f2b0ba19",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024g/2026-11-10-cos-case-4c1e.md": {
+   "sha256": "ecc5d6a8030aed81d8b74e81cf8f9e650f44da47f1a2df9b1e75e32f4a73c861",
+   "data_id": "755bfb95-6aba-5915-99ea-20ccea6a26be",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024g/2026-11-10-cos-cases-a35f.md": {
+   "sha256": "52f584453e804ecf25a6900701ac8b304aafc730af998151b3ec25c13dd9ebae",
+   "data_id": "f739e2c1-d92c-5552-ac66-8c242b21d225",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024g/2026-11-10-screening-fk-5d80.md": {
+   "sha256": "b926b1ac2614107130cdd996d8b89ad0fe383df4fb27185cd28b300b438afbdb",
+   "data_id": "bb4184f0-1513-575d-8b10-bbc1e79dec87",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024g/plano-original-shape-1.1.0.md": {
+   "sha256": "2c177f506fcd2482a511b3404a1e69299191e06ba3b14c8e7e9ae6bee4007a99",
+   "data_id": "7ae46460-13c0-5fdb-ae8e-766aff569f60",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024i/2026-11-10-escopo-conf-5e1a.md": {
+   "sha256": "25c2ab1eef5d7445cdcf884bcdc40ce8bad44229f779070b1f16d48d86a41ae6",
+   "data_id": "b7217fc2-f704-5dd0-ad28-01b6c3fd4a12",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024i/2026-11-10-xnet-0-62-0-a7c3.md": {
+   "sha256": "722fb302d1277b551c8ee9e5ac62f0bb426a3e14b6f1e4d34107dc3e1c62f868",
+   "data_id": "ab31aefa-f849-561c-84de-962f9dc00332",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024i/2026-11-21-golangci-n1-provada-1e26.md": {
+   "sha256": "db1cb04dfbd9f3c2489164c59f9bbfc1aaec7f0726904e4e3f85fb42d8668238",
+   "data_id": "3142c203-0e65-5afe-a0ed-54600a40fc9f",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024i/2026-11-21-passos-nivel-provada-c15f.md": {
+   "sha256": "cbe886af70b545cc1e9d86b8b01fee8668c27f85b82f76dcfd5e0b1fa709b4ae",
+   "data_id": "1add7912-11c9-5920-9e21-ec694db062d9",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024i/plano-original-shape-1.1.0.md": {
+   "sha256": "ed300d045beb656533a6a78cf633128922223a4082064aae9fe74f75e41f4783",
+   "data_id": "c72bd2de-d574-52c9-967f-7a8b5977fa70",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024j/plano-original-shape-1.1.0.md": {
+   "sha256": "586fd6b8b6dac32afc6dab0aeae614c117aaebf9ea59b6c49ae07a8a2c850e1d",
+   "data_id": "f54fcc1f-4a5e-5b12-9e7e-479475c585ba",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/2026-11-08-patterns-index-sintaxe.md": {
+   "sha256": "4d4371abc9c66d1adb111896712499d9ca3d2a97334892a66e4a94b7dbda2b4a",
+   "data_id": "368e721e-8286-5b58-a470-7211324ae009",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/2026-11-08-review-27-arquivos-cherry-pick.md": {
+   "sha256": "a7571699f537d55e9f5aab95b37c5058e6be0a31c7028890a51527d086edb9ff",
+   "data_id": "835af731-f883-52e6-87b3-af6a600b4516",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/2026-11-08-template-patterns-1b52.md": {
+   "sha256": "e2869275d979df20cf025270560953054b30db18ceea91fdc72b30130d09770f",
+   "data_id": "866f9f76-084a-518f-9e2b-a109d3162c64",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/2026-11-10-lint-patterns-3b94.md": {
+   "sha256": "ccf7c5969cd2c9b0b83a63712d20483048bbc118b574b642650968038fc51b0f",
+   "data_id": "6a2c2be2-f6ea-5799-9e10-2786e2f47b90",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/README.md": {
+   "sha256": "d0772d5810d3d2cbda9155844329f599f96ecaa4b828ed927c2cbff2a47c234f",
+   "data_id": "c3fc5b9b-b7df-58e0-9f8b-3cfde6549456",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024k/plano-original-shape-1.1.0.md": {
+   "sha256": "7263c4802a989b12b196aef7344d039cdf9673641ccc78143690e7428d83aac3",
+   "data_id": "17ed162f-ac7b-571f-ba70-028292d51835",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024m/plano-original-shape-1.1.0.md": {
+   "sha256": "fd51a6ce58fe67b672338f9d5bb0a3ca99fd4a483d49ed67e539218d1c2c17b8",
+   "data_id": "0bf648b1-25a2-5315-9bf0-7b32a1607025",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-024n/README.md": {
+   "sha256": "c45f93e23803cbee44d3c2ee836c1679b3987bfebccfb994c60aed62bea61b9e",
+   "data_id": "0e38bca3-0c97-533f-8e03-21eacb31babc",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/milestones/registro/ms-078-rc18/2026-11-23-7-5-inventario-bcb-a32a.md": {
+   "sha256": "528479e5a54254eb629c0d314cb81abf5408fae79337a2f1557d5504424553d7",
+   "data_id": "5ce19b58-45b7-5d06-a354-1e15d9f05f6f",
+   "commit": "9c1a7fcfc10e3f80b637c301ec18237aa261ee66",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-11-25T17:55:31-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/roadmap/delivery-dashboard.md": {
+   "sha256": "d86f316dbbdfcc38720f08f0e0b6930a7427aa0b91cd0f89c664f803403f84b2",
+   "data_id": "6d29ab20-aa73-5d65-95d9-ea746032afd1",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/roadmap/master-plan.md": {
+   "sha256": "fa851f126925198f0e9976ad20b392c1c84a8a677eadd8fde5def34278d57b47",
+   "data_id": "d0f2108a-64df-56a3-a04d-4c1e089fb37a",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/roadmap/status-dashboard.md": {
+   "sha256": "2ca5b7ded3e1434a30f8ebcafa74a42ebab4afec37c97142b2d049993d27a9e7",
+   "data_id": "df32cb83-53e1-5515-904c-461d6e2972e2",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/plans/version.md": {
+   "sha256": "ea88a04ede4fdcb728de6b9ad4345bf3f674b97d5a8138d4deaea100b0ceaf1b",
+   "data_id": "90213e6f-6d95-5805-aa4e-67d8997de6f0",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/CHANGELOG.md": {
+   "sha256": "9fd54f228acc43a5e5bf88d70dde89e123fe94ebbf3843253a0998a85e4df745",
+   "data_id": "849df461-14f9-56e1-9391-b8b986af07a3",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/CONVENTIONS.md": {
+   "sha256": "f656b9fe0a951b88302b6e0ae68b30171cedb3b82fb960ad002f8983c5910bf0",
+   "data_id": "f501004e-0b08-5caa-9614-9ce4a2a35ae3",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/changelog.d/2026-12-19-areas-vazias-a9a0.md": {
+   "sha256": "6efa31dc07ec1c89a186ca902caa9b570fa545853f76e14edf38074a352f63b2",
+   "data_id": "5f6fc649-b5ca-5091-8cb0-8ecccab0e2ce",
+   "commit": "449c3e478127caa5aad20bacbf2724be7fa66db0",
+   "versao": "—",
+   "sincronizado_em": "2026-12-19T22:44:42-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/comp.md": {
+   "sha256": "0dd6be2ee52f66fd23b05670ed45dbd2e6d8f55a60b98c95a0ecb4dcb3e66e88",
+   "data_id": "b2619cb2-4af8-5c75-9c87-dabe0f00f18a",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/gov.md": {
+   "sha256": "f452faba28f687010c3b80fe667b5ffbd89716e24c798abc7682fbddc880e545",
+   "data_id": "9544fa70-4a58-5016-ade6-a054c69ad52b",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/index.md": {
+   "sha256": "607c64c2d0c0781b43d67068f2c3dc8faeaf212ebb8c33b9a4b346d20e7b6bb7",
+   "data_id": "4bafd0ea-8f2e-574c-a8ea-7a6bbd74e490",
+   "commit": "dafbd2726d2f0d22eab22197839343904432bf4f",
+   "versao": "v4.23.0",
+   "sincronizado_em": "2026-12-12T04:10:16-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/refdata.md": {
+   "sha256": "e9ca93fefc0613b43326a9ded632117ae81adaa4f0761231a8f7322a5c9c4dcf",
+   "data_id": "82493b7d-8387-50d3-8a31-fdf735899396",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/risk.md": {
+   "sha256": "8d56cb305492cea5f75d603d6e02d3ab7cf954a4430a6b77c751fdc59d61c959",
+   "data_id": "afd18710-9ede-5c26-bf7e-1994755dcc3f",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/settle.md": {
+   "sha256": "149e08b8cdc2a91dd70bb32f33a044589e499c7e21f23909ee0180d1fa141174",
+   "data_id": "1cbf78aa-9e32-523a-99dc-193dc4181f06",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/rules/trade.md": {
+   "sha256": "116bfccc47cfb1f55c8d751e5fdbb4243cf65c8ea53066514f8f53ce5e5294b6",
+   "data_id": "a84c07c5-4003-5b03-a582-a2c4b22e5dbe",
+   "commit": "837237f6cecedfd631a86a2cb6e6cd51439f2c64",
+   "versao": "develop",
+   "sincronizado_em": "2026-11-22T13:54:38-03:00",
+   "pii_redigidos": 0
+  }
+ }
+}

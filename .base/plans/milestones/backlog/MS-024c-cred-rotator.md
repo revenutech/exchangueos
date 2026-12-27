@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.011.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=11; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos (+ `baremetal`: pipeline do Helm) · **Workstreams:** 08-security, 06-infrastructure
+**Depende de:** — · **Abre:** exchangeos MS-024m
 **Owner:** Security + Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024c/plano-original-shape-1.1.0.md](../registro/ms-024c/plano-original-shape-1.1.0.md)
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 17 tarefa(s) numerada(s), 17 aberta(s)
@@ -41,7 +43,7 @@ Construir o rotator real dirigido por cron que orquestra rotação mensal de `cl
 
 ### Etapa 1.5 — Deploy + rollback
 
-- **1.12** `RTSK.024.1112.01` ✏️ Helm CronJob `cred-rotator-cronjob.yaml` agendado mensal (dia 1, 00:00 BRT (03:00 UTC)). *Aceite:* manifesto renderiza, agenda aplica. *Entrega:* `deploy/helm/exchangeos/templates/cred-rotator-cronjob.yaml`. *Escopo:* `deploy/helm/exchangeos/`. *Depende:* `RTSK.024.1103.01`. *Espera:* Baremetal — pipeline do Helm. [registro](../registro/README.md)
+- **1.12** `RTSK.024.1112.01` ✏️ Helm CronJob `cred-rotator-cronjob.yaml` agendado mensal (dia 1, 03:00 UTC, 00:00 BRT). *Aceite:* manifesto renderiza, agenda aplica. *Entrega:* `deploy/helm/exchangeos/templates/cred-rotator-cronjob.yaml`. *Escopo:* `deploy/helm/exchangeos/`. *Depende:* `RTSK.024.1103.01`. *Espera:* Baremetal — pipeline do Helm. [registro](../registro/README.md)
 - **1.13** `RTSK.024.1113.01` ✏️ Script `scripts/cred-rollback.sh <secret>` para rollback emergencial. *Aceite:* script restaura versão anterior em < 1 min. *Entrega:* `scripts/cred-rollback.sh`. *Escopo:* `scripts/`. *Depende:* `RTSK.024.1105.01`. *Espera:* sessão dona — implementação; revisor: IdentityOS (credencial M2M). [registro](../registro/README.md)
 - **1.14** `RTSK.024.1114.01` ✏️ Entrada de runbook cobrindo rollback emergencial. *Aceite:* runbook aponta para 1.13 e explica fluxo 4-eyes. *Entrega:* seção em `.base/docs/operations/runbook-cred-rotator.md`. *Escopo:* `.base/docs/operations/`. *Depende:* `RTSK.024.1113.01`. *Espera:* jurídico — revisão de procedimento emergencial. [registro](../registro/README.md)
 

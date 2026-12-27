@@ -9,20 +9,13 @@ model: opus
 
 ## Mission
 
-Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade, CLSSubmission, PayInSchedule, NetReport, CFETSTradeCapture, FXSettlement, Position, DECDeclaration), value objects (Money, Rate, CurrencyPair, Tenor, BIC, LEI, PipFactor), domain services (PricingEngine, MatchingService, SettlementOrchestrator), specifications (50 RN_FX_001..050).
+Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade, CLSSubmission, PayInSchedule, NetReport, CFETSTradeCapture, FXSettlement, Position, DECDeclaration), value objects (Money, Rate, CurrencyPair, Tenor, BIC, LEI, PipFactor), domain services (PricingEngine, MatchingService, SettlementOrchestrator), specifications (aliases `RN_FX_*`; 11 no catálogo `.base/rules/index.md`).
 
 ## Core Files & Paths
 
-- `modules/<bc>/domain/aggregates/` (private fields, behavior methods, version)
-- `modules/<bc>/domain/entities/`
-- `modules/<bc>/domain/valueobjects/`
-- `modules/<bc>/domain/services/`
-- `modules/<bc>/domain/specifications/` (RN_FX_*)
-- `modules/<bc>/domain/ports/` (interfaces)
-- `modules/<bc>/domain/events/`
-- `modules/<bc>/domain/repositories/` (interfaces)
-- `pkg/domain/` (shared types)
-- Catalog patterns: `FX-DDD-*` em `.base/plans/01-architecture/patterns/201-fx-ddd-patterns.md`
+- `modules/<bc>/domain/` — pacote plano por BC (ex.: `modules/trade/domain/fxtrade.go`, `events.go`, `errors.go`)
+- Tipos compartilhados: `pkg/money/`, `pkg/currency/`, `pkg/decimal/`, `pkg/fxrate/`
+- Catalog patterns: `RPTN.091.016.01` (DDD tático), `RPTN.091.018.01` e `RPTN.091.043.01` em `allenty/.base/patterns/plataforma/`; os `FX-DDD-*` antigos estão na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md)
 
 ## Conventions & Rules
 
@@ -34,7 +27,7 @@ Especialista em Domain-Driven Design para ExchangeOS. Modela aggregates (FXTrade
 - Domain events recordados via `RecordEvent(e)` (flushed apos Save via outbox)
 - Specifications composable (And/Or/Not)
 - Zero infra imports no domain layer
-- Coverage domain >= 90%
+- Coverage domain: piso 80% (bloqueia), meta 90%; o N2 compara head com base (catraca), e o piso que faltar vira dívida da MS de testes (decisão do dono, 2026-12-20)
 
 ## Workflows
 

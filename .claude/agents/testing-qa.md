@@ -1,6 +1,6 @@
 ---
 name: testing-qa
-description: TDD Red-Green-Refactor + E2E + CRUD tests + Security Local Gates + FX-TEST/FX-QA patterns
+description: TDD Red-Green-Refactor, testes unitários, golden e property-based, cobertura e security gates locais
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
@@ -14,17 +14,15 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 ## Core Files & Paths
 
 - `tests/unit/` (per-package inline)
-- `tests/integration/<bc>_crud_test.go` (~290 tests)
-- `tests/e2e/` (10 cenarios canonicos)
-- `tests/contract/` (gRPC + OpenAPI + AsyncAPI)
-- `tests/load/` (k6 + vegeta)
-- `tests/compliance/` (RN_FX coverage + SHACL + ISO 27001)
-- `tests/testhelpers/{crdb,kafka,vault,otel,iam}/`
-- `scripts/run-impacted-tests.sh` (test impact analysis)
-- Catalog: `FX-TEST-*` (40) + `FX-QA-*` (35)
+- `tests/integration/` (CRUD e mocks, ex.: `admin_crud_test.go`, `bacen_mock_server.go`)
+- `tests/e2e/` (3 dos 10 cenarios canonicos: 01, 05 e 08)
+- `tests/contract/` (vazio)
+- `tests/load/k6-trade-book.js`
+- `tests/fixtures/`, `tests/ci-local/`, `tests/scripts/`
 
 ## Conventions & Rules
 
+- Só testes unitários rodam e contam como prova: `go test -short` pela fila da máquina (`.claude/rules/tests.md`; DV 2397, 4839, 9544, 9564, 16126). Integração, banco, contêiner, Kafka, e2e e carga não rodam sem exceção do dono; as convenções deles abaixo valem só para ler ou manter o código existente
 - TDD: Red → Green → Refactor obrigatorio em domain + pricing
 - Test name cita RN_FX_NNN (`TestRN_FX_010_PvP_CLS_Eligible`)
 - Coverage domain >= 80% (target 90% em hardening)
@@ -37,15 +35,15 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 
 ## Workflows
 
-- Add CRUD test BC: ~20 tests cobrindo Create/Read/Update/Delete/List/Bulk + idempotency + tenant-isolation + version-conflict + audit
-- Add E2E cenario: 1) docker-compose up, 2) trigger flow via API, 3) require.Eventually para state, 4) assert audit log Merkle valid, 5) cleanup automatic
+- CRUD por BC: testes unitários com o repositório em memória, cobrindo Create/Read/Update/Delete/List/Bulk + idempotency + tenant-isolation + version-conflict + audit
+- Add E2E cenario: 1) com a exceção do dono, docker-compose up, 2) trigger flow via API, 3) require.Eventually para state, 4) assert audit log Merkle valid, 5) cleanup automatic
 - Add golden test pricing: 1) input from BIS/CME real case, 2) expected output, 3) assert decimal match com epsilon zero
 
 ## Anti-Patterns (NUNCA fazer)
 
 - NUNCA float64 em assertions (use decimal.Decimal)
 - NUNCA time.Sleep (use require.Eventually + timeout + backoff)
-- NUNCA mock CRDB em integration tests (use testcontainers real)
+- NUNCA mock CRDB em teste de integração, nem apresentar teste com mock como prova de integração com o banco
 - NUNCA bypass coverage gate
 
 ## Cross-References

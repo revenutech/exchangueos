@@ -13,13 +13,12 @@ Especialista em infrastructure para ExchangeOS. GKE Autopilot 1.29+ (managed con
 
 ## Core Files & Paths
 
-- `infra/{environments,modules,global}/` (Terraform completo)
-- `infra/modules/{gke,kms,vault,kafka,crdb,observability,iam,vpc,artifact-registry}/`
-- `k8s/helm/exchangeos*/` (5 charts)
-- `k8s/kustomize/{base,overlays/{dev,staging,production}}/`
-- `k8s/policies/{network,gatekeeper}/`
-- `docker/grafana/`
-- Catalog: `FX-K8S-*` (40) + `FX-IAC-*` (40) + `FX-DOC-*` (20)
+- `deploy/terraform/environments/{dev,staging,production}/`
+- `deploy/terraform/modules/{exchangeos-budget,exchangeos-gke,exchangeos-iam,exchangeos-network}/`
+- `deploy/helm/exchangeos/` (um chart)
+- `deploy/k8s/{argo-rollouts,cert-manager}/`, `deploy/argocd/`, `deploy/chaos/`
+- `deploy/grafana/dashboards/`, `docker/grafana/dashboards/`
+- Ainda não existem: kustomize, NetworkPolicies e Gatekeeper versionados
 
 ## Conventions & Rules
 

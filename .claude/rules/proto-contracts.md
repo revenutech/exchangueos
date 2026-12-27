@@ -1,5 +1,6 @@
 ---
-glob: "proto/**/*.proto"
+paths:
+  - "proto/**/*.proto"
 ---
 
 # Rule: proto/**/*.proto
@@ -17,4 +18,4 @@ glob: "proto/**/*.proto"
 - Enums: PascalCase + suffix `_UNSPECIFIED = 0` obrigatorio
 
 ## Cite Source
-Reference proto evolution policy em `.base/plans/01-architecture/patterns/220-fx-grpc-patterns.md`
+Proto evolution: `buf breaking` against `origin/develop`; patterns in `.base/patterns/index.md` (the old `220-fx-grpc-patterns.md` was never written)

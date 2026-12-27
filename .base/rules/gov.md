@@ -1,4 +1,4 @@
-# RN_GOV — Governança transversal do módulo
+# GOV — Governança transversal do módulo
 
 Regras que atravessam todos os subdomínios do `exchangeos`: representação
 de *money* e *rate*, caixa de ferramentas comum, segredos, segurança.

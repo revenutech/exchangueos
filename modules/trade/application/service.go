@@ -6,6 +6,7 @@ package application
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/google/uuid"
@@ -31,14 +32,24 @@ var (
 	ErrNotFound     = errors.New("trade-app: not found")
 )
 
+// CLSEligibility tells whether CLS settles a currency. Refdata owns the
+// answer (currencies.cls_eligible); an unknown currency is an error.
+type CLSEligibility interface {
+	IsCLSEligible(ctx context.Context, ccy string) (bool, error)
+}
+
 // Service exposes trade use cases.
 type Service struct {
 	trades    TradeRepository
 	publisher EventPublisher
+	cls       CLSEligibility
 }
 
-func NewService(t TradeRepository, p EventPublisher) *Service {
-	return &Service{trades: t, publisher: p}
+// NewService builds the trade service. cls may be nil only where no trade is
+// booked on the CLS venue: without it BookTrade refuses CLS instead of
+// assuming eligibility.
+func NewService(t TradeRepository, p EventPublisher, cls CLSEligibility) *Service {
+	return &Service{trades: t, publisher: p, cls: cls}
 }
 
 // ─── Use cases ─────────────────────────────────────────────────────────────
@@ -63,6 +74,11 @@ type BookTradeRequest struct {
 
 // BookTrade creates a new FXTrade in PENDING state and persists it.
 func (s *Service) BookTrade(ctx context.Context, req BookTradeRequest) (*domain.FXTrade, error) {
+	if req.Venue == domain.VenueCLS {
+		if err := s.checkCLSEligible(ctx, req.BoughtCurrency, req.SoldCurrency); err != nil {
+			return nil, err
+		}
+	}
 	t, err := domain.NewFXTrade(domain.NewTradeInput{
 		TenantID:       req.TenantID,
 		ExternalRef:    req.ExternalRef,
@@ -87,6 +103,25 @@ func (s *Service) BookTrade(ctx context.Context, req BookTradeRequest) (*domain.
 	_ = s.publisher.Publish(ctx, t.PendingEvents())
 	t.MarkEventsCommitted()
 	return t, nil
+}
+
+// checkCLSEligible enforces RN_FX_010: CLS settles only CLS-eligible
+// currencies, so both legs of a CLS trade must be eligible. BRL is not: a
+// USD/BRL trade settles bilaterally or through the B3 FX clearing house.
+func (s *Service) checkCLSEligible(ctx context.Context, ccys ...string) error {
+	if s.cls == nil {
+		return fmt.Errorf("%w: CLS venue needs a CLS eligibility source, none configured", ErrInvalidInput)
+	}
+	for _, c := range ccys {
+		ok, err := s.cls.IsCLSEligible(ctx, c)
+		if err != nil {
+			return fmt.Errorf("trade-app: CLS eligibility of %s: %w", c, err)
+		}
+		if !ok {
+			return fmt.Errorf("%w: RN_FX_010: %s is not CLS-eligible", ErrInvalidInput, c)
+		}
+	}
+	return nil
 }
 
 // GetTrade returns a trade by id.

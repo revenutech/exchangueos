@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.016.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=16; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 10-quality
+**Depende de:** exchangeos MS-024d · exchangeos MS-024f · **Abre:** exchangeos MS-024m
 **Owner:** QA + All BC owners
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024j/plano-original-shape-1.1.0.md](../registro/ms-024j/plano-original-shape-1.1.0.md)
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 12 tarefa(s) numerada(s), 12 aberta(s)
@@ -29,8 +31,8 @@ Implementar os 7 cenários E2E remanescentes contra o stack `make local-up` comp
 
 ### Etapa 1.3 — Sanctions + EOD
 
-- **1.6** `RTSK.024.1606.01` ✏️ Cenário 09 — sanctions screening. *Aceite:* cenário escrito (match OFAC fixture → ScreeningResult HIGH → caso COS aberto); `mudanca` (N1) unitária verde (ADR-039); a rodada e2e fica no fechamento do plano. *Entrega:* `tests/e2e/scenario_09_sanctions_test.go` + writeup. *Escopo:* `tests/e2e/`. *Depende:* `RTSK.024.1212.01`. *Espera:* sessão dona — implementação (após MS-024d). [registro](../registro/README.md)
-- **1.7** `RTSK.024.1607.01` ✏️ Cenário 10 — batch EOD. *Aceite:* cenário escrito (EOD → PTAX → MTM → snapshot → BACEN report → outbox na ordem); `mudanca` (N1) unitária verde (ADR-039); a rodada e2e fica no fechamento do plano. *Entrega:* `tests/e2e/scenario_10_eod_test.go` + writeup. *Escopo:* `tests/e2e/`. *Depende:* `RTSK.024.1310.01`. *Espera:* sessão dona — implementação (após MS-024f). [registro](../registro/README.md)
+- **1.6** `RTSK.024.1606.01` ✏️ Cenário 09 — sanctions screening. *Aceite:* cenário escrito (match OFAC fixture → ScreeningResult HIGH → caso COS aberto); `mudanca` (N1) unitária verde (ADR-039); a rodada e2e fica no fechamento do plano. *Entrega:* `tests/e2e/scenario_09_sanctions_test.go` + writeup. *Escopo:* `tests/e2e/`. *Depende:* `RTSK.024.1212.01`. *Espera:* sessão dona — implementação (após exchangeos MS-024d). [registro](../registro/README.md)
+- **1.7** `RTSK.024.1607.01` ✏️ Cenário 10 — batch EOD. *Aceite:* cenário escrito (EOD → PTAX → MTM → snapshot → BACEN report → outbox na ordem); `mudanca` (N1) unitária verde (ADR-039); a rodada e2e fica no fechamento do plano. *Entrega:* `tests/e2e/scenario_10_eod_test.go` + writeup. *Escopo:* `tests/e2e/`. *Depende:* `RTSK.024.1310.01`. *Espera:* sessão dona — implementação (após exchangeos MS-024f). [registro](../registro/README.md)
 
 ### Etapa 1.4 — CI + cobertura
 
@@ -50,6 +52,6 @@ Implementar os 7 cenários E2E remanescentes contra o stack `make local-up` comp
 
 - `tests/e2e/README.md` — catálogo + harness
 - `tests/e2e/harness.go` — Eventually + GET helpers
-- MS-023g (entregou harness + 3 de 10)
-- MS-024d (sanctions para cenário 09)
-- MS-024f (BACEN submission para cenário 10)
+- exchangeos MS-023g (entregou harness + 3 de 10)
+- exchangeos MS-024d (sanctions para cenário 09)
+- exchangeos MS-024f (BACEN submission para cenário 10)

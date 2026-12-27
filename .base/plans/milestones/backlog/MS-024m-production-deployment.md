@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.018.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=18; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos (+ `baremetal`: infra, ArgoCD e bootstrap) · **Workstreams:** 06-infrastructure, 07-cicd
+**Depende de:** as exchangeos MS-024b a MS-024k · **Abre:** —
 **Owner:** Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024m/plano-original-shape-1.1.0.md](../registro/ms-024m/plano-original-shape-1.1.0.md)
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 29 tarefa(s) numerada(s), 29 aberta(s)
@@ -12,7 +14,7 @@ Todos os artefatos de deploy existem (Helm + Terraform GKE + ArgoCD Application 
 
 ## Descrição
 
-Provisionar projeto GCP de produção + cluster GKE Autopilot + infra de apoio via Terraform, deploy via ArgoCD pull, rodar smoke + load + chaos contra staging primeiro, promover a produção via canary. Inclui install de Litmus + Chaos Mesh para o programa de chaos (MS-024k indireto).
+Provisionar projeto GCP de produção + cluster GKE Autopilot + infra de apoio via Terraform, deploy via ArgoCD pull, rodar smoke + load + chaos contra staging primeiro, promover a produção via canary. Inclui install de Litmus + Chaos Mesh para o programa de chaos (exchangeos MS-024k indireto).
 
 ## Fase 1 — Implementação
 
@@ -72,5 +74,5 @@ Provisionar projeto GCP de produção + cluster GKE Autopilot + infra de apoio v
 - `.base/docs/operations/canary-runbook.md` — procedimento canary
 - `.base/docs/security/dr-runbook.md` — restore drill
 - `.base/docs/security/chaos/chaos-day-runbook.md` — chaos day kickoff
-- Todas as MS-024* anteriores (maioria é pré-requisito)
+- Todas as exchangeos MS-024a a MS-024k anteriores (maioria é pré-requisito)
 - Critério de sucesso: sistema serve trades reais

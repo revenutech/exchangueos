@@ -57,10 +57,10 @@ task db:reset CONFIRM=yes # destructive — last resort only
 
 - Master index: `.base/plans/index.md`
 - All 26 milestones (delivered): `.base/plans/milestones/delivered/`
-- ERDs: `.base/dictionary/domain/`
+- ERDs: `.base/erds/`
 - Flow diagrams: `.base/flows/`
 - Ontology: `.base/ontology/`
-- Pattern catalogs: `.base/plans/01-architecture/patterns/`
+- Pattern catalogue: `.base/patterns/index.md`
 
 ## 🧪 Test surfaces
 

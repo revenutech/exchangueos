@@ -1,16 +1,15 @@
 ---
 description: Run tests (smart impact-based)
 allowed-tools: [Bash]
-argument-hint: [unit|integration|crud|e2e|all]
+argument-hint: [unit|<pacote>]
 ---
 
 # /test
 
 Run tests com smart impact analysis (apenas afetados se git diff disponivel):
 
-- Sem args: roda unit tests impactados
-- `unit`: go test -race -short ./...
-- `integration`: go test -tags=integration ./tests/integration/...
-- `crud`: go test -tags=integration -run '^TestCRUD' ./tests/integration/...
-- `e2e`: make e2e-local (full docker-compose stack)
-- `all`: tudo (Tier 1+2+3)
+- Sem args: roda os testes unitários dos pacotes impactados
+- `unit`: `REVENU_GATE_SEM_BANCO=1 /private/tmp/revenu-gate-pesado.sh exchangeos go test -race -short ./...`
+- `<pacote>`: o mesmo comando, só no pacote dado
+
+Sempre pela fila da máquina (DV 9544). Integração, CRUD com banco e e2e (`tests/integration/`, `tests/e2e/`, `task test:e2e`) não rodam sem exceção do dono (DV 2397, 4839 e 9564).

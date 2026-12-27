@@ -3,7 +3,7 @@
 Decisões de arquitetura do exchangeos. Cada ADR é **imutável depois de
 aceita**: mudança de rumo é ADR nova, que supersede a anterior, e as duas
 atualizam o status. **Um alias `ADR-NNN` nunca se reutiliza.** Convenções
-em [`CONVENTIONS.md`](CONVENTIONS.md). Template: [TEMPLATE.md](TEMPLATE.md).
+em [`CONVENTIONS.md`](CONVENTIONS.md). Template: [`_template.md`](_template.md) (forma na [`CONVENTIONS.md`](CONVENTIONS.md) § 1.1).
 
 O código canônico `RADR.DDD.FFF.VV` usa o domínio do registro único da
 plataforma (`baremetal/.base/plans/CONVENTIONS.md` § 3.3.5, faixa
@@ -12,24 +12,31 @@ mesmo commit do documento. Não existem números reservados.
 
 ## Registros
 
-> **Nenhuma ADR deste catálogo está `ACCEPTED` ainda.** As decisões abaixo
-> estão **no código** (CLAUDE.md, go.mod, lefthook, Taskfile), e o documento
-> `.base/adrs/*.md` que lavra cada uma está por escrever. O status `DRAFT`
-> aqui é literal: o alvo canônico ainda não existe.
+> **Nenhuma ADR deste catálogo está `ACCEPTED`.** Em 2026-12-19 o catálogo ficou
+> único: os 8 ADRs MADR de `legacy/` (marcados «Accepted» pela equipe em
+> 2026-05-24, sem decisão do dono registrada) migraram para o template revenu, e
+> as decisões que estavam só no código ganharam documento. Todos aguardam o
+> aceite do dono; o status de cada um diz o que foi medido.
 
 | ID | Code | Título | Status | Data |
 |----|------|--------|--------|------|
-| ADR-001 | `RADR.024.001.01` | Hub CockroachDB compartilhado, TLS verify-full desde o dia 1 | DRAFT — decisão no código, documento por escrever | 2026-10-22 |
-| ADR-002 | `RADR.024.002.01` | ISO 20022 `fxtr` é o único na borda; `fxti` e `fxmt` não existem; *quote* e *amendment* vivem como gRPC interno | DRAFT — idem | 2026-10-22 |
-| ADR-003 | `RADR.024.003.01` | `decimal.Decimal` (shopspring) para *money* e *rate*; `float64` proibido | DRAFT — idem | 2026-10-22 |
-| ADR-004 | `RADR.024.004.01` | Portas `8084` HTTP / `9084` gRPC; realocado por colisão com `riskos` | DRAFT — idem | 2026-10-22 |
-| ADR-005 | `RADR.024.005.01` | Lefthook em três camadas (pre-commit < 30s · pre-push < 3 min · pre-merge < 15 min); `--no-verify` bloqueado por *wrapper* | DRAFT — idem | 2026-10-22 |
-| ADR-006 | `RADR.024.006.01` | Consumo do `revenu-common` no lugar das cópias locais de identificadores e eventos canônicos | DRAFT — idem | 2026-10-22 |
-| ADR-007 | `RADR.024.007.01` | *Dual-ledger*: `ledgeros` como autoridade contábil, Temenos como alvo de produção, *stub* fora de produção | DRAFT — idem | 2026-10-22 |
-| ADR-008 | `RADR.024.008.01` | `exchangeos` é módulo próprio, não *embedded* em `paymentos` nem em `ledgeros` | DRAFT — idem | 2026-10-22 |
-| ADR-009 | `RADR.024.009.01` | [ExchangeOS passa a ter dois produtos coexistentes — interbancário (atual) e câmbio de varejo (novo, originado pelo app)](ADR-009-cambio-de-varejo-como-produto-proprio.md) | DRAFT — conteúdo decidido pelo dono em 2026-10-23 (contraparte, enquadramento, pares, limites, eventos, rotas); aguarda revisão final antes de ir a `PROPOSED` | 2026-10-23 |
+| ADR-001 | `RADR.024.001.01` | [Hub CockroachDB compartilhado, TLS verify-full desde o dia 1](ADR-001-hub-crdb-compartilhado-com-tls.md) | PROPOSED — migrado de `legacy/0001` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-002 | `RADR.024.002.01` | [Só o ISO 20022 `fxtr` na borda; `fxti` e `fxmt` não existem; cotação e *amendment* ficam em gRPC interno](ADR-002-fxtr-unico-na-borda.md) | PROPOSED — a decisão já está no código (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono | 2026-10-22 |
+| ADR-003 | `RADR.024.003.01` | [`decimal.Decimal` (shopspring) para *money* e *rate*; `float64` proibido](ADR-003-decimal-para-dinheiro-e-taxa.md) | PROPOSED — migrado de `legacy/0005` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-004 | `RADR.024.004.01` | [O exchangeos serve HTTP na porta 8084 e gRPC na 9084](ADR-004-portas-8084-9084.md) | PROPOSED — a decisão já está no código (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono. O motivo «realocado por colisão com o `riskos`», registrado no índice, não foi confirmado na medição | 2026-10-22 |
+| ADR-005 | `RADR.024.005.01` | [Os gates locais rodam pelo Lefthook, em camadas, e `--no-verify` é bloqueado pelo *wrapper*](ADR-005-lefthook-em-camadas.md) | PROPOSED — a decisão já está no código, com a camada do pre-push mudada depois do registro (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono | 2026-10-22 |
+| ADR-006 | `RADR.024.006.01` | [Identificadores de mensagem e eventos canônicos vêm do `revenu-common`, não de cópias locais](ADR-006-revenu-common-no-lugar-das-copias.md) | PROPOSED — a decisão está só em parte no código (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono | 2026-10-22 |
+| ADR-007 | `RADR.024.007.01` | [Razão duplo — o `ledgeros` é a autoridade contábil; Temenos é alvo de produção e *stub* fora dela](ADR-007-dual-ledger-ledgeros-autoridade.md) | PROPOSED — a decisão NÃO está no código (medido em 2026-12-19 BRT): não há `LedgerGateway`, adaptador Temenos nem `LEDGER_MODE`; documento escrito em 2026-12-19, aguarda o aceite do dono | 2026-10-22 |
+| ADR-008 | `RADR.024.008.01` | [O `exchangeos` é um módulo próprio, não embutido no `paymentos` nem no `ledgeros`](ADR-008-modulo-proprio.md) | PROPOSED — a decisão já está no código (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono | 2026-10-22 |
+| ADR-009 | `RADR.024.009.01` | [ExchangeOS passa a ter dois produtos coexistentes — interbancário (atual) e câmbio de varejo (novo, originado pelo app)](ADR-009-cambio-de-varejo-como-produto-proprio.md) | DRAFT — conteúdo decidido pelo dono em 2026-10-23 (contraparte, enquadramento, pares, limites, eventos, rotas); aguarda revisão final do documento antes de ir a `PROPOSED` | 2026-10-23 |
+| ADR-010 | `RADR.024.010.01` | [Quatorze bounded contexts com agregados DDD](ADR-010-quatorze-bounded-contexts-ddd.md) | PROPOSED — migrado de `legacy/0002` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-011 | `RADR.024.011.01` | [Outbox transacional para publicação assíncrona de eventos](ADR-011-outbox-transacional.md) | PROPOSED — migrado de `legacy/0003` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-012 | `RADR.024.012.01` | [Integrações opcionais atrás de build tag (`grpcgen`, `kafka`)](ADR-012-integracoes-opcionais-por-build-tag.md) | PROPOSED — migrado de `legacy/0004` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-013 | `RADR.024.013.01` | [Workload Identity Federation no lugar de chaves JSON de service account](ADR-013-workload-identity-federation-sem-chave-json.md) | DRAFT — migrado de `legacy/0006`; o alvo GCP foi trocado pelo baremetal (OpenBao, CockroachDB Cloud: baremetal ADR-020 `RADR.083.001.01`), aguarda o dono decidir entre DEPRECATED e reescrita | 2026-05-24 |
+| ADR-014 | `RADR.024.014.01` | [GitOps com Argo CD no lugar de `kubectl` imperativo](ADR-014-gitops-com-argo-cd.md) | PROPOSED — migrado de `legacy/0007` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
+| ADR-015 | `RADR.024.015.01` | [Canary com Argo Rollouts e `AnalysisTemplate` do Prometheus](ADR-015-canary-com-argo-rollouts.md) | PROPOSED — migrado de `legacy/0008` (MADR, «Accepted» pela equipe em 2026-05-24, sem decisão do dono registrada); aguarda o aceite do dono | 2026-05-24 |
 
-**Próximo:** `ADR-010` · `RADR.024.010.01` (ADRs transversais ficam em `024`;
+**Próximo:** `ADR-016` · `RADR.024.016.01` (ADRs transversais ficam em `024`;
 decisões de subdomínio nascem no FFF da matéria — 221 *trade*, 222 *quote*,
 223 CLS, 224 CFETS, 225 *settlement*, 226 *refdata*, 227 risco,
 228 *compliance*, 229 EOD — começando no `001` da sua faixa).

@@ -16,7 +16,7 @@ Outputs:
 - Cria snapshot HTML em `.base/plans/00-governance/audits/dashboard-snapshot-<date>.html`
 - (Se SLACK_WEBHOOK_URL set) posta Slack notification
 
-Cron equivalent: `.github/workflows/dashboard-update.yml` (hourly + on milestone changes)
+O workflow `.github/workflows/dashboard-update.yml` existe, mas não fica ativo nos repos de módulo (O194, ver `CLAUDE.md`).
 
 ## Output Example
 ```

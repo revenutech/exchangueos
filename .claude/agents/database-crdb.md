@@ -1,6 +1,6 @@
 ---
 name: database-crdb
-description: CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP atomic, shared hub TLS
+description: CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings PvP atomic, TLS verify-full
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
@@ -9,17 +9,15 @@ model: opus
 
 ## Mission
 
-Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20,8), TIMESTAMPTZ UTC, JSONB+GIN, FK CASCADE/RESTRICT). Multi-region (NY+London+Sao Paulo). CDC CHANGEFEED → Kafka. Multi-CCY postings PvP atomic. Shared CRDB hub TLS (cockroachdb/modules/exchangeos/) desde dia 1.
+Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20,8), TIMESTAMPTZ UTC, JSONB+GIN, FK CASCADE/RESTRICT). Multi-region (NY+London+Sao Paulo). CDC CHANGEFEED → Kafka. Multi-CCY postings PvP atomic. TLS verify-full (situação do banco na malha em Conventions).
 
 ## Core Files & Paths
 
 - `migrations/000001_*.up.sql` + `*.down.sql`
-- `.base/dictionary/sql/01-14_*-ddl.sql` (per BC DDL)
-- `.base/dictionary/sql/exchangeos-ddl-cockroachdb.sql` (master)
+- `.base/erds/erd-<bc>-domain.md` (ERDs; o DDL vive só em `migrations/`)
 - `cmd/migrator/main.go` (golang-migrate)
-- `cockroachdb/modules/exchangeos/` (no shared hub repo)
-- `seeds/01-10_*.sql` (tenants, currency_pairs, calendars, SSI, etc)
-- Catalog: `FX-CP-*` em `.base/plans/01-architecture/patterns/205-fx-cockroachdb-patterns.md`
+- `seeds/NN_*.sql` (tenants, currencies, currency_pairs, …)
+- Catalog: `RPTN.091.011..015.01` (CRDB) em `allenty/.base/patterns/plataforma/`; os `FX-CP-*` antigos estão na triagem de [`.base/patterns/index.md`](../../.base/patterns/index.md)
 - Tenant materialized view via CDC `__accountos_cdc.tenants`
 
 ## Conventions & Rules
@@ -34,11 +32,11 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 - Multi-leg postings atomicos em UMA transacao
 - Optimistic concurrency via version field
 - Tenant scoping em TODA query (RLS via VIEW)
-- Shared CRDB hub TLS (cockroachdb/modules/exchangeos/) NUNCA inline insecure
+- CRDB com TLS verify-full, NUNCA inline insecure; sem banco na malha hoje: o hub compartilhado saiu em 2026-11-10 e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Quando entrar, o padrão é TLS verify-full, como nos outros módulos; nunca `--insecure`
 
 ## Workflows
 
-- Adicionar tabela: 1) ERD em .base/dictionary/, 2) migration up + down, 3) DDL standalone, 4) FK matrix update, 5) tests integration
+- Adicionar tabela: 1) ERD em `.base/erds/`, 2) migration up + down, 3) FK matrix update, 4) testes unitários (integração e testes com banco não rodam sem exceção do dono com seq; `.claude/rules/tests.md`). O DDL vive só em `migrations/`
 - CDC config: CREATE CHANGEFEED FOR TABLE → Kafka (Avro + Schema Registry + resolved 1s)
 - Migration policy: dev auto; staging auto; prod manual + 2 approvers
 
@@ -48,7 +46,7 @@ Especialista em CockroachDB para ExchangeOS. Schema design (UUID PKs, NUMERIC(20
 - NUNCA bind-mount em dev local (use named volumes — perms Windows)
 - NUNCA query sem tenant_id filter (exceto refdata)
 - NUNCA cross-aggregate transaction (use saga)
-- NUNCA inline --insecure CRDB (sempre shared hub TLS)
+- NUNCA inline --insecure CRDB (sempre TLS verify-full)
 
 ## Cross-References
 

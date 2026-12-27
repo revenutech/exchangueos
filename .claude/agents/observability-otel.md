@@ -13,12 +13,9 @@ Especialista em observability via OpenTelemetry para ExchangeOS. 3 pillars unifi
 
 ## Core Files & Paths
 
-- `pkg/telemetry/` (providers + tracer + meter + logger + propagators)
-- `internal/telemetry/init.go` (per cmd)
-- `k8s/otel-collector/` (Helm chart + ConfigMap)
-- `docker/grafana/dashboards/` (10 dashboards FX-specific JSON)
-- `.base/plans/08-security/iso27004-fx-security-metrics.md` (SLI/SLO catalog)
-- Catalog: `FX-OTEL-*` (60 patterns)
+- `internal/telemetry/otel.go` + `logger.go` (providers, tracer, meter, logger)
+- `docker/otel-collector/config.yaml`
+- Dashboards: `docker/grafana/dashboards/exchangeos-delivery.json` e `deploy/grafana/dashboards/exchangeos-finops.json` (os 10 dashboards FX ainda não existem)
 
 ## Conventions & Rules
 

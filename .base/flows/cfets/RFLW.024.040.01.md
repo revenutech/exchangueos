@@ -14,6 +14,8 @@ Successor: RFLW.024.041.01 (CFETS Confirmation; not implemented yet)
 
 # RFLW.024.040.01 — CFETS Trade Capture
 
+**Code:** `RFLW.024.040.01`
+
 ## Description
 
 For trades involving CNY (USDCNY), ExchangeOS captures the trade with CFETS
@@ -22,6 +24,19 @@ For trades involving CNY (USDCNY), ExchangeOS captures the trade with CFETS
 1. Submit `fxtr.031.001.02` (Trade Capture Request)
 2. Wait for `fxtr.032.001.02` (Ack — SUCC|REJT + CFETSDealID on success)
 3. CFETS forwards `fxtr.033.001.02` to the counterparty (informational notification)
+
+## Pre-conditions
+
+1. O trade foi registrado (RFLW.024.001.01) e o par inclui CNY (validação do RN_FX_001 a montante).
+2. A captura nasce em `DRAFT` por `Create` e só segue para `Submit` a partir daí.
+3. Conexão PTPP com o CFETS (credenciais, canal, horários): a definir; o fluxo não descreve.
+
+## Actors / Participants
+
+- **TradeService** — `modules/trade/application/service.go`.
+- **CFETSCaptureService** — `modules/cfets_capture/application/service.go` (`Create` `:38`, `Submit` `:52`, `Reject` `:62`, `Ack`, `NotifyCounterparty`).
+- **CFETS PTPP** — sistema externo; mensagens em `pkg/iso20022/fxtr` e `pkg/cfets`.
+- **Kafka outbox** — eventos `cfets_capture.*` de `modules/cfets_capture/domain/events.go`.
 
 ## Sequence
 
@@ -60,7 +75,7 @@ flowchart TB
     Status -- timeout --> Timeout[/log + alert; manual retry/]
 ```
 
-## Business Rules
+## Business Rules Applied
 
 - Currency pair must include CNY (USDCNY etc.) — RN_FX_001 validation upstream
 
@@ -69,3 +84,16 @@ flowchart TB
 - Metric `cfets_capture.submitted.v1` counter
 - Metric `cfets_capture.acked.v1` / `cfets_capture.rejected.v1` (label: reason)
 - Histogram for ack latency (submit → ack)
+
+## Compliance Notes
+
+A definir: o fluxo não registra obrigação regulatória. O corpus `cambio-bcb` não cobre o CFETS; se uma perna for BRL, vale o registro no Sistema Câmbio de RFLW.024.030.01.
+
+## Cross-References
+
+- **Predecessor:** RFLW.024.001.01 (Book FX Trade).
+- **Successor:** RFLW.024.041.01 (CFETS Confirmation) — código citado no cabeçalho, mas o fluxo não existe nem está no `index.md`; referência quebrada até ser escrito.
+- **Padrões da plataforma:** nenhum citado antes; o outbox segue `RPTN.091.006.01` (PTN-006), com o ADR-011.
+- **ADRs:** ADR-002 (fxtr único na borda), ADR-011 (outbox transacional).
+- **Ontologia:** a definir; o cabeçalho não cita classe.
+- **Conhecimento (`cambio-bcb`):** nenhum documento do tema cobre o CFETS.

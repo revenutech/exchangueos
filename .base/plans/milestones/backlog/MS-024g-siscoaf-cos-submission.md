@@ -2,6 +2,8 @@
 
 **Code:** `RMLS.024.014.01` M alocado pela Baremetal em 2026-11-07 (§ 3.3.5 da CONVENTIONS, em `main` desde a 1.9.0): M=14; registro do DDD 024 em curso.
 **Status:** BACKLOG
+**Repo:** exchangeos · **Workstreams:** 09-compliance, 05-integrations
+**Depende de:** exchangeos MS-024d · **Abre:** exchangeos MS-024m
 **Owner:** Compliance + Platform
 **Fonte original (shape 1.1.0, preservada em 2026-11-07):** [registro/ms-024g/plano-original-shape-1.1.0.md](../registro/ms-024g/plano-original-shape-1.1.0.md)
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 16 tarefa(s) numerada(s), 13 aberta(s)
@@ -62,4 +64,4 @@ Implementar geração + submissão de XML COS para SISCOAF. Inclui workflow de g
 - `modules/compliance/domain/screening.go` (RN_FX_039)
 - `.base/docs/security/sod-matrix.md` — 4-eyes para aprovação COS
 - ISO 27001 controle 5.31
-- MS-024d (hits de sanctions acionam COS)
+- exchangeos MS-024d (hits de sanctions acionam COS)

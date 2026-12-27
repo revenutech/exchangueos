@@ -9,6 +9,13 @@
 --
 -- CCY-to-band mapping reflects market convention (Asia → PIN1, Europe → PIN2, Americas → PIN3).
 -- Bilateral cutoffs are illustrative; production sources from counterparty SLAs.
+--
+-- BRL: the bilateral row is NOT a B3 deadline. A bilateral BRL leg settles in
+-- STR; no source in the cambio-bcb corpus fixes a 17:00 cutoff for it. The B3
+-- FX clearing house (Câmara de Câmbio B3) has its own cycle, sourced from its
+-- Manual de Operações: debtors pay by 13:05 BRT and the house pays out at 14:05
+-- BRT (knowledge corpus cambio-bcb, fluxo 26, RKNW.368.028.01). The house is not
+-- a venue here yet (trade.SettlementVenue has CLS, BILATERAL and CFETS only).
 
 BEGIN;
 
@@ -40,7 +47,7 @@ INSERT INTO netting_cutoffs (venue, currency, band, cutoff_time_cet, description
 
     -- ── Bilateral default cutoffs (per CCY EOD on local exchange) ───────────
     ('BILATERAL', 'USD', 'EOD', '22:00:00', 'NY EOD cutoff',                       true),
-    ('BILATERAL', 'BRL', 'EOD', '21:00:00', 'B3 EOD cutoff (BRT 17:00 = 21:00 CET)', true),
+    ('BILATERAL', 'BRL', 'EOD', '21:00:00', 'Illustrative BRL cutoff (BRT 17:00 = 21:00 CET); BRL leg settles via STR, not B3', true),
     ('BILATERAL', 'EUR', 'EOD', '17:00:00', 'TARGET2 EOD cutoff (CET 17:00)',      true),
     ('BILATERAL', 'GBP', 'EOD', '17:00:00', 'CHAPS EOD cutoff (UK 16:00 = 17:00 CET)', true),
     ('BILATERAL', 'JPY', 'EOD', '08:00:00', 'BOJ-NET EOD cutoff (JST 16:00 = next day 08:00 CET)', true),

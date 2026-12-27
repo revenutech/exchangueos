@@ -68,24 +68,24 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | Code | Name | Closes gap |
 |------|------|------------|
 | MS-024a | LGPD Erasure Worker | `cmd/erasure-worker` not implemented |
-| MS-024b | Archival Cron Worker | `cmd/archiver` not implemented |
-| MS-024c | Credential Rotator (real loop) | `cmd/cred-rotator` skeleton only |
-| MS-024d | Live Sanctions Providers | OFAC/UN/EU/COAF live providers |
+| MS-024b | Archival Cron Worker | `cmd/archiver` not implemented (RMLS.024.010.01) |
+| MS-024c | Credential Rotator (real loop) | `cmd/cred-rotator` skeleton only (RMLS.024.011.01) |
+| MS-024d | Live Sanctions Providers | OFAC/UN/EU/COAF live providers (RMLS.024.012.01) |
 | MS-024e | Full BACEN Nature Code Catalogue | 20 of 95 codes implemented |
-| MS-024f | BACEN Submission Adapters | DEC + SCE-IED/Credito/CBE adapters |
-| MS-024g | SISCOAF COS Submission | COS XML + workflow |
+| MS-024f | BACEN Submission Adapters | DEC + SCE-IED/Credito/CBE adapters (RMLS.024.013.01) |
+| MS-024g | SISCOAF COS Submission | COS XML + workflow (RMLS.024.014.01) |
 | MS-024h | Complete Postgres Repository Layer | 6 BCs still in-memory only |
-| MS-024i | CRUD Test Suite Completion | ≥ 131 integration tests still to write |
-| MS-024j | E2E Scenario Completion | 7 of 10 catalogued scenarios |
-| MS-024k | Pattern Catalogue Build-out | 823 of 850 placeholders to fill |
+| MS-024i | CRUD Test Suite Completion | ≥ 131 integration tests still to write (RMLS.024.015.01) |
+| MS-024j | E2E Scenario Completion | 7 of 10 catalogued scenarios (RMLS.024.016.01) |
+| MS-024k | Pattern Catalogue Build-out | 823 of 850 placeholders to fill (RMLS.024.017.01) |
 | MS-024l | CRDB Hub TLS Cross-repo PR | PR never opened |
-| MS-024m | Production Deployment | GKE + Litmus + Chaos Mesh + ArgoCD never live |
-| MS-024n | Vuln-fix: `klauspost/compress` GO-2026-6865 | indirect bump v1.17.9 → v1.20.2 (DELIVERED 2026-11-08) |
+| MS-024m | Production Deployment | GKE + Litmus + Chaos Mesh + ArgoCD never live (RMLS.024.018.01) |
+| MS-024n | Vuln-fix: `klauspost/compress` GO-2026-6865 | indirect bump v1.17.9 → v1.20.2 (DELIVERED 2026-11-08) (RMLS.024.019.01) |
 | MS-024o | Publicador de taxa (`cambio.taxa_publicada`) | no rate event for treasuryos MS-016 2.3 (RMLS.024.020.01, 2026-11-12) |
 | MS-024p | Câmbio de varejo pelo app (servidor) | app settles FX on device; no retail server, OpenAPI or proto (RMLS.024.021.01, 2026-11-27) |
 | MS-024q | Câmbio no papel certo: liquidação, registro no BCB e NOP | no non-CLS settlement, no BCB contract registration, no NOP recompute (RMLS.024.022.01, 2026-11-28) |
 | MS-024r | Superfícies de dev e admin fechadas | admin CRUD without auth, SQL in errors, no HTTP/gRPC auth (CIS-APP-01; RMLS.024.023.01, 2026-11-28) |
-| MS-024s | Linhas-par da Harmonia da plataforma | Annex X pair lines: seccomp, hostUsers, 413 cap, limiter, redactor, Kafka TLS/SASL, outbox legal hold, runtime role (RMLS.024.024.01, 2026-11-29) |
+| MS-024s | Linhas-par da Harmonia da plataforma | Annex X pair lines: seccomp, hostUsers, 413 cap, limiter, redactor, Kafka TLS/SASL, outbox legal hold, runtime role, ERDs in `.base/erds/` (RMLS.024.024.01, 2026-11-29) |
 | MS-024t | Remessa e conta de não residente (MS BH) | no remittance, vostro or non-resident account lines (RMLS.024.025.01, 2026-11-29) |
 | MS-024u | Trade finance (MS BE) | no ACC/ACE, letter of credit, guarantee or documentary collection (RMLS.024.026.01, 2026-11-29) |
 

@@ -15,11 +15,27 @@ Successor: RFLW.024.030.01 (BACEN compliance)
 
 # RFLW.024.002.01 — Settle FX Trade via CLS PvP
 
+**Code:** `RFLW.024.002.01`
+
 ## Description
 
 After the CLS cycle closes for the trade's value_date, CLS reports settlement
 via fxtr.030 + camt.088. ExchangeOS reflects the SETTLING → SETTLED transition
 on the FXTrade aggregate and emits trade.settled.v1.
+
+## Pre-conditions
+
+1. O trade foi registrado por RFLW.024.001.01 e está anexado a um ciclo CLS (RFLW.024.020.01).
+2. Para `MarkSettled`, o trade tem de estar em `SETTLING` e trazer `settlement_ref` (fluxo de erro abaixo).
+3. Demais pré-condições (recepção e validação da fxtr.030 no adaptador CLS): a definir; o fluxo não diz onde a mensagem entra.
+
+## Actors / Participants
+
+- **CLS Bank** — emite `fxtr.030.001.05` (marshal em `pkg/iso20022/fxtr/fxtr_030_001_05.go`).
+- **exchangeos-api** — porta de entrada; o ponto exato de recepção da fxtr.030 está a definir.
+- **TradeService** — `modules/trade/application/service.go:123` (`MarkSettling`) e `:128` (`MarkSettled`).
+- **SettlementService** — `GetNetReport` em `modules/cls_settlement/api/grpc_server.go`.
+- **Kafka outbox** — `trade.settling.v1` e `trade.settled.v1` de `modules/trade/domain/events.go`.
 
 ## Sequence
 
@@ -55,7 +71,7 @@ flowchart TB
     C -- yes --> OK[transition + emit + downstream BACEN report]
 ```
 
-## Business Rules
+## Business Rules Applied
 
 - RN_FX_010 — CLS PvP for 18 eligible CCYs
 - RN_FX_026 — decimal precision preserved through settlement amounts
@@ -66,3 +82,17 @@ flowchart TB
 - Metric `trade.settled.v1` counter (label: settlement_venue)
 - Span links: settle span linked to original book span via trade_id
 - Settlement latency histogram (trade_date → settled_at)
+
+## Compliance Notes
+
+A definir: o fluxo só diz que `trade.settled.v1` segue para um «downstream BACEN report», sem dizer qual. O corpus pede que as informações de liquidação vão ao BCB pelo Sistema Câmbio, com os valores integrais mesmo quando o dinheiro se move pelo líquido (Res. BCB 277, arts. 25 e 79; `RKNW.368.004.01`, regras CBF-REG-09 e CBF-REG-28). Falta decidir como isso se aplica quando uma perna é BRL.
+
+## Cross-References
+
+- **Predecessor:** RFLW.024.001.01 (Book FX Spot).
+- **Successor:** RFLW.024.030.01 (BACEN compliance).
+- **Relacionado:** RFLW.024.020.01 (ciclo diário CLS).
+- **Padrões da plataforma:** nenhum citado antes; o outbox segue `RPTN.091.006.01` (PTN-006), com o ADR-011.
+- **ADRs:** ADR-003 (decimal, base do RN_FX_026), ADR-011 (outbox transacional).
+- **Ontologia:** `exost:FXTrade`, `exost:Settled`, `exosc:CLSCycle` (do cabeçalho).
+- **Conhecimento (`cambio-bcb`):** `RKNW.368.003.01` (contratação e liquidação), `RKNW.368.018.01` (interbancário e posição de câmbio).

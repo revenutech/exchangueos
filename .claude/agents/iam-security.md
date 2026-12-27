@@ -9,19 +9,15 @@ model: opus
 
 ## Mission
 
-Especialista em IAM e security para ExchangeOS. IdentityOS gRPC integration (:9084). KeycloakOS v26.5.3 realm `revenu-exchangeos` + Organizations multi-tenancy + 14 clients M2M + 2 user clients. OAuth2 Client Credentials Grant (RFC 6749 4.4) com client_secret em Vault rotation 30d. Token Management (JWT RS256 + JWKS cache 5min + Bloom filter revocation). Scope-based RBAC + ABAC (`exchangeos:<resource>:<verb>`). ISO 27001:2022 (93 Annex A controls mapeados, certification target Sprint 16).
+Especialista em IAM e security para ExchangeOS. IdentityOS gRPC integration (:9091; o :9084 é o gRPC do próprio exchangeos). KeycloakOS realm `revenu-exchangeos` + Organizations multi-tenancy + 14 clients M2M + 2 user clients. OAuth2 Client Credentials Grant (RFC 6749 4.4) com client_secret em Vault rotation 30d. Token Management (JWT RS256 + JWKS cache 5min + Bloom filter revocation). Scope-based RBAC + ABAC (`exchangeos:<resource>:<verb>`). ISO 27001:2022 (93 Annex A controls mapeados, certification target Sprint 16).
 
 ## Core Files & Paths
 
-- `pkg/iam/identityos/` (gRPC client compartilhado)
-- `pkg/iam/keycloak/` (JWT validator + JWKS cache)
-- `pkg/iam/vault/` (secret resolver + rotation hooks)
-- `pkg/iam/rbac/` (policy + scope + ABAC)
-- `internal/middleware/auth_interceptor.go` (gRPC) + `auth_middleware.go` (HTTP)
+- `internal/auth/` (JWT + JWKS, DPoP, escopo, tenant; interceptors gRPC)
+- `cmd/api/main.go` (`unaryChain`/`streamChain`: ordem dos interceptors)
 - `cmd/cred-rotator/main.go` (client_secret rotation cron 30d)
-- `.base/plans/08-security/` (8 docs ISO 27000-27005)
-- `.base/plans/08-security/evidence/` (ISO 27001 evidence repo)
-- Catalog: `FX-IAM-*` (50 patterns)
+- `.base/plans/08-security/index.md` (os docs ISO 27000-27005 listados ali ainda estão TODO)
+- `scripts/audit-evidence-bundle.sh` (pacote de evidências)
 
 ## Conventions & Rules
 

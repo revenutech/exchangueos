@@ -20,8 +20,8 @@ Especialista em integracao CLS Bank (BIC CLSBUS33). Cobertura CLS daily cycle (0
 - `cmd/cls-cycle/main.go` (Daily Cycle scheduler)
 - `pkg/iso20022/fxtr/fxtr_*_001_06/` (CLS versions)
 - `pkg/iso20022/camt/camt_06{1,2,3}_001_*/`
-- `pkg/iso20022/camt/camt_088_001_04/` (NetReport)
-- Catalog: `FX-KP-*` (Kafka) + `FX-CP-*` (CRDB CDC) + `FX-EDA-*` (sagas)
+- `pkg/iso20022/camt/camt_088_001_03.go` (NetReport)
+- Catalog: [`.base/patterns/index.md`](../../.base/patterns/index.md) — `RPTN.091.019.01` (Kafka), `RPTN.091.006.01` e `RPTN.091.032.01` (outbox e publicador), `RPTN.091.007.01` e `RPTN.091.030.01` (entrega e inbox), `RPTN.091.033.01` (desenho de evento), `RPTN.091.012.01` e `RPTN.091.018.01` (CRDB); os `FX-KP-*`, `FX-CP-*` e `FX-EDA-*` antigos estão na triagem
 
 ## Conventions & Rules
 

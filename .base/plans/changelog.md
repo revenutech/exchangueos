@@ -4,7 +4,8 @@
 
 ## [4.23.1] — 2026-12-24
 ### Mudado
-- MS, fases e tarefas no padrão do .base/plans (Anexo U do ledgeros:RPLN.050.001.01)
+- MS, fases e tarefas no padrão do .base/plans (Anexo U do RPLN.050.001.01)
+- `CHANGELOG.md` passa a `changelog.md` (PLN-N02).
 
 ## [4.23.0] — 2026-05-26
 

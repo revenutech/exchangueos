@@ -2,16 +2,18 @@
 
 > **Modulo:** ExchangeOS — Standalone FX Module (Revenu Platform)
 > **Ports:** `:8084 HTTP / :9084 gRPC`
-> **Stack:** Go 1.25 + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
+> **Stack:** Go (versão em `go.mod`, hoje 1.26.11) + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
 
-## Modular Memory Imports
+**Antes de codar, consulte a base de contexto pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
+<!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
 
-> CLAUDE.md usa `@path/to/file` imports para load modular de memoria. Loaded automaticamente.
+## Contexto importado
 
 @.claude/context/glossary.md
 @.claude/context/architecture-overview.md
 @.claude/context/business-rules.md
-@.claude/PERFORMANCE.md
+
+Desempenho de sessão e metas de latência dos hooks (leia ao mexer em hooks): [`.claude/PERFORMANCE.md`](.claude/PERFORMANCE.md).
 
 > **Catalogos canonicos (nao sao auto-carregados pelo Claude Code).** Consulte-os quando a tarefa pedir:
 >
@@ -32,7 +34,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 - Integration nativa com 13 modulos da plataforma
 - ISO 27001:2022 certification target
 
-## Regras Criticas (NUNCA negociaveis)
+## Regras críticas (não negociáveis)
 
 ### Money & Precisao
 - **NUNCA `float64` para money/rate.** Sempre `decimal.Decimal` (shopspring/decimal)
@@ -44,7 +46,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 - Quote/Amendment vivem como gRPC interno; traduzem para fxtr.014/015/016 (CLS) ou fxtr.031/035/036 (CFETS) na fronteira
 
 ### Database
-- **Shared CRDB hub TLS** desde dia 1 (`cockroachdb/modules/exchangeos/`)
+- **CockroachDB com TLS verify-full, nunca `--insecure`.** O hub compartilhado (`cockroachdb/modules/exchangeos/`) foi removido em 2026-11-10, e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Pôr o exchangeos na malha pede decisão do dono e seq no DV
 - NUNCA inline `--insecure` (como accountos/paymentos legacy)
 - Tenant SoT em AccountOS (FK conceitual + CDC materialized view)
 
@@ -55,7 +57,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 - 93 ISO 27001 Annex A controls cobertos
 
 ### Pre-Commit
-- **`--no-verify` BLOQUEADO** via `scripts/git-hooks-wrapper.sh`
+- **`--no-verify` BLOQUEADO, sem exceção** (`scripts/git-hooks-wrapper.sh` e o harness). Gate quebrado se corrige no gate
 - 3 tiers SLO: pre-commit < 30s / pre-push < 3min / pre-merge < 15min
 - Coverage gate: domain >= 80%, application >= 70%
 
@@ -67,14 +69,15 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 
 | Layer | Source of Truth |
 |-------|----------------|
-| Domain rules | `modules/<bc>/domain/specifications/` (50 RN_FX_*) |
-| Ontology | `.base/ontology/<bc>.ttl` (OWL 2 DL + SHACL) |
-| ERDs | `.base/dictionary/domain/erd-<bc>-domain.md` |
-| Flows | `.base/flows/<subdomain>/RFLW.024.NNN.NN.md` (Mermaid) |
-| Patterns | `.base/plans/01-architecture/patterns/NNN-fx-<topic>-patterns.md` |
-| API contracts | `proto/exchangeos/v1/*.proto`, `api/openapi/exchangeos-v1.yaml`, `api/asyncapi/exchangeos-v1.yaml` |
+| Decisions (ADR) | `.base/adrs/ADR-NNN-<slug>.md` (`RADR.024\|221..229.FFF.VV`; template `_template.md`) |
+| Domain rules | `.base/rules/<area>.md` (`RRUL`, alias `RN_<AREA>_NNN`; 11 declared); the code cites the alias in `modules/<bc>/domain/specifications/` |
+| Ontology | `.base/ontology/exchangeos.owl` + `.base/ontology/<bc>.ttl` (`RONT.024.001..010.01`) |
+| ERDs | `.base/erds/erd-<bc>-domain.md` (todo ERD mora em `.base/erds/`; índice em `index.md`) |
+| Flows | `.base/flows/<subdomain>/RFLW.DDD.FFF.VV.md` (Mermaid; `**Code:**` under the title) |
+| Patterns | `.base/patterns/index.md` (`RPTN`): platform patterns applied + triage of the old `FX-*` catalogue (removed 2026-12-19) |
+| API contracts | `proto/exchangeos/v1/*.proto` |
 | Migrations | `migrations/000NNN_*.up.sql` + `*.down.sql` |
-| Plans | `.base/plans/` (12 workstreams + 26 milestones) |
+| Plans | `.base/plans/` (milestones in `milestones/{backlog,active,delivered,cancelled}/`, shape of `baremetal/.base/plans/CONVENTIONS.md` § 6) |
 
 ## Entry Points
 
@@ -87,50 +90,22 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 
 1. **TDD obrigatorio** em `modules/<bc>/domain/` e `pkg/pricing/` (Red-Green-Refactor)
 2. **Conventional Commits** (`feat(scope):`, `fix(scope):`, `docs(scope):`, etc)
-3. **Branch protection:** 2 approvers + signed commits + status checks all green
-4. **Local gates** rodam antes de qualquer push (lefthook)
-5. **CI mirrors local** (zero discrepancia)
+3. **Entrega sem PR:** um ramo por MS ou tarefa, merge local `--no-ff` na `develop` e SHA à sessão do DV. Push só com ordem do dono e seq no DV (RPLN.050.001.01). A branch protection do remoto (2 aprovadores, commits assinados, checks verdes) vale para quando houver PR.
+4. **Local gates** rodam antes de qualquer commit e push (lefthook); só testes unitários (`go test -short`), e go test e lint só pela fila da máquina (DV 9544; `.claude/rules/tests.md`)
+5. **Workflows:** nos repos de módulo ficam ativos só o CD-Staging e o Dependabot; os demais vivem no baremetal (O194)
 
-## Agents (subagents disponiveis em `.claude/agents/`)
+## Agentes e comandos
 
-Para tarefas complexas, **delegue para subagents especializados em paralelo**:
+Subagentes multiplicam custo e tempo: cada um refaz o contexto e você relê o relatório. Delegue só trilhas grandes e de fato independentes (ex.: módulos sem relação, varredura ampla de arquivos); faça direto o que cabe em poucas chamadas, e não use subagente para revisar o próprio trabalho.
 
-| Agent | Quando usar |
-|-------|-------------|
-| `fx-domain` | Modelagem de domain (aggregates, VOs, specs) — TDD-first |
-| `iso20022` | XSD parsing, message marshaling, BAH handling |
-| `bacen-compliance` | DEC, SCE-*, IOF, classificacao 95 codigos, SISCOAF |
-| `pricing-quant` | CIP formula, NDF, PTAX, cross-rate, MTM |
-| `cls-settlement` | CLS PvP, PayIn cycle, NetReport, fxtr CLS variants |
-| `cfets-confirmation` | CFETS PTPP, fxtr 031-038 |
-| `ontology-shacl` | TTL v1.2.0, SHACL validation, FIBO alignment |
-| `database-crdb` | CockroachDB schemas, migrations, CDC, multi-CCY postings |
-| `kafka-flink` | Kafka topics, ACLs, Flink jobs, EDA patterns |
-| `iam-security` | IdentityOS, KeycloakOS, RBAC, ISO 27001 |
-| `observability-otel` | OTel instrumentation, dashboards, SLI/SLO |
-| `testing-qa` | TDD, E2E, CRUD tests, security gates |
-| `devsecops-cicd` | GitHub Actions, SLSA L3, supply chain, Lefthook |
-| `infra-k8s-terraform` | GKE Autopilot, Terraform GCP, Helm, Vault |
-| `cross-platform` | Task, Makefile, PowerShell, bash POSIX |
+Os 15 agentes estão em [`.claude/agents/`](./.claude/agents/) (catálogo em `index.md`) e os comandos em [`.claude/commands/`](./.claude/commands/).
 
-Ver [`.claude/agents/`](./.claude/agents/) para definicoes completas.
+- Dúvida de modelagem de domínio: leia `.claude/agents/fx-domain.md` e `.base/rules/index.md`
+- Dúvida regulatória: leia `.claude/agents/bacen-compliance.md` e o corpus `cambio-bcb` (`RKNW.368`)
 
-## Skills (em `.claude/skills/`)
+## Regras por pasta
 
-Skills sao **comandos especializados** invocaveis via slash command:
-
-- `/fx-trade-book` — Book a new FX trade end-to-end
-- `/fx-pricing-test` — Run pricing golden test cases (BIS/CME/PTAX)
-- `/bacen-compliance-check` — Validate operation against BACEN rules
-- `/ontology-validate` — Run SHACL validation on `.base/ontology/`
-- `/integration-audit` — Run 4-vector × 13-module integration audit
-- `/cost-savings-report` — Generate weekly GitHub Actions cost savings report
-
-## Quando Pedir Ajuda
-
-- Domain modeling dubio: invoke `fx-domain` agent
-- Regulatory compliance unclear: invoke `bacen-compliance` agent
-- Cross-cutting (security + observability + data): invoke MULTIPLE agents em paralelo
+As regras de `.claude/rules/` com `paths:` só carregam ao abrir arquivo que casa, dentro da pasta da sessão. Em worktree fora dela, leia a regra da área antes de editar.
 
 ## Comunicacao
 

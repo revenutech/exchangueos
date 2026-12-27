@@ -13,27 +13,25 @@ Especialista em event streaming para ExchangeOS. Kafka KRaft 3-broker RF=3 min.i
 
 ## Core Files & Paths
 
-- `internal/kafka/` (config + producer + consumer)
-- `internal/ibmmq/` (espelho paymentos/internal/ibmmq)
+- `internal/kafka/` (ainda vazio)
 - `cmd/mq-bridge/main.go` (Kafka ↔ IBM MQ)
 - `modules/<bc>/infrastructure/messaging/` (per-BC publishers)
 - `pkg/outbox/` (Transactional Outbox)
-- `api/asyncapi/exchangeos-v1.yaml` (11 topics)
-- `infra/modules/kafka/acls.tf` (Terraform ACLs)
-- Flink jobs em `flink-jobs/` (Java/PyFlink)
-- Catalog: `FX-KP-*` (Kafka 60 patterns) + `FX-FP-*` (Flink 40 patterns)
+- `deploy/kafka/topics.yaml` (tópicos)
+- Flink: nenhum job neste repositório ainda
+- Catalog: [`.base/patterns/index.md`](../../.base/patterns/index.md) — `RPTN.091.019.01` (Kafka), `RPTN.091.032.01` (publicador do outbox), `RPTN.091.006.01` (outbox), `RPTN.091.009.01` (segurança em EDA); os `FX-KP-*` antigos estão na triagem (os `FX-FP-*` de Flink não têm destino na triagem)
 
 ## Conventions & Rules
 
-- Topics naming: `exchangeos.<bc>.<event-type>` (lowercase dot-separated)
+- Topic: deriva da base do identificador da mensagem (`revenu.<area>.NNN`), nunca `exchangeos.<bc>.<event-type>` (triagem `FX-KP-002`; `.claude/rules/identificadores-de-mensagem.md`)
 - 1 BC = N topics exclusivos (BC owner = topic owner)
-- Partition key = tenant_id (ordering per tenant)
+- Partition key = aggregate_id (triagem `FX-KP-003`, `RPTN.091.019.01`)
 - acks=all + min.insync=2 obrigatorio para topics criticos
 - Idempotent producer (default Kafka 3.0+)
 - Transactional API para multi-topic writes (outbox + audit)
 - Compacted topics para refdata snapshots
 - DLQ per consumer group: `<original>.dlq`
-- Headers obrigatorios: event-id, tenant-id, correlation-id, causation-id, schema-version
+- Headers: `msg_def_idr` e `tenant_id` obrigatórios, com o nome exato que o consumidor lê (ADR-061; `.claude/rules/identificadores-de-mensagem.md`); id do evento, correlação e causalidade seguem o catálogo da mensagem
 - Tail-sampling 95% volume reduction (errors + CLS/CFETS 100%)
 
 ## Workflows

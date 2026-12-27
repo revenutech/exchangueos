@@ -16,11 +16,26 @@ import (
 
 func dec(s string) decimal.Decimal { return decimal.RequireFromString(s) }
 
+// clsSet is a stand-in for refdata: the currencies it lists are CLS-eligible,
+// and any other code is unknown to it.
+type clsSet map[string]bool
+
+func (c clsSet) IsCLSEligible(_ context.Context, ccy string) (bool, error) {
+	ok, known := c[ccy]
+	if !known {
+		return false, errors.New("refdata: not found")
+	}
+	return ok, nil
+}
+
+// clsCurrencies holds a few CLS currencies and BRL, which CLS does not settle.
+var clsCurrencies = clsSet{"USD": true, "EUR": true, "JPY": true, "BRL": false}
+
 func newSvc(t *testing.T) (*application.Service, *memory.TradeRepo, *memory.NoopPublisher) {
 	t.Helper()
 	tr := memory.NewTradeRepo()
 	pub := memory.NewNoopPublisher()
-	return application.NewService(tr, pub), tr, pub
+	return application.NewService(tr, pub, clsCurrencies), tr, pub
 }
 
 func validReq(t *testing.T) application.BookTradeRequest {
@@ -158,4 +173,54 @@ func idsOf(list []*domain.FXTrade) []uuid.UUID {
 		out = append(out, t.ID())
 	}
 	return out
+}
+
+// RN_FX_010: CLS settles only CLS-eligible currencies. A trade booked on the
+// CLS venue with a currency CLS does not settle (BRL among them) is refused,
+// and nothing is stored or published.
+func TestRN_FX_010_BookTrade_CLS_RequiresEligibleCurrencies(t *testing.T) {
+	cases := []struct {
+		name          string
+		venue         domain.SettlementVenue
+		bought, sold  string
+		wantErr       bool
+		wantInvalidIn bool
+	}{
+		{"CLS EUR/USD", domain.VenueCLS, "EUR", "USD", false, false},
+		{"CLS USD/BRL", domain.VenueCLS, "USD", "BRL", true, true},
+		{"CLS BRL/JPY", domain.VenueCLS, "BRL", "JPY", true, true},
+		{"CLS USD/XYZ unknown to refdata", domain.VenueCLS, "USD", "XYZ", true, false},
+		{"BILATERAL USD/BRL", domain.VenueBilateral, "USD", "BRL", false, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			svc, _, pub := newSvc(t)
+			req := validReq(t)
+			req.Venue, req.BoughtCurrency, req.SoldCurrency = tc.venue, tc.bought, tc.sold
+			_, err := svc.BookTrade(context.Background(), req)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("err = %v, wantErr %v", err, tc.wantErr)
+			}
+			if tc.wantInvalidIn && !errors.Is(err, application.ErrInvalidInput) {
+				t.Errorf("want ErrInvalidInput, got %v", err)
+			}
+			if tc.wantErr && len(pub.Published) != 0 {
+				t.Errorf("%d events published for a refused trade", len(pub.Published))
+			}
+		})
+	}
+}
+
+// Without a CLS eligibility source the service cannot tell, so it refuses CLS
+// rather than assume eligibility. Other venues are unaffected.
+func TestBookTrade_CLS_WithoutEligibilitySource_Refused(t *testing.T) {
+	svc := application.NewService(memory.NewTradeRepo(), memory.NewNoopPublisher(), nil)
+	if _, err := svc.BookTrade(context.Background(), validReq(t)); err == nil {
+		t.Fatal("CLS booked with no eligibility source")
+	}
+	req := validReq(t)
+	req.Venue = domain.VenueBilateral
+	if _, err := svc.BookTrade(context.Background(), req); err != nil {
+		t.Fatalf("bilateral: %v", err)
+	}
 }

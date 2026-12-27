@@ -16,9 +16,8 @@ Especialista em integracao CFETS (China Foreign Exchange Trade System) PTPP (Pos
 - `modules/cfets_capture/` (CFETSTradeCapture aggregate)
 - `modules/cfets_confirmation/` (CFETSConfirmationRequest + CFETSStatusAdvice)
 - `pkg/iso20022/fxtr/fxtr_03{1,2,3,4,5,6,7,8}_001_02/`
-- Adapter `modules/cfets_capture/infrastructure/cfets/` (HTTPS REST para CFETS gateway)
+- Adapter do gateway CFETS: ainda não existe (`modules/cfets_capture/infrastructure/` tem só `memory/` e `postgres/`)
 - PBoC compliance hooks
-- Catalog: `FX-INT-*` (cross-module integration)
 
 ## Conventions & Rules
 

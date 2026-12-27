@@ -1,15 +1,15 @@
 # `.claude/skills/` — Slash Commands Especializados
 
-> **Skills** = slash commands invocaveis no Claude Code (ex: `/fx-trade-book`)
+> Rascunhos de skill. O Claude Code só carrega `.claude/skills/<nome>/SKILL.md`; estes arquivos soltos não carregam.
 > Cada skill encapsula um fluxo recorrente do projeto
 
 ## Catalogo (6 skills iniciais)
 
-| Skill | Slash command | Purpose |
+| Skill | Slash command (quando virar `<nome>/SKILL.md`) | Purpose |
 |-------|---------------|---------|
 | `fx-trade-book` | `/fx-trade-book` | Book a new FX trade end-to-end com validacoes + audit |
 | `fx-pricing-test` | `/fx-pricing-test` | Run pricing golden test cases (BIS/CME/PTAX historico) |
-| `bacen-compliance-check` | `/bacen-compliance-check` | Validate operacao FX against ALL BACEN rules (DEC + SCE-IED + IOF + sanctions + COS) |
+| `bacen-compliance-check` | `/bacen-compliance-check` | Validate operacao FX against BACEN rules (Sistema Cambio + SCE-IED/Credito + IOF + sanctions + COS) |
 | `ontology-validate` | `/ontology-validate` | Run SHACL validation completa em `.base/ontology/` |
 | `integration-audit` | `/integration-audit` | Run 4-vector × 13-module integration audit (§20 do plano) |
 | `cost-savings-report` | `/cost-savings-report` | Generate weekly GitHub Actions cost savings report (lefthook telemetry) |
@@ -45,6 +45,6 @@ Slash command: `/<skill-name>` [args]
 
 ## Como Adicionar Nova Skill
 
-1. Criar `.claude/skills/<name>.md` com template
+1. Criar `.claude/skills/<name>/SKILL.md` com template
 2. Update este `index.md`
 3. Invocar via slash command no Claude Code

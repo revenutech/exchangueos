@@ -1,13 +1,12 @@
 ---
 description: Run integration audit (4 vetores × 13 modulos)
-allowed-tools: [Bash, Task]
+allowed-tools: [Bash, Agent]
 ---
 
 # /audit
 
 Run full integration audit:
-1. `/integration-audit` skill (4-vector × 13-module matrix)
-2. Verify pkg/integration/<module>/ structure
-3. Kafka ACL consistency
-4. CDC consumer registry validation
-5. Generate HTML report em .base/plans/00-governance/audits/
+1. Matriz 4 vetores × 13 módulos (o roteiro está em `.claude/skills/integration-audit.md`, que não carrega como skill)
+2. Kafka ACL consistency
+3. CDC consumer registry validation
+4. Generate HTML report em .base/plans/00-governance/audits/
