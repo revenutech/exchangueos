@@ -1,0 +1,67 @@
+# Message Definition — gerada e mantida por msgrepo.
+# Identificador: xpay.012.001.01
+# NÃO edite id, area, urn ou topic à mão: são derivados e verificados
+# pelo gate. Para trocar de identificador use `msgrepo realloc`.
+
+id: xpay.012.001.01
+area: xpay
+classe: B
+urn: urn:revenu:msg:xsd:xpay.012.001.01
+nome: pedido de liquidação da perna em reais do câmbio
+definicao: O exchangeos pede ao paymentos a liquidação da perna em reais de um câmbio pelo STR. O razão do ledgeros monta e liquida a pacs.009 (/v1/settlements/rtgs/initiate); o paymentos só transporta. Decisões do dono DV 15064 a 15067; reserva DV 15078 e 15080. A chave Kafka é a chave_perna, a idempotência do pedido (ce_source, id do agregado, passo e perna); os headers são msg_def_idr e tenant_id, no mesmo envelope da xpay.003. O valor é texto decimal, positivo, até 2 casas, nunca número, e a moeda é só BRL. Sem uetr, o paymentos deriva um de (tenant, chave_perna). O desfecho volta na xpay.013.001.01. Classe B com relatedTo pacs.009.001.12 (FinancialInstitutionCreditTransfer); o conteúdo é nosso, o pedido interno entre módulos com a chave da perna e o tenant (BJ-071). O emissor vai no BAH e o identificador no header msg_def_idr.
+dono: paymentos
+emissores:
+    - exchangeos
+consumidores:
+    - paymentos
+eventos:
+    - fx.brl_leg.settlement_requested
+relatedTo: pacs.009.001.12
+triggeredBy: ""
+justificativa: BJ-071
+avro: schema.avsc
+topic: revenu.xpay.012
+status: REGISTERED
+persistido: false
+payload:
+    - nome: tenant_id
+      componente: TenantContext.organizationId
+      obrigatorio: true
+      doc: 'a organização (uuid); igual ao header tenant_id do envelope'
+    - nome: chave_perna
+      componente: PernaEmReaisDoCambio.chavePerna
+      obrigatorio: true
+      doc: 'a idempotência do pedido (ce_source, id do agregado, passo e perna) e a chave Kafka; a reentrega da mesma chave não liquida de novo'
+    - nome: trade_id
+      componente: PernaEmReaisDoCambio.tradeId
+      obrigatorio: false
+      doc: 'o contrato de câmbio no exchangeos, só de apoio, nunca chave'
+    - nome: ispb_contraparte
+      componente: PernaEmReaisDoCambio.ispbContraparte
+      obrigatorio: true
+      doc: 'o ISPB da contraparte da perna no STR, 8 dígitos'
+    - nome: valor
+      componente: PernaEmReaisDoCambio.valor
+      obrigatorio: true
+      doc: 'o valor da perna em texto decimal, positivo, até 2 casas, ponto, sem separador de milhar e sem expoente; nunca número'
+    - nome: moeda
+      componente: PernaEmReaisDoCambio.moeda
+      obrigatorio: true
+      doc: 'só BRL'
+    - nome: uetr
+      componente: PernaEmReaisDoCambio.uetr
+      obrigatorio: false
+      doc: 'UUID v4 em minúsculas; se faltar, o paymentos deriva um de (tenant, chave_perna)'
+leituras:
+    paymentos:
+        corpo:
+            - tenant_id
+            - chave_perna
+            - trade_id
+            - ispb_contraparte
+            - valor
+            - moeda
+            - uetr
+        headers:
+            - msg_def_idr
+            - tenant_id
