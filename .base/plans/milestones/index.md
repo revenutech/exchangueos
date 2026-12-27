@@ -57,11 +57,11 @@ Cada arquivo segue:
 
 Ver [`roadmap/status-dashboard.md`](../roadmap/status-dashboard.md) para tabela completa.
 
-### Cycle MS-023 — Planning + scaffolding (DELIVERED 100%)
+### MS-023 — Cycle: planning + scaffolding (DELIVERED 100%)
 
 26 milestones MS-023a..x + 2 sub-milestones (MS-023d2, MS-023f2). All in `delivered/`.
 
-### Cycle MS-024 — Production hardening (21 milestones; MS-024a, e, h, l e n DELIVERED, as outras 16 BACKLOG)
+### MS-024 — Cycle: production hardening (21 milestones; MS-024a, e, h, l e n DELIVERED, as outras 16 BACKLOG)
 
 Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 
