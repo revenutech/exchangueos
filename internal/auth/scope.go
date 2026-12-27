@@ -12,7 +12,7 @@ import (
 )
 
 // Scopes of the module (MS-024r 1.2 and 1.7). The audience is the platform's
-// shared `revenu-platform` (owner decision D4, DV 5537), so a token asked for
+// shared `revenu-platform` (owner decision D4, Allenty 5537), so a token asked for
 // another service passes the audience check: what keeps it out of the
 // exchangeos is the azp allowlist and these service-prefixed scopes
 // (IdentityOS review, 2026-12-01). The names are provisional until the

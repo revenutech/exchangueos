@@ -44,7 +44,7 @@
 # Nível unitário (dono, 2026-11-18; rodada-escopo.sh): RODADA_NIVEL=unitaria ou REVENU_GATE_NIVEL_TESTE=unitaria também
 # entra na pista sem banco; a senha guarda o nível em `nivel_teste` (o `nivel` N1/N2 segue igual), o --status acrescenta
 # «nível=unitária» ao estado e a prova gravada leva «nivel=unitaria».
-# Dono, select no DV em 2026-11-06: até 3 gates com banco juntos, também em warn (revoga «um por vez» de 05/11); critical segue 1.
+# Dono, select no Allenty em 2026-11-06: até 3 gates com banco juntos, também em warn (revoga «um por vez» de 05/11); critical segue 1.
 # Rodada pesada exclusiva e memória da VM do Docker (dono, sessão Baremetal em 2026-11-22, depois do incidente das 00:31
 # BRT: a VM tem 15,6 GB para tudo — malha ~4,4 GB, e2e ~1,5 GB, act —, uma rodada com CockroachDB próprio junto de outra
 # estourou a VM e os CockroachDB caíram juntos, Exited 7). (1) Pesada = toda rodada da pista banco, ou a da leve que
@@ -55,7 +55,7 @@
 # log dizem «memória da VM: não lida». Quem já roda termina. REVENU_GATE_EXCLUSIVA=0 desliga (1), MEM_LIVRE_MIN_MB=0 (2).
 # Correção do dono no mesmo dia: na pista leve, (2) vale só para quem declara contêiner (REVENU_GATE_DOCKER=1).
 # «As duas, com teto» (dono, sessão Baremetal em 2026-11-22 ~19:00 BRT: uma pesada esperou 21 min pela exclusiva e
-# 17 leves unitárias pararam atrás dela). (3) Pesada só com liberação: a DV 2397 diz que hoje vale só a N1 unitária;
+# 17 leves unitárias pararam atrás dela). (3) Pesada só com liberação: a Allenty 2397 diz que hoje vale só a N1 unitária;
 # a senha pesada (pista banco, ou leve com REVENU_GATE_PESADA=1) sem REVENU_GATE_PESADA_LIBERADA=<motivo> no ambiente
 # de quem pede é recusada na hora, rc 77, sem pegar senha; o motivo da liberação vai ao log. Desliga com a constante
 # FILA_PESADA_LIBERACAO abaixo ou com PESADA_LIBERACAO=0 no .limites (o vigia reescreve o arquivo e a regra volta);
@@ -63,7 +63,7 @@
 # segue entrando como sempre (teto de vagas leves e memória mínima da VM), por até JANELA_LEVE_S (600) desde o pedido
 # da exclusiva; depois, a fila drena e a pesada entra. Com contêiner, espera desde o início. O fim da janela fica na
 # senha da pesada (janela_ate), com o teto dela; o ambiente da leve não estica a janela. Início e fim vão ao log.
-FILA_PESADA_LIBERACAO=1   # DV 2397: trocar para 0 quando ela cair (sem variável de ambiente, de propósito)
+FILA_PESADA_LIBERACAO=1   # Allenty 2397: trocar para 0 quando ela cair (sem variável de ambiente, de propósito)
 FILA_JANELA_LEVE_S=${REVENU_GATE_JANELA_LEVE_S:-600}             # 0: sem janela (a leve espera desde o pedido)
 FILA_LOCK=${REVENU_GATE_PESADO_LOCK:-/private/tmp/revenu-gate-pesado.lock}
 FILA_SENHAS=${REVENU_GATE_PESADO_SENHAS:-${FILA_LOCK%.lock}.senhas}
@@ -286,7 +286,7 @@ fila_pede_pesada() { # <dono>: registra a liberação no log, ou recusa a pesada
   exit 77
 }
 
-fila_liberada() { # 0 se a pesada pode pedir senha: regra desligada ou REVENU_GATE_PESADA_LIBERADA com motivo (DV 2397)
+fila_liberada() { # 0 se a pesada pode pedir senha: regra desligada ou REVENU_GATE_PESADA_LIBERADA com motivo (Allenty 2397)
   local m=${REVENU_GATE_PESADA_LIBERADA:-}
   [ "$FILA_PESADA_LIBERACAO" = 1 ] || return 0
   [ -n "${m//[[:space:]]/}" ]

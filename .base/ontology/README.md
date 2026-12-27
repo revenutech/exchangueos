@@ -4,7 +4,7 @@ OWL 2 DL ontologies for the 14 bounded contexts + bridges (FIBO, ISO 20022) + SH
 
 ## Layout
 
-Canonical `.base` tree (`RPLN.050.001.01` Anexo U § 11; DV 6734, 7471):
+Canonical `.base` tree (`RPLN.050.001.01` Anexo U § 11; Allenty 6734, 7471):
 
 ```
 .base/ontology/
@@ -14,7 +14,7 @@ Canonical `.base` tree (`RPLN.050.001.01` Anexo U § 11; DV 6734, 7471):
 │                           # compliance, netreport, payin, position, quote,
 │                           # refdata, risk, trade (trade.ttl is the
 │                           # representative one, v1.2.0)
-└── shapes/                 # SHACL shapes (DV 7471) — none written yet
+└── shapes/                 # SHACL shapes (Allenty 7471) — none written yet
 ```
 
 Not written yet: the other bounded contexts, the FIBO and ISO 20022

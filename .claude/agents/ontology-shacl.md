@@ -9,13 +9,13 @@ model: opus
 
 ## Mission
 
-Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo em `.base/ontology/` (árvore canônica, `RPLN.050.001.01` Anexo U § 11; DV 6734, 7471). SHACL validation. FIBO alignment ≥ 80% (meta). ISO 20022 coverage 100% (meta).
+Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo em `.base/ontology/` (árvore canônica, `RPLN.050.001.01` Anexo U § 11; Allenty 6734, 7471). SHACL validation. FIBO alignment ≥ 80% (meta). ISO 20022 coverage 100% (meta).
 
 ## Core Files & Paths
 
 - `.base/ontology/exchangeos.owl` (ontologia do módulo)
 - `.base/ontology/<bc>.ttl` (9 TTL existentes: cls_settlement, compliance, netreport, payin, position, quote, refdata, risk, trade)
-- `.base/ontology/shapes/` (destino das SHACL shapes, DV 7471; nenhuma escrita ainda, incluindo `bacen-cambio-shapes.ttl`)
+- `.base/ontology/shapes/` (destino das SHACL shapes, Allenty 7471; nenhuma escrita ainda, incluindo `bacen-cambio-shapes.ttl`)
 - Ainda não escritos: bridges FIBO e ISO 20022, domains, imports FIBO, fixtures e tools que versões antigas deste arquivo listavam
 
 ## Conventions & Rules

@@ -46,7 +46,7 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 - Quote/Amendment vivem como gRPC interno; traduzem para fxtr.014/015/016 (CLS) ou fxtr.031/035/036 (CFETS) na fronteira
 
 ### Database
-- **CockroachDB com TLS verify-full, nunca `--insecure`.** O hub compartilhado (`cockroachdb/modules/exchangeos/`) foi removido em 2026-11-10, e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Pôr o exchangeos na malha pede decisão do dono e seq no DV
+- **CockroachDB com TLS verify-full, nunca `--insecure`.** O hub compartilhado (`cockroachdb/modules/exchangeos/`) foi removido em 2026-11-10, e a malha não tem override nem base do exchangeos (NavigatorOS, 2026-12-20). Pôr o exchangeos na malha pede decisão do dono e seq na Allenty
 - NUNCA inline `--insecure` (como accountos/paymentos legacy)
 - Tenant SoT em AccountOS (FK conceitual + CDC materialized view)
 
@@ -90,8 +90,8 @@ ExchangeOS implementa o **Foreign Exchange (FX) Trading & Settlement** completo 
 
 1. **TDD obrigatorio** em `modules/<bc>/domain/` e `pkg/pricing/` (Red-Green-Refactor)
 2. **Conventional Commits** (`feat(scope):`, `fix(scope):`, `docs(scope):`, etc)
-3. **Entrega sem PR:** um ramo por MS ou tarefa, merge local `--no-ff` na `develop` e SHA à sessão do DV. Push só com ordem do dono e seq no DV (RPLN.050.001.01). A branch protection do remoto (2 aprovadores, commits assinados, checks verdes) vale para quando houver PR.
-4. **Local gates** rodam antes de qualquer commit e push (lefthook); só testes unitários (`go test -short`), e go test e lint só pela fila da máquina (DV 9544; `.claude/rules/tests.md`)
+3. **Entrega sem PR:** um ramo por MS ou tarefa, merge local `--no-ff` na `develop` e SHA à sessão Allenty. Push só com ordem do dono e seq na Allenty (RPLN.050.001.01). A branch protection do remoto (2 aprovadores, commits assinados, checks verdes) vale para quando houver PR.
+4. **Local gates** rodam antes de qualquer commit e push (lefthook); só testes unitários (`go test -short`), e go test e lint só pela fila da máquina (Allenty 9544; `.claude/rules/tests.md`)
 5. **Workflows:** nos repos de módulo ficam ativos só o CD-Staging e o Dependabot; os demais vivem no baremetal (O194)
 
 ## Agentes e comandos

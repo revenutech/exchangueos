@@ -27,7 +27,7 @@ são imutáveis e nunca reutilizados; o `index.md` resolve um no outro.
 
 | AREA | Arquivo | `DDD` | Escopo |
 |------|---------|-------|--------|
-| `GOV` | [gov.md](gov.md) | 024 | governança transversal: *money*/*rate*, outbox, idempotência, segredos. **Também recebe as regras legadas** que estão em código mas atravessam todo o módulo. **Sem alias `RN_GOV_*`:** o prefixo é do treasuryos (`baremetal/.base/plans/namespaces.yaml`; DV 15634, 2026-12-20); o alias das regras novas desta área sai com a decisão da colisão `RN_FX` |
+| `GOV` | [gov.md](gov.md) | 024 | governança transversal: *money*/*rate*, outbox, idempotência, segredos. **Também recebe as regras legadas** que estão em código mas atravessam todo o módulo. **Sem alias `RN_GOV_*`:** o prefixo é do treasuryos (`baremetal/.base/plans/namespaces.yaml`; Allenty 15634, 2026-12-20); o alias das regras novas desta área sai com a decisão da colisão `RN_FX` |
 | `TRADE` | [trade.md](trade.md) | 221 | agregado `FXTrade`, *amendment*, *cancellation*, *novation* |
 | `QUOTE` | `quote.md` (nasce com a 1ª regra) | 222 | RFQ e `FXQuoteRequest` |
 | `SETTLE` | [settle.md](settle.md) | 223 | liquidação CLS: PvP, PayIn, NetReport, `admi` |

@@ -10,7 +10,7 @@
 | **Data** | 2026-10-22 (registro no índice) |
 | **Contexto** | `CLAUDE.md` § «Pre-Commit» · `lefthook.yml` · `scripts/git-hooks-wrapper.sh` |
 | **Supersede** | Nada |
-| **Relacionados** | exchangeos MS-024i 1.29 e 1.35 · `.ci-local-modo` · DV 2397 (só N1 unitária até o plano do módulo fechar) |
+| **Relacionados** | exchangeos MS-024i 1.29 e 1.35 · `.ci-local-modo` · Allenty 2397 (só N1 unitária até o plano do módulo fechar) |
 
 ## Contexto
 
@@ -22,7 +22,7 @@ Medido em 2026-12-19:
 - **pre-commit (`lefthook.yml:16-40`):** roda, em paralelo, `gofmt`, `gitleaks protect --staged` (`:25-27`), `buf lint` e `yamllint`.
 - **pre-push (`lefthook.yml:47-57`):** roda só o `scripts/ci-local/run.sh`.
   - Decisão do dono de 2026-11-18, exchangeos MS-024i 1.29.
-  - O `.ci-local-modo` diz `unitario`, então hoje roda só a N1 unitária (DV 2397).
+  - O `.ci-local-modo` diz `unitario`, então hoje roda só a N1 unitária (Allenty 2397).
   - A meta de «< 3 min» que o `CLAUDE.md` registra não se aplica mais a essa camada.
 - **pre-merge:** aparece só como comentário (`lefthook.yml:5`, «runs via CI only»). Nenhum hook local o executa.
 - **commit-msg (`lefthook.yml:60`):** impõe os Conventional Commits.

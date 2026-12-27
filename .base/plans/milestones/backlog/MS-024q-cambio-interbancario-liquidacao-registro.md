@@ -5,7 +5,7 @@
 **Repo:** exchangeos · **Workstreams:** 02-core-domain, 09-compliance
 **Depende de:** exchangeos MS-024f · exchangeos MS-024g · exchangeos MS-024o · ledgeros MS-078 7.5 · **Abre:** exchangeos MS-024t · exchangeos MS-024u
 **Owner:** Settlement + Compliance + Risk
-**Origem:** auditoria profunda da Core (2026-11-28, 177 lacunas em 31 MS, guarda-chuva RPLN.050). O exchangeos conduz a metade câmbio da **MS-W** e é par da **MS-M**, que a LedgerOS conduz. Decisão do dono nesta sessão em 2026-11-28 (DV seq 4628): MS nova para a PRD-23, a PRD-25 na exchangeos MS-024o 1.1 e a linha-par da MS-M aqui.
+**Origem:** auditoria profunda da Core (2026-11-28, 177 lacunas em 31 MS, guarda-chuva RPLN.050). O exchangeos conduz a metade câmbio da **MS-W** e é par da **MS-M**, que a LedgerOS conduz. Decisão do dono nesta sessão em 2026-11-28 (Allenty seq 4628): MS nova para a PRD-23, a PRD-25 na exchangeos MS-024o 1.1 e a linha-par da MS-M aqui.
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280: 7 tarefa(s) numerada(s), 7 aberta(s)
 
 ## Por quê
@@ -43,7 +43,7 @@ Fica com o dono, o contador e o jurídico: quem gera o conteúdo do registro de 
 
 ### Etapa 1.3 — Razão (par da MS-M)
 
-- **1.5** `RTSK.024.2205.01` ✏️ Linha-par da **MS-M** (LedgerOS, PRD-24): o interbancário lança no ledgeros pelo contrato evento → COSIF do câmbio, com o IOF a recolher, aplicando o ADR-007 (razão duplo, com o ledgeros como autoridade contábil). O barramento em processo e os publicadores noop dão lugar ao outbox. *Aceite:* teste com dublê do ledgeros: trade liquidado gera lançamento com o COSIF do contrato; o IOF vai para a conta a recolher; sem lançamento confirmado, a liquidação não fecha. *Entrega:* adaptador + outbox + teste. *Escopo:* `internal/container/`, `modules/settlement/`, `pkg/outbox/`. *Depende:* MS-M (RTSK a sair pela DV), `RTSK.080.805.01` (outbox). *Espera:* sessão LedgerOS — contrato evento → COSIF do câmbio. [registro](../registro/README.md)
+- **1.5** `RTSK.024.2205.01` ✏️ Linha-par da **MS-M** (LedgerOS, PRD-24): o interbancário lança no ledgeros pelo contrato evento → COSIF do câmbio, com o IOF a recolher, aplicando o ADR-007 (razão duplo, com o ledgeros como autoridade contábil). O barramento em processo e os publicadores noop dão lugar ao outbox. *Aceite:* teste com dublê do ledgeros: trade liquidado gera lançamento com o COSIF do contrato; o IOF vai para a conta a recolher; sem lançamento confirmado, a liquidação não fecha. *Entrega:* adaptador + outbox + teste. *Escopo:* `internal/container/`, `modules/settlement/`, `pkg/outbox/`. *Depende:* MS-M (RTSK a sair pela Allenty), `RTSK.080.805.01` (outbox). *Espera:* sessão LedgerOS — contrato evento → COSIF do câmbio. [registro](../registro/README.md)
 
 ## Fase 2 — Aceite
 

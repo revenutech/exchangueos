@@ -25,7 +25,7 @@ Especialista em DevSecOps + CI/CD para ExchangeOS. 7 GitHub Actions workflows (n
 - Cosign keyless via GitHub OIDC + Sigstore Rekor
 - SBOM CycloneDX + SPDX gerado no build
 - Conventional Commits enforce via commitlint
-- Entrega sem PR: ramo por MS, merge local `--no-ff` na `develop`, push só com ordem do dono e seq no DV; a branch protection do remoto (2 aprovadores, assinados, checks) vale quando houver PR
+- Entrega sem PR: ramo por MS, merge local `--no-ff` na `develop`, push só com ordem do dono e seq na Allenty; a branch protection do remoto (2 aprovadores, assinados, checks) vale quando houver PR
 - Pre-commit HARD: --no-verify BLOQUEADO, sem exceção nem override de emergência; gate quebrado se corrige no gate
 - 3 tiers SLO: < 30s / < 3min / < 15min
 - Test impact analysis 70%+ speedup

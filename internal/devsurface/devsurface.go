@@ -11,9 +11,9 @@ import "fmt"
 
 // allowedEnvs are the only EXCHANGEOS_ENV values where a dev surface may run.
 // Exact match on purpose: anything else (staging, production, the develop
-// context of DV 4427, an empty or mistyped value) is refused. "development"
+// context of Allenty 4427, an empty or mistyped value) is refused. "development"
 // is refused too: the baremetal develop environment uses that name
-// (ENVIRONMENT=development, DV 5134), and a deployed environment must never
+// (ENVIRONMENT=development, Allenty 5134), and a deployed environment must never
 // enable the auth bypass (IdentityOS T3 review of d0a3e29, point 2).
 var allowedEnvs = map[string]bool{"dev": true, "test": true}
 
