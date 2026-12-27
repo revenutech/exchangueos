@@ -3,12 +3,12 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
-@prefix exos:   <http://exchangeos.revenu.tech/ontology/quote#> .
-@prefix exost:  <http://exchangeos.revenu.tech/ontology/trade#> .
+@prefix exos:   <https://ontology.revenu.api.br/exchangeos/quote#> .
+@prefix exost:  <https://ontology.revenu.api.br/exchangeos/trade#> .
 
-<http://exchangeos.revenu.tech/ontology/quote>
+<https://ontology.revenu.api.br/exchangeos/quote>
     a owl:Ontology ;
-    owl:versionIRI <http://exchangeos.revenu.tech/ontology/quote/1.2.0> ;
+    owl:versionIRI <https://ontology.revenu.api.br/exchangeos/quote/1.2.0> ;
     dct:identifier "RONT.024.007.01" ;
     owl:versionInfo "01" ;
     dct:hasVersion "1.2.0" ;

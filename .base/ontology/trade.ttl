@@ -6,7 +6,7 @@
 @prefix dct:    <http://purl.org/dc/terms/> .
 @prefix fibo-fbc-fct-fse: <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/> .
 @prefix fibo-fbc-fi-fi:    <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
-@prefix exos:   <http://exchangeos.revenu.tech/ontology/trade#> .
+@prefix exos:   <https://ontology.revenu.api.br/exchangeos/trade#> .
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ExchangeOS Trade Ontology
@@ -14,16 +14,16 @@
 # Version: 1.2.0   (matches .base/ontology/README.md)
 # ─────────────────────────────────────────────────────────────────────────────
 
-<http://exchangeos.revenu.tech/ontology/trade>
+<https://ontology.revenu.api.br/exchangeos/trade>
     a owl:Ontology ;
-    owl:versionIRI <http://exchangeos.revenu.tech/ontology/trade/1.2.0> ;
+    owl:versionIRI <https://ontology.revenu.api.br/exchangeos/trade/1.2.0> ;
     dct:identifier "RONT.024.010.01" ;
     owl:versionInfo "01" ;
     dct:hasVersion "1.2.0" ;
     dct:title "ExchangeOS Trade Ontology"@en, "Ontologia de Negociação ExchangeOS"@pt ;
     dct:description
         "Ontology covering the FX trade bounded context: aggregates, lifecycle states, and economics. Aligned with ISO 20022 fxtr and FIBO FinancialInstruments."@en ;
-    owl:imports <http://ledgeros.revenu.tech/ontology/finance/1.2.0> .
+    owl:imports <https://ontology.revenu.api.br/ledgeros/finance/1.2.0> .
 
 # ─── Classes ────────────────────────────────────────────────────────────────
 

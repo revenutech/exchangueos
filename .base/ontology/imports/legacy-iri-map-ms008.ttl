@@ -1,0 +1,61 @@
+# Mapa de IRI legado — MS-008 3.2 (RTSK.091.806.01).
+# As IRIs antigas ficam só como alinhamento da base https://ontology.revenu.api.br/.
+# Gerado por allenty tools/auditoria/iri_unica.py; forma do imports/legacy-iri-map.ttl (ADR-050 D1).
+# Só owl:equivalentClass, a letra da linha 3.2 (DV 15360).
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# owl:equivalentClass (53)
+<http://exchangeos.revenu.tech/ontology/cls_settlement#CLSCycle> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/cls_settlement#CLSCycle> .
+<http://exchangeos.revenu.tech/ontology/cls_settlement#CycleStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/cls_settlement#CycleStatus> .
+<http://exchangeos.revenu.tech/ontology/cls_settlement#DeadlineBand> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/cls_settlement#DeadlineBand> .
+<http://exchangeos.revenu.tech/ontology/cls_settlement#NetReport> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/cls_settlement#NetReport> .
+<http://exchangeos.revenu.tech/ontology/cls_settlement#PayInInstruction> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/cls_settlement#PayInInstruction> .
+<http://exchangeos.revenu.tech/ontology/compliance#BACENReport> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#BACENReport> .
+<http://exchangeos.revenu.tech/ontology/compliance#Classification> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#Classification> .
+<http://exchangeos.revenu.tech/ontology/compliance#IOFComputation> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#IOFComputation> .
+<http://exchangeos.revenu.tech/ontology/compliance#Nature> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#Nature> .
+<http://exchangeos.revenu.tech/ontology/compliance#ReportType> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#ReportType> .
+<http://exchangeos.revenu.tech/ontology/compliance#RiskLevel> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#RiskLevel> .
+<http://exchangeos.revenu.tech/ontology/compliance#ScreeningResult> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/compliance#ScreeningResult> .
+<http://exchangeos.revenu.tech/ontology/netreport#NetReport> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/netreport#NetReport> .
+<http://exchangeos.revenu.tech/ontology/payin#PayInInstruction> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/payin#PayInInstruction> .
+<http://exchangeos.revenu.tech/ontology/payin#PayInStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/payin#PayInStatus> .
+<http://exchangeos.revenu.tech/ontology/position#Position> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/position#Position> .
+<http://exchangeos.revenu.tech/ontology/quote#Quote> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/quote#Quote> .
+<http://exchangeos.revenu.tech/ontology/quote#RFQ> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/quote#RFQ> .
+<http://exchangeos.revenu.tech/ontology/quote#RFQStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/quote#RFQStatus> .
+<http://exchangeos.revenu.tech/ontology/refdata#BICRecord> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/refdata#BICRecord> .
+<http://exchangeos.revenu.tech/ontology/refdata#Calendar> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/refdata#Calendar> .
+<http://exchangeos.revenu.tech/ontology/refdata#Currency> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/refdata#Currency> .
+<http://exchangeos.revenu.tech/ontology/refdata#SSI> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/refdata#SSI> .
+<http://exchangeos.revenu.tech/ontology/refdata#SpotRate> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/refdata#SpotRate> .
+<http://exchangeos.revenu.tech/ontology/risk#Limit> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/risk#Limit> .
+<http://exchangeos.revenu.tech/ontology/risk#LimitType> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/risk#LimitType> .
+<http://exchangeos.revenu.tech/ontology/trade#Counterparty> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#Counterparty> .
+<http://exchangeos.revenu.tech/ontology/trade#FXTrade> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#FXTrade> .
+<http://exchangeos.revenu.tech/ontology/trade#Forward> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#Forward> .
+<http://exchangeos.revenu.tech/ontology/trade#NDF> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#NDF> .
+<http://exchangeos.revenu.tech/ontology/trade#SettlementVenue> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#SettlementVenue> .
+<http://exchangeos.revenu.tech/ontology/trade#Spot> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#Spot> .
+<http://exchangeos.revenu.tech/ontology/trade#Swap> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#Swap> .
+<http://exchangeos.revenu.tech/ontology/trade#TradeStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/trade#TradeStatus> .
+<https://ontology.revenu.com.br/exchangeos/COSStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/COSStatus> .
+<https://ontology.revenu.com.br/exchangeos/CaptureStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/CaptureStatus> .
+<https://ontology.revenu.com.br/exchangeos/ConfirmationStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/ConfirmationStatus> .
+<https://ontology.revenu.com.br/exchangeos/CycleStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/CycleStatus> .
+<https://ontology.revenu.com.br/exchangeos/DeadlineBand> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/DeadlineBand> .
+<https://ontology.revenu.com.br/exchangeos/EODStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/EODStatus> .
+<https://ontology.revenu.com.br/exchangeos/EventCode> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/EventCode> .
+<https://ontology.revenu.com.br/exchangeos/LimitType> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/LimitType> .
+<https://ontology.revenu.com.br/exchangeos/ModulesPositionDomainSide> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/ModulesPositionDomainSide> .
+<https://ontology.revenu.com.br/exchangeos/ModulesQuoteDomainSide> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/ModulesQuoteDomainSide> .
+<https://ontology.revenu.com.br/exchangeos/Nature> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/Nature> .
+<https://ontology.revenu.com.br/exchangeos/PayInStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/PayInStatus> .
+<https://ontology.revenu.com.br/exchangeos/RFQStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/RFQStatus> .
+<https://ontology.revenu.com.br/exchangeos/ReportStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/ReportStatus> .
+<https://ontology.revenu.com.br/exchangeos/ReportType> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/ReportType> .
+<https://ontology.revenu.com.br/exchangeos/RiskLevel> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/RiskLevel> .
+<https://ontology.revenu.com.br/exchangeos/SettlementVenue> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/SettlementVenue> .
+<https://ontology.revenu.com.br/exchangeos/TradeStatus> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/TradeStatus> .
+<https://ontology.revenu.com.br/exchangeos/TradeType> owl:equivalentClass <https://ontology.revenu.api.br/exchangeos/TradeType> .

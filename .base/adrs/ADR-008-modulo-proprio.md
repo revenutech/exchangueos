@@ -2,7 +2,7 @@
 
 **Code:** `RADR.024.008.01` · alias `ADR-008`
 **Status:** PROPOSED — a decisão já está no código (medido em 2026-12-19 BRT); documento escrito em 2026-12-19, aguarda o aceite do dono
-**Fundamento:** `RONT.024.001.01` (ontologia própria do módulo, com namespace `https://ontology.revenu.com.br/exchangeos/`)
+**Fundamento:** `RONT.024.001.01` (ontologia própria do módulo, com namespace `https://ontology.revenu.api.br/exchangeos/`)
 **Honra:** —
 
 | | |

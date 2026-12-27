@@ -7,7 +7,7 @@
 > aqui, e quem aloca é o dono do dicionário (ledgeros).
 >
 > **Ontologia:** classe em `.base/ontology/`. «—» quer dizer que a ontologia do módulo não tem a classe.
-> **Norma:** `ledgeros:ADR-087` D4 e Anexo C C-05 do `ledgeros:RPLN.050.001.01`. O canvas do contexto é
+> **Norma:** `ledgeros:ADR-087` (`RADR.050.087.01`) D4 e Anexo C C-05 do `ledgeros:RPLN.050.001.01`. O canvas do contexto é
 > o `canvas.yaml` ao lado.
 
 ## Escopo
