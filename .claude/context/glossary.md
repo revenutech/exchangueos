@@ -59,7 +59,7 @@
 
 ## Internal
 
-- **Allenty** — base de contexto da plataforma (DV, revenu-mcp); antigo `cognee-revenu`
+- **Allenty** — base de contexto da plataforma (registro de decisões, revenu-mcp); antigo `cognee-revenu`
 - **RN_FX_NNN** — alias de regra de domínio; catálogo em `.base/rules/index.md` (11 aliases)
 - **RFLW.024.NNN.NN** — Flow code (Revenu FLoW, domain 024 = ExchangeOS)
 - **RPTN** — padrões da plataforma aplicados; ver `.base/patterns/index.md`

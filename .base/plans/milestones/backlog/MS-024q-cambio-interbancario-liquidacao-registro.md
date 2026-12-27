@@ -43,7 +43,7 @@ Fica com o dono, o contador e o jurídico: quem gera o conteúdo do registro de 
 
 ### Etapa 1.3 — Razão (par da MS-M)
 
-- **1.5** `RTSK.024.2205.01` ✏️ Linha-par da **MS-M** (LedgerOS, PRD-24): o interbancário lança no ledgeros pelo contrato evento → COSIF do câmbio, com o IOF a recolher, aplicando o ADR-007 (razão duplo, com o ledgeros como autoridade contábil). O barramento em processo e os publicadores noop dão lugar ao outbox. *Aceite:* teste com dublê do ledgeros: trade liquidado gera lançamento com o COSIF do contrato; o IOF vai para a conta a recolher; sem lançamento confirmado, a liquidação não fecha. *Entrega:* adaptador + outbox + teste. *Escopo:* `internal/container/`, `modules/settlement/`, `pkg/outbox/`. *Depende:* MS-M (RTSK a sair pela DV), `RTSK.080.805.01` (outbox). *Espera:* sessão LedgerOS — contrato evento → COSIF do câmbio. [registro](../registro/README.md)
+- **1.5** `RTSK.024.2205.01` ✏️ Linha-par da **MS-M** (LedgerOS, PRD-24): o interbancário lança no ledgeros pelo contrato evento → COSIF do câmbio, com o IOF a recolher, aplicando o ADR-007 (razão duplo, com o ledgeros como autoridade contábil). O barramento em processo e os publicadores noop dão lugar ao outbox. *Aceite:* teste com dublê do ledgeros: trade liquidado gera lançamento com o COSIF do contrato; o IOF vai para a conta a recolher; sem lançamento confirmado, a liquidação não fecha. *Entrega:* adaptador + outbox + teste. *Escopo:* `internal/container/`, `modules/settlement/`, `pkg/outbox/`. *Depende:* MS-M (RTSK a sair pela Allenty), `RTSK.080.805.01` (outbox). *Espera:* sessão LedgerOS — contrato evento → COSIF do câmbio. [registro](../registro/README.md)
 
 ## Fase 2 — Aceite
 

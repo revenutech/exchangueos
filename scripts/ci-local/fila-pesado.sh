@@ -44,7 +44,7 @@
 # Nível unitário (dono, 2026-11-18; rodada-escopo.sh): RODADA_NIVEL=unitaria ou REVENU_GATE_NIVEL_TESTE=unitaria também
 # entra na pista sem banco; a senha guarda o nível em `nivel_teste` (o `nivel` N1/N2 segue igual), o --status acrescenta
 # «nível=unitária» ao estado e a prova gravada leva «nivel=unitaria».
-# Dono, select no DV em 2026-11-06: até 3 gates com banco juntos, também em warn (revoga «um por vez» de 05/11); critical segue 1.
+# Dono, select no Allenty em 2026-11-06: até 3 gates com banco juntos, também em warn (revoga «um por vez» de 05/11); critical segue 1.
 # Rodada pesada exclusiva e memória da VM do Docker (dono, sessão Baremetal em 2026-11-22, depois do incidente das 00:31
 # BRT: a VM tem 15,6 GB para tudo — malha ~4,4 GB, e2e ~1,5 GB, act —, uma rodada com CockroachDB próprio junto de outra
 # estourou a VM e os CockroachDB caíram juntos, Exited 7). (1) Pesada = toda rodada da pista banco, ou a da leve que

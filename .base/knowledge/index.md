@@ -4,7 +4,7 @@ Todo conhecimento do módulo mora nesta pasta, e nenhum fica fora dela (Allenty 
 
 - **Um assunto, uma pasta `<tema>/`**, em minúsculas com hífen. Na raiz fica só este índice, com `VERSION` e `CHANGELOG.md` se houver. Arquivo solto que já existia e é citado por código ou por outro repositório pode ficar, desde que apareça no índice.
 - **Todo tema tem `README.md`** com origem, data e classe: `publico`, `interno`, `cliente` ou `licenciado`. Dado pessoal não entra.
-- **Tema novo ou mexido:** uma pasta por contexto, `<tema>/<contexto>/README.md`, `VERSION`, `CHANGELOG.md` e o código `RKNW`, reservado pela sessão Allenty no DV. Material recebido vai em `<contexto>/fontes/`.
+- **Tema novo ou mexido:** uma pasta por contexto, `<tema>/<contexto>/README.md`, `VERSION`, `CHANGELOG.md` e o código `RKNW`, reservado pela sessão Allenty. Material recebido vai em `<contexto>/fontes/`.
 - **O que serve a mais de um módulo** mora no repositório `knowledge` e entra aqui só como ponteiro, com o código `RKNW`. Nunca por cópia.
 - **`outbox/`** guarda o que esta sessão manda a outras (Allenty 6865); não é tema.
 
