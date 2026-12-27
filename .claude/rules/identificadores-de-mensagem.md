@@ -29,7 +29,7 @@ Um identificador `AAAA.NNN.NNN.NN` significa **uma** mensagem. Nem o da ISO 2002
 
 O envelope segue a mesma lógica: header divergente entrega o mesmo resultado que identificador errado, e ninguém recebe.
 
-**Fonte:** ADR-060 (`RADR.060.045.01`) e ADR-061 (`RADR.060.046.01`) em `.base/plans/00-governance/decision-records/`; catálogo em `.base/aasc/iso20022/`.
+**Fonte:** ledgeros:ADR-060 (`RADR.060.045.01`) e ledgeros:ADR-061 (`RADR.060.046.01`) em `ledgeros:.base/plans/00-governance/decision-records/`; catálogo em `ledgeros:.base/aasc/iso20022/`.
 
 ### 1.1 A premissa, e o que a torna verificável
 
@@ -81,7 +81,7 @@ O identificador diz QUAL mensagem é; o envelope diz como o consumidor a encontr
 
 | Proibido | Por quê |
 |---|---|
-| Produtor e consumidor com nomes de header diferentes para o mesmo campo | O consumidor lê, não acha, descarta (ADR-061) |
+| Produtor e consumidor com nomes de header diferentes para o mesmo campo | O consumidor lê, não acha, descarta (ledgeros:ADR-061 (`RADR.060.046.01`)) |
 | Descartar mensagem por header ausente em log `Debug` | Em `info`, o padrão, o descarte é invisível: o offset comita, o lag zera e o dado some sem sinal |
 | Publicar sem `msg_def_idr` | É o identificador viajando na mensagem; sem ele o consumidor não tem como resolver o contrato pelo catálogo |
 
@@ -108,7 +108,7 @@ A partir de `tools/msgrepo` do ledgeros:
 
 O `events` reporta quatro achados: **E1** o mesmo evento em dois identificadores; **E2** evento no código de módulo que não é emissor nem consumidor; **E3** emissor declarado cujo código não contém a string; **E4** definição com emissor e `eventos: []`.
 
-**E5 (fato medido, sem decisão).** O código também reporta o **E5**: emissor declarado cujo código CONTÉM o nome do evento e nunca o PRODUZ, medido por parse de AST, a segunda pergunta depois do E3 (`tools/msgrepo/events.go:52`, desde `08305d9b4`, 2026-10-06).
+**E5 (fato medido, sem decisão).** O código também reporta o **E5**: emissor declarado cujo código CONTÉM o nome do evento e nunca o PRODUZ, medido por parse de AST, a segunda pergunta depois do E3 (`ledgeros:tools/msgrepo/events.go:52`, desde `08305d9b4`, 2026-10-06).
 
 **E3 por emissor (`eventos_por_emissor`, desde 3.340.0).** Quando os emissores não publicam os mesmos fatos (a `blkg.002`, em que o investos só responde à ordem e nunca a aceita), a definição declara o mapa `eventos_por_emissor`, que diz quais `eventos:` cada emissor publica; o E3 (e o E5) cobram de cada emissor só esses. Sem o mapa, todo emissor responde por todos os eventos. O E2 não muda. O `validate` reprova o mapa que não fecha (`RN_MSG_021`: chave fora de `emissores:`, evento fora de `eventos:`, evento sem emissor, emissor sem entrada). **Não omita um emissor real para calar um E3**: declare o mapa.
 
@@ -116,7 +116,7 @@ O `MustID` do `revenu-common` derruba o processo no init se o identificador não
 
 ### 4.1 O envelope não tem gate no `msgrepo`
 
-Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a divergência de header do ADR-061 passou por todos eles em verde. Onde não houver gate no módulo (o do socketos está no campo «Imposta por»), a verificação é observar o consumidor de fato receber:
+Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a divergência de header do ledgeros:ADR-061 (`RADR.060.046.01`) passou por todos eles em verde. Onde não houver gate no módulo (o do socketos está no campo «Imposta por»), a verificação é observar o consumidor de fato receber:
 
 - os tópicos que o gateway assina, incluindo os derivados do catálogo (computados, sem literal no fonte), saem de `go run ./cmd/topics` no `src/` do consumidor;
 - `kafka-consumer-groups.sh --describe --group <grupo>` mostra se o grupo consumiu. Três armadilhas medidas em 2026-09-30, que falham de maneira que se lê como resultado: (a) na bancada local o broker atende texto simples na **:9092**, e a :9094 é SASL, onde o comando morre num timeout que parece «broker em baixo»; (b) os grupos do gateway são por **domínio** (`wssgateway-onboarding`, `-identity`, `-ledger`, `-charge`…), e procurar por nome de módulo devolve nada, que parece «não há consumidor»; (c) as ferramentas do broker precisam de `KAFKA_OPTS=` neutralizado, senão a listagem morre num rastreio de Java e imprime 0 tópicos;
@@ -126,11 +126,11 @@ Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a di
 
 **InvestOS (MS-058 § 20).** Catorze de dezessete declarações emitiam elemento raiz inexistente no schema declarado. `secl.010` dizia `ClrMmbrRpt` quando o oficial é `SttlmOblgtnRpt`; `reda.014` dizia `SctiesRpt` quando aquele identificador é `PartyCreationRequest`, mensagem de outro assunto. O XML declarava o namespace da ISO e não validava contra ele. O defeito era latente: nada importava o pacote, então nenhum XML saía. Viraria incidente no dia em que alguém ligasse o builder a um adaptador.
 
-**LedgerOS × AccountOS (MS-057 § 13).** `account.opening_requested` era canônico no `accountos`, onde carrega `acmt.007.001.05`, e canônico no `ledgeros`, onde não carregava identificador nenhum e saía em `ledgeros.account`. A absorção do MS-048 trouxe as mesmas 52 constantes de evento com zero referências a `iso20022`. Os dois gates ficaram verdes, porque cada um olhava um módulo: o `RN_MSG_016` confere que o identificador aparece no código do `accountos`, e aparecia. Um consumidor que assinasse `revenu.acmt.007` não recebia nada do binário do LedgerOS. No mesmo incidente, o espelho: o `wss-gateway` mapeava eventos canônicos em `event_mapper.go` sem o catálogo declará-lo consumidor; havia gate para consumidor declarado que não consome (`RN_MSG_019`) e nenhum para o contrário. (Esse espelho está encerrado desde 2026-09-17, RI-1371: o catálogo declara o gateway em `consumidores:` em ~139 definições, nunca como emissor, e a safra RI-1355 a 1365 ligou 125 eventos ao catálogo do gateway via `MustID`.)
+**LedgerOS × AccountOS (`RMLS.060.055.01` (MS-057) § 13).** `account.opening_requested` era canônico no `accountos`, onde carrega `acmt.007.001.05`, e canônico no `ledgeros`, onde não carregava identificador nenhum e saía em `ledgeros.account`. A absorção do `RMLS.060.047.01` (MS-048) trouxe as mesmas 52 constantes de evento com zero referências a `iso20022`. Os dois gates ficaram verdes, porque cada um olhava um módulo: o `RN_MSG_016` confere que o identificador aparece no código do `accountos`, e aparecia. Um consumidor que assinasse `revenu.acmt.007` não recebia nada do binário do LedgerOS. No mesmo incidente, o espelho: o `wss-gateway` mapeava eventos canônicos em `event_mapper.go` sem o catálogo declará-lo consumidor; havia gate para consumidor declarado que não consome (`RN_MSG_019`) e nenhum para o contrário. (Esse espelho está encerrado desde 2026-09-17, RI-1371: o catálogo declara o gateway em `consumidores:` em ~139 definições, nunca como emissor, e a safra RI-1355 a 1365 ligou 125 eventos ao catálogo do gateway via `MustID`.)
 
 **AuthorityOS (MS-058 § 19).** Transferência de reservas modelada em três lugares, duas delas com entidades Go distintas dentro do mesmo módulo, e sem UETR. A pergunta «esta transferência já aconteceu?» tinha duas respostas possíveis.
 
-**onboardos × wss-gateway (ADR-061).** O `onboardos` publicava em `revenu.xkyc.001` com headers CloudEvents (`ce_type`, `ce_source`, `ce_id`) mais `msg_def_idr`; o `wss-gateway` lia `event_type`, `aggregate_id` e `tenant_id`. Tópico certo, identificador certo, catálogo declarando o gateway como consumidor, e o evento descartado em silêncio. Nenhum sinal usual acusava: o produtor logava sucesso, o tópico tinha a mensagem, o grupo de consumo mostrava `LAG 0`, e o `LAG 0` era literalmente verdade: o gateway consumia e jogava fora.
+**onboardos × wss-gateway (ledgeros:ADR-061 (`RADR.060.046.01`)).** O `onboardos` publicava em `revenu.xkyc.001` com headers CloudEvents (`ce_type`, `ce_source`, `ce_id`) mais `msg_def_idr`; o `wss-gateway` lia `event_type`, `aggregate_id` e `tenant_id`. Tópico certo, identificador certo, catálogo declarando o gateway como consumidor, e o evento descartado em silêncio. Nenhum sinal usual acusava: o produtor logava sucesso, o tópico tinha a mensagem, o grupo de consumo mostrava `LAG 0`, e o `LAG 0` era literalmente verdade: o gateway consumia e jogava fora.
 
 ## 6. Anti-padrões
 
