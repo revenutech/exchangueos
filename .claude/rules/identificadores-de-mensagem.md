@@ -16,7 +16,7 @@ paths:
   - "seeds/12_compliance_admin.sql"
 ---
 
-<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ fd0b83a9d63f (sha256 4b3468afea6a) por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (DV 17367). -->
+<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ 4255aed6e686 (sha256 db43fb605dbf) · corpo a378bd4520a1 por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (Allenty 17367). -->
 # Regra: Identificadores de mensagem não se substituem
 
 > `RRUL.060.027.01` · PROPOSED · dona da norma: LedgerOS. Os caminhos sem repositório são do ledgeros.
@@ -124,11 +124,11 @@ Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a di
 
 ## 5. Racional: os incidentes que originaram a regra
 
-**InvestOS (`RMLS.060.071.01` (MS-058) § 20).** Catorze de dezessete declarações emitiam elemento raiz inexistente no schema declarado. `secl.010` dizia `ClrMmbrRpt` quando o oficial é `SttlmOblgtnRpt`; `reda.014` dizia `SctiesRpt` quando aquele identificador é `PartyCreationRequest`, mensagem de outro assunto. O XML declarava o namespace da ISO e não validava contra ele. O defeito era latente: nada importava o pacote, então nenhum XML saía. Viraria incidente no dia em que alguém ligasse o builder a um adaptador.
+**InvestOS (`RMLS.060.071.01` (ledgeros:MS-058) § 20).** Catorze de dezessete declarações emitiam elemento raiz inexistente no schema declarado. `secl.010` dizia `ClrMmbrRpt` quando o oficial é `SttlmOblgtnRpt`; `reda.014` dizia `SctiesRpt` quando aquele identificador é `PartyCreationRequest`, mensagem de outro assunto. O XML declarava o namespace da ISO e não validava contra ele. O defeito era latente: nada importava o pacote, então nenhum XML saía. Viraria incidente no dia em que alguém ligasse o builder a um adaptador.
 
 **LedgerOS × AccountOS (`RMLS.060.055.01` (MS-057) § 13).** `account.opening_requested` era canônico no `accountos`, onde carrega `acmt.007.001.05`, e canônico no `ledgeros`, onde não carregava identificador nenhum e saía em `ledgeros.account`. A absorção do `RMLS.060.047.01` (MS-048) trouxe as mesmas 52 constantes de evento com zero referências a `iso20022`. Os dois gates ficaram verdes, porque cada um olhava um módulo: o `RRUL.060.083.01` (RN_MSG_016) confere que o identificador aparece no código do `accountos`, e aparecia. Um consumidor que assinasse `revenu.acmt.007` não recebia nada do binário do LedgerOS. No mesmo incidente, o espelho: o `wss-gateway` mapeava eventos canônicos em `event_mapper.go` sem o catálogo declará-lo consumidor; havia gate para consumidor declarado que não consome (`RRUL.060.086.01`, RN_MSG_019) e nenhum para o contrário. (Esse espelho está encerrado desde 2026-09-17, RI-1371: o catálogo declara o gateway em `consumidores:` em ~139 definições, nunca como emissor, e a safra RI-1355 a 1365 ligou 125 eventos ao catálogo do gateway via `MustID`.)
 
-**AuthorityOS (`RMLS.060.071.01` (MS-058) § 19).** Transferência de reservas modelada em três lugares, duas delas com entidades Go distintas dentro do mesmo módulo, e sem UETR. A pergunta «esta transferência já aconteceu?» tinha duas respostas possíveis.
+**AuthorityOS (`RMLS.060.071.01` (ledgeros:MS-058) § 19).** Transferência de reservas modelada em três lugares, duas delas com entidades Go distintas dentro do mesmo módulo, e sem UETR. A pergunta «esta transferência já aconteceu?» tinha duas respostas possíveis.
 
 **onboardos × wss-gateway (ledgeros:ADR-061 (`RADR.060.046.01`)).** O `onboardos` publicava em `revenu.xkyc.001` com headers CloudEvents (`ce_type`, `ce_source`, `ce_id`) mais `msg_def_idr`; o `wss-gateway` lia `event_type`, `aggregate_id` e `tenant_id`. Tópico certo, identificador certo, catálogo declarando o gateway como consumidor, e o evento descartado em silêncio. Nenhum sinal usual acusava: o produtor logava sucesso, o tópico tinha a mensagem, o grupo de consumo mostrava `LAG 0`, e o `LAG 0` era literalmente verdade: o gateway consumia e jogava fora.
 
@@ -148,7 +148,7 @@ Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a di
 
 ## Exceções
 
-### E-1 — A trilha de auditoria do identityos fica fora do catálogo (DV 16375)
+### E-1 — A trilha de auditoria do identityos fica fora do catálogo (Allenty 16375)
 
 - **Tópico:** só `identityos.audit` (o produtor é o `AuditKafkaProducer` do identityos). Os outros tópicos legados do identityos NÃO entram: `identityos.session` passa à `xidn.025.001.01`, `identityos.consent` à `xidn.026.001.01` e `identityos.document` sai.
 - **O que é:** a trilha de auditoria, e não fato de domínio. Cada linha da tabela de auditoria (só inserção, encadeada por hash) sai pelo changefeed. O vocabulário é o das ações de auditoria (`UPPER_SNAKE_CASE`, incluindo os prefixos `KC_<tipo>` do Keycloak), que não é enumerável pelo catálogo.
@@ -159,4 +159,4 @@ Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a di
   3. dado pessoal direto no corpo além do que a trilha já carrega pelas regras de PII do identityos;
   4. criar outro tópico «de auditoria» sob esta exceção.
 - **Consumidor hoje:** o socketos, para avisos de segurança no `/ws/identity/stream`. O uso de `SESSION_EXPIRED` e `CONSENT_EXPIRED` dali sai quando a socketos migrar para a `xidn.025` e a `xidn.026`.
-- **Saída:** a exceção é revista quando a decisão de plataforma do SIEM (DV 16168) definir o transporte da trilha. E cai, ação por ação, para qualquer ação que um módulo passe a usar como gatilho de negócio: essa ação vira fato catalogado.
+- **Saída:** a exceção é revista quando a decisão de plataforma do SIEM (Allenty 16168) definir o transporte da trilha. E cai, ação por ação, para qualquer ação que um módulo passe a usar como gatilho de negócio: essa ação vira fato catalogado.

@@ -1,4 +1,4 @@
-<!-- GERADO por contexto project · fonte RRUL.091.028.01, RRUL.091.029.01, RFND (cláusulas ACEITES) · sha256 28cbe4ab9f46847741611eaa1caab043dacdadd8f07416ce74af5e9585160ebd · 2026-12-21 BRT · não editar: altere o canónico -->
+<!-- GERADO por contexto project · fonte RRUL.091.028.01, RRUL.091.029.01, RFND (cláusulas ACEITES) · sha256 adcf26c7127e9a7213db60243bfb9ba6725dcd45ae143a60cf72a0ace29626c5 · 2026-12-27 BRT · não editar: altere o canónico -->
 # Conferir as fundações antes de propor um ADR ou um desenho (exchangeos)
 
 Antes de propor um ADR, um padrão, uma regra, um fluxo ou um desenho neste repo:
@@ -33,7 +33,7 @@ Antes de propor um ADR, um padrão, uma regra, um fluxo ou um desenho neste repo
 - `FND-046` — **C01** Classes declaradas · **C02** Evidência do CSN · **C03** Dual-feed real · **C04** Medição nível 3 · **C05** PUE medido · **C06** ITEUsv · **C07** BIA completa · **C08** Cenários com plano · **C09** Riscos · **C10** Acesso físico
 - `FND-047` — **C01** Escopo do SMS declarado · **C02** Catálogo publicado · **C03** Incidentes rastreados · **C04** Mudanças rastreadas · **C05** Emergencial registrada · **C06** Automação com guardrails · **C07** Playbooks testados · **C08** Notificação · **C09** Relatório de governança · **C10** Obrigações BCB · **C11** Auditoria interna · **C12** Melhoria contínua
 
-### cardos-revenu (âmbito plataforma, valem para todo módulo (DV 8087); `cardos-revenu@main`, 3)
+### cardos-revenu (âmbito plataforma, valem para todo módulo (Allenty 8087); `cardos-revenu@main`, 3)
 
 - `FND-020` — **C05** Dinheiro nunca em ponto flutuante: `decimal` com a moeda junto (`Money`)
 - `FND-022` — **C09** (I-04) O PAN cru nunca aparece em logs, eventos, respostas (só mascarado) nem mensagens de erro
