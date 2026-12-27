@@ -16,7 +16,7 @@ paths:
   - "seeds/12_compliance_admin.sql"
 ---
 
-<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ a5d7294e0532 (sha256 0ee05f10d924) por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (DV 17367). -->
+<!-- GERADO de ledgeros .base/rules/identificadores-de-mensagem.md @ fd0b83a9d63f (sha256 4b3468afea6a) por allenty tools/contexto/regra_mensagens.py. Não edite à mão: mude a regra no ledgeros (DV 17367). -->
 # Regra: Identificadores de mensagem não se substituem
 
 > `RRUL.060.027.01` · PROPOSED · dona da norma: LedgerOS. Os caminhos sem repositório são do ledgeros.
@@ -35,7 +35,7 @@ O envelope segue a mesma lógica: header divergente entrega o mesmo resultado qu
 
 A regra é sobre o identificador. A premissa que ela serve é maior, e está no `README.md` do catálogo:
 
-> **Um fato de negócio tem UMA definição, independentemente de quantos módulos o emitem.** (`RN_MSG_004`)
+> **Um fato de negócio tem UMA definição, independentemente de quantos módulos o emitem.** (`RRUL.060.071.01`, RN_MSG_004)
 
 O emissor não entra no identificador: vive no BAH, campo `Fr`. É isso que permite que uma definição sirva a vários módulos em vez de gerar uma por emissor.
 
@@ -44,7 +44,7 @@ Três camadas sustentam a premissa, e elas não têm a mesma força:
 | Camada | Quem garante | Força |
 |---|---|---|
 | unicidade do **identificador** | um diretório por identificador | inviolável |
-| duas definições com o mesmo **nome** | `RN_MSG_004`, igualdade de string normalizada | heurística: não pega duplicação semântica, e isso é julgamento do SEG |
+| duas definições com o mesmo **nome** | `RRUL.060.071.01` (RN_MSG_004), igualdade de string normalizada | heurística: não pega duplicação semântica, e isso é julgamento do SEG |
 | o nome do **evento** | campo `eventos:` + `msgrepo events` | desde 2026-08-01 |
 
 A terceira é a que liga o catálogo ao código. O `definition.yaml` declarava `emissores` e `consumidores` (nomes de MÓDULO) e nada sobre o nome do evento; a correspondência vivia só no mapa Go de cada módulo, e todo comando do `msgrepo` recebia `--module`. Nenhum cruzava dois módulos, então nenhum podia comparar. Ao registrar mensagem, declare `--events` com o nome canônico do fato no código: sem ele, o catálogo sabe que a mensagem existe e não sabe que fato ela representa.
@@ -57,7 +57,7 @@ A terceira é a que liga o catálogo ao código. O `definition.yaml` declarava `
 |---|---|
 | Declarar `urn:iso:std:iso:20022:tech:xsd:X` para XML que não valida contra o XSD de `X` | Uma contraparte que resolva o namespace espera uma mensagem e recebe outra |
 | Usar um identificador ISO com significado próprio | O identificador é global; o significado não é nosso para redefinir |
-| Alocar identificador dentro de business area da ISO | `RN_MSG_008`: a ISO pode alocar o mesmo número amanhã |
+| Alocar identificador dentro de business area da ISO | `RRUL.060.075.01` (RN_MSG_008): a ISO pode alocar o mesmo número amanhã |
 | Trocar a versão sem trocar o identificador | Em `AAAA.NNN.NNN.NN` o último par É a versão; mudança incompatível vira `+1` |
 
 **Obrigatório:** mensagem ISO entra como **classe A**, adotada por referência, com o XSD oficial versionado e verificável. O `msgrepo xsd` confere.
@@ -70,7 +70,7 @@ A mesma regra, sem exceção. `blkg.008.001.01` não é menos contrato por ser n
 |---|---|
 | Reaproveitar identificador `WITHDRAWN` | Um consumidor antigo interpretaria a mensagem nova com o schema velho |
 | Mudar o significado de um identificador registrado | Registrar é publicar; republicar outra coisa no mesmo endereço é o defeito |
-| Criar uma segunda definição para um fato já registrado | `RN_MSG_004`: um fato, uma definição. O emissor vive no BAH, não no identificador |
+| Criar uma segunda definição para um fato já registrado | `RRUL.060.071.01` (RN_MSG_004): um fato, uma definição. O emissor vive no BAH, não no identificador |
 | Usar o nome do evento como nome de tópico e vice-versa | São coisas diferentes: o tópico deriva da BASE do identificador, o subject do identificador completo |
 
 **Renomear a ÁREA é permitido** enquanto a mensagem não estiver registrada; depois, é `msgrepo realloc`, e só até o marco de imutabilidade.
@@ -102,7 +102,7 @@ A partir de `tools/msgrepo` do ledgeros:
 | Comando | O que confere |
 |---|---|
 | `go run . xsd --repo ../../.base/aasc/iso20022` | o identificador existe e o XSD confere (classe A) |
-| `go run . validate --repo ../../.base/aasc/iso20022` | as invariantes do catálogo, incluindo `RN_MSG_004`, `RN_MSG_008` e `RN_MSG_021` |
+| `go run . validate --repo ../../.base/aasc/iso20022` | as invariantes do catálogo, incluindo `RRUL.060.071.01` (RN_MSG_004), `RRUL.060.075.01` (RN_MSG_008) e `RRUL.060.088.01` (RN_MSG_021) |
 | `go run . drift --module <módulo> --src <caminho> --repo ../../.base/aasc/iso20022` | o código não emite evento fora do catálogo |
 | `go run . events --repo ../../.base/aasc/iso20022` | o MESMO evento em dois módulos: a única varredura cruzada do CLI, que lê o `modules.yaml` e cruza os repositórios |
 
@@ -110,7 +110,7 @@ O `events` reporta quatro achados: **E1** o mesmo evento em dois identificadores
 
 **E5 (fato medido, sem decisão).** O código também reporta o **E5**: emissor declarado cujo código CONTÉM o nome do evento e nunca o PRODUZ, medido por parse de AST, a segunda pergunta depois do E3 (`ledgeros:tools/msgrepo/events.go:52`, desde `08305d9b4`, 2026-10-06).
 
-**E3 por emissor (`eventos_por_emissor`, desde 3.340.0).** Quando os emissores não publicam os mesmos fatos (a `blkg.002`, em que o investos só responde à ordem e nunca a aceita), a definição declara o mapa `eventos_por_emissor`, que diz quais `eventos:` cada emissor publica; o E3 (e o E5) cobram de cada emissor só esses. Sem o mapa, todo emissor responde por todos os eventos. O E2 não muda. O `validate` reprova o mapa que não fecha (`RN_MSG_021`: chave fora de `emissores:`, evento fora de `eventos:`, evento sem emissor, emissor sem entrada). **Não omita um emissor real para calar um E3**: declare o mapa.
+**E3 por emissor (`eventos_por_emissor`, desde 3.340.0).** Quando os emissores não publicam os mesmos fatos (a `blkg.002`, em que o investos só responde à ordem e nunca a aceita), a definição declara o mapa `eventos_por_emissor`, que diz quais `eventos:` cada emissor publica; o E3 (e o E5) cobram de cada emissor só esses. Sem o mapa, todo emissor responde por todos os eventos. O E2 não muda. O `validate` reprova o mapa que não fecha (`RRUL.060.088.01` (RN_MSG_021): chave fora de `emissores:`, evento fora de `eventos:`, evento sem emissor, emissor sem entrada). **Não omita um emissor real para calar um E3**: declare o mapa.
 
 O `MustID` do `revenu-common` derruba o processo no init se o identificador não estiver no catálogo. É deliberado: processo que sobe emitindo mensagem fora do catálogo é pior que processo que não sobe.
 
@@ -124,11 +124,11 @@ Nenhum dos comandos acima confere ENVELOPE: todos param no identificador, e a di
 
 ## 5. Racional: os incidentes que originaram a regra
 
-**InvestOS (MS-058 § 20).** Catorze de dezessete declarações emitiam elemento raiz inexistente no schema declarado. `secl.010` dizia `ClrMmbrRpt` quando o oficial é `SttlmOblgtnRpt`; `reda.014` dizia `SctiesRpt` quando aquele identificador é `PartyCreationRequest`, mensagem de outro assunto. O XML declarava o namespace da ISO e não validava contra ele. O defeito era latente: nada importava o pacote, então nenhum XML saía. Viraria incidente no dia em que alguém ligasse o builder a um adaptador.
+**InvestOS (`RMLS.060.071.01` (MS-058) § 20).** Catorze de dezessete declarações emitiam elemento raiz inexistente no schema declarado. `secl.010` dizia `ClrMmbrRpt` quando o oficial é `SttlmOblgtnRpt`; `reda.014` dizia `SctiesRpt` quando aquele identificador é `PartyCreationRequest`, mensagem de outro assunto. O XML declarava o namespace da ISO e não validava contra ele. O defeito era latente: nada importava o pacote, então nenhum XML saía. Viraria incidente no dia em que alguém ligasse o builder a um adaptador.
 
-**LedgerOS × AccountOS (`RMLS.060.055.01` (MS-057) § 13).** `account.opening_requested` era canônico no `accountos`, onde carrega `acmt.007.001.05`, e canônico no `ledgeros`, onde não carregava identificador nenhum e saía em `ledgeros.account`. A absorção do `RMLS.060.047.01` (MS-048) trouxe as mesmas 52 constantes de evento com zero referências a `iso20022`. Os dois gates ficaram verdes, porque cada um olhava um módulo: o `RN_MSG_016` confere que o identificador aparece no código do `accountos`, e aparecia. Um consumidor que assinasse `revenu.acmt.007` não recebia nada do binário do LedgerOS. No mesmo incidente, o espelho: o `wss-gateway` mapeava eventos canônicos em `event_mapper.go` sem o catálogo declará-lo consumidor; havia gate para consumidor declarado que não consome (`RN_MSG_019`) e nenhum para o contrário. (Esse espelho está encerrado desde 2026-09-17, RI-1371: o catálogo declara o gateway em `consumidores:` em ~139 definições, nunca como emissor, e a safra RI-1355 a 1365 ligou 125 eventos ao catálogo do gateway via `MustID`.)
+**LedgerOS × AccountOS (`RMLS.060.055.01` (MS-057) § 13).** `account.opening_requested` era canônico no `accountos`, onde carrega `acmt.007.001.05`, e canônico no `ledgeros`, onde não carregava identificador nenhum e saía em `ledgeros.account`. A absorção do `RMLS.060.047.01` (MS-048) trouxe as mesmas 52 constantes de evento com zero referências a `iso20022`. Os dois gates ficaram verdes, porque cada um olhava um módulo: o `RRUL.060.083.01` (RN_MSG_016) confere que o identificador aparece no código do `accountos`, e aparecia. Um consumidor que assinasse `revenu.acmt.007` não recebia nada do binário do LedgerOS. No mesmo incidente, o espelho: o `wss-gateway` mapeava eventos canônicos em `event_mapper.go` sem o catálogo declará-lo consumidor; havia gate para consumidor declarado que não consome (`RRUL.060.086.01`, RN_MSG_019) e nenhum para o contrário. (Esse espelho está encerrado desde 2026-09-17, RI-1371: o catálogo declara o gateway em `consumidores:` em ~139 definições, nunca como emissor, e a safra RI-1355 a 1365 ligou 125 eventos ao catálogo do gateway via `MustID`.)
 
-**AuthorityOS (MS-058 § 19).** Transferência de reservas modelada em três lugares, duas delas com entidades Go distintas dentro do mesmo módulo, e sem UETR. A pergunta «esta transferência já aconteceu?» tinha duas respostas possíveis.
+**AuthorityOS (`RMLS.060.071.01` (MS-058) § 19).** Transferência de reservas modelada em três lugares, duas delas com entidades Go distintas dentro do mesmo módulo, e sem UETR. A pergunta «esta transferência já aconteceu?» tinha duas respostas possíveis.
 
 **onboardos × wss-gateway (ledgeros:ADR-061 (`RADR.060.046.01`)).** O `onboardos` publicava em `revenu.xkyc.001` com headers CloudEvents (`ce_type`, `ce_source`, `ce_id`) mais `msg_def_idr`; o `wss-gateway` lia `event_type`, `aggregate_id` e `tenant_id`. Tópico certo, identificador certo, catálogo declarando o gateway como consumidor, e o evento descartado em silêncio. Nenhum sinal usual acusava: o produtor logava sucesso, o tópico tinha a mensagem, o grupo de consumo mostrava `LAG 0`, e o `LAG 0` era literalmente verdade: o gateway consumia e jogava fora.
 
