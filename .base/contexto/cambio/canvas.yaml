@@ -126,6 +126,9 @@ assumptions:
   - >-
     Os 14 bounded contexts da ADR-010 (PROPOSED) são módulos de um contexto só até haver exceção declarada
     (ADR-087 P1; C-09). amendment e settlement ainda não têm código.
+  - >-
+    O alias RN_FX_NNN é só deste módulo (DV 15348). No treasuryos o prefixo passou a RN_TFX e no investos a
+    RN_IFX; os códigos RRUL não mudaram.
 
 verification_metrics:
   - Operação de câmbio liquidada sem lançamento no LedgerOS (alvo 0; hoje nenhum lançamento sai do módulo).
@@ -150,6 +153,3 @@ open_questions:
   - >-
     O fetcher da PTAX (modules/refdata/infrastructure/olinda) e a submissão ao BCB (pkg/bacen/submission) não
     têm chamador fora de teste: as arestas com o BCB entram quando forem ligadas.
-  - >-
-    O RN_FX_NNN existe em três módulos (exchangeos, treasuryos e investos) com sentidos diferentes. Quem
-    renomeia? Aqui valem os códigos RRUL.

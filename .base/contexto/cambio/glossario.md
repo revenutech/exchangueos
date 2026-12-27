@@ -75,5 +75,5 @@ As decisões T-D e D são do dono (2026-10-26) e estão em `treasuryos:.base/pla
 
 - **Posição:** aqui é a de câmbio, por moeda. No TreasuryOS é a de liquidez; no InvestOS, a da carteira.
 - **Negócio (*deal*) e operação (*trade*):** o `FXDeal` é do TreasuryOS (mesa); o `FXTrade` é daqui.
-- **`RN_FX_NNN`:** o mesmo alias existe aqui, no treasuryos e no investos com sentidos diferentes. Cite o código
-  (`RRUL.221.*`, `RRUL.223.*` e `RRUL.228.*` aqui).
+- **`RN_FX_NNN`:** o prefixo é só deste módulo (DV 15348). As regras de câmbio do treasuryos são `RN_TFX_NNN` e as do
+  investos, `RN_IFX_NNN`. Fora daqui, cite o código (`RRUL.221.*`, `RRUL.223.*` e `RRUL.228.*` aqui).

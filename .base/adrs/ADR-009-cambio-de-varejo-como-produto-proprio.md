@@ -10,7 +10,7 @@
 | **Data** | 2026-10-23 |
 | **Contexto** | Decisão C3 do dono (2026-10-22) em `onboardos-revenu-integracao-mobile/.base/plans/integracao-mobile-tempo-real/README.md`: câmbio entra no app desde o início · pré-requisito de onboardos `MS-163 2.3` (`RMLS.426.008.01`) (`RTSK.080.823.01`) do programa `integracao-mobile-tempo-real` |
 | **Supersede** | Nada |
-| **Relacionados** | `ADR-002` (`fxtr`-only na borda) · `ADR-007` (dual-ledger: `ledgeros` como autoridade contábil) · § 3.3.3 do baremetal (treasuryos: FX de mesa é 283) · onboardos `RMLS.426.008.01` (MS-163) 2.2 (outbox → Kafka de `quote.*`/`trade.*`) · onboardos `RMLS.408.004.01` (MS-164) 7.2 (grupo `/mobile/v1/exchangeos` no gateway) · onboardos `RMLS.426.009.01` (MS-165) fase 9 (posse no módulo + teste IDOR) · **onboardos `RMLS.407.002.01` (MS-200)..202** `limites-de-operacao` (RiskOS como gestor único de limites — a onboardos `MS-201 3.5` (`RMLS.408.005.01`) já cita esta ADR) |
+| **Relacionados** | `ADR-002` (`fxtr`-only na borda) · `ADR-007` (dual-ledger: `ledgeros` como autoridade contábil) · § 3.3.3 do baremetal (treasuryos: FX de mesa é 283) · onboardos `RMLS.426.008.01` (MS-163) 2.2 (outbox → Kafka de `quote.*`/`trade.*`) · onboardos `RMLS.408.004.01` (MS-164) 7.2 (grupo `/mobile/v1/exchangeos` no gateway) · onboardos `RMLS.426.009.01` (MS-165) fase 9 (posse no módulo + teste IDOR) · **onboardos `RMLS.407.002.01` (MS-200), `RMLS.408.005.01` (MS-201) e `RMLS.414.004.01` (MS-202)** `limites-de-operacao` (RiskOS como gestor único de limites — a onboardos `MS-201 3.5` (`RMLS.408.005.01`) já cita esta ADR) |
 
 ## Contexto
 
@@ -117,7 +117,7 @@ Dentro do teto eFX, três limites compostos:
 - **Fracionamento proibido** (Res. BCB 277 arts. 29, 49): o cliente **não** pode dividir uma intenção acima do teto em duas operações menores no mesmo dia para burlar o eFX. O cálculo da cota diária é por janela de 24 h, não por «uma operação aceita, zero contador». Teste de aceite: `TestRetailFX_SplitOperationRefused` (origem: onboardos `RMLS.408.005.01` (MS-201) 3.5).
 
 **Forward reference (não decidido nesta ADR).** O plano
-`onboardos-revenu-limites/.base/plans/limites-de-operacao` (onboardos `RMLS.407.002.01` (MS-200)..202,
+`onboardos-revenu-limites/.base/plans/limites-de-operacao` (onboardos `RMLS.407.002.01` (MS-200), `RMLS.408.005.01` (MS-201) e `RMLS.414.004.01` (MS-202),
 aguardando OK do dono) propõe que os três limites deste parágrafo virem
 dimensões do **gestor único de limites no RiskOS**, consultado pelo
 exchangeos antes de confirmar o trade (falha fechada). A onboardos `MS-201 3.5` (`RMLS.408.005.01`)
