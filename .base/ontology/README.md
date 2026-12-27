@@ -26,7 +26,7 @@ go to `shapes/`.
 
 Per Allenty convention, each TTL carries:
 
-- `owl:versionIRI` — e.g. `http://exchangeos.revenu.tech/ontology/trade/1.2.0`
+- `owl:versionIRI` — e.g. `https://ontology.revenu.api.br/exchangeos/trade/1.2.0`
 - `owl:versionInfo` — same semver
 - `dct:title` bilingual labels (en/pt)
 

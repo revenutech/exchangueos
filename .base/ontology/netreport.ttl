@@ -2,12 +2,12 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
-@prefix exos:   <http://exchangeos.revenu.tech/ontology/netreport#> .
-@prefix exosc:  <http://exchangeos.revenu.tech/ontology/cls_settlement#> .
+@prefix exos:   <https://ontology.revenu.api.br/exchangeos/netreport#> .
+@prefix exosc:  <https://ontology.revenu.api.br/exchangeos/cls_settlement#> .
 
-<http://exchangeos.revenu.tech/ontology/netreport>
+<https://ontology.revenu.api.br/exchangeos/netreport>
     a owl:Ontology ;
-    owl:versionIRI <http://exchangeos.revenu.tech/ontology/netreport/1.2.0> ;
+    owl:versionIRI <https://ontology.revenu.api.br/exchangeos/netreport/1.2.0> ;
     dct:identifier "RONT.024.004.01" ;
     owl:versionInfo "01" ;
     dct:hasVersion "1.2.0" ;

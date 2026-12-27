@@ -7,9 +7,9 @@ glob: ".base/ontology/**/*.ttl"
 ## Conventions
 - OWL 2 DL profile compliant
 - Header com `owl:versionIRI` + `owl:versionInfo "1.2.0"` + bilingual labels (en/pt)
-- Namespace `http://exchangeos.revenu.tech/ontology/<modulo>#`
+- Namespace `https://ontology.revenu.api.br/exchangeos/<modulo>#`
 - Per-module file (1 modulo = 1 TTL no core/)
-- Reuso LedgerOS via `owl:imports <http://ledgeros.revenu.tech/ontology/finance>`
+- Reuso LedgerOS via `owl:imports <https://ontology.revenu.api.br/ledgeros/finance>`
 
 ## Validation
 - pyshacl validate em CI

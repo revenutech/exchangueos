@@ -4,11 +4,11 @@
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
 @prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
-@prefix exos:   <http://exchangeos.revenu.tech/ontology/refdata#> .
+@prefix exos:   <https://ontology.revenu.api.br/exchangeos/refdata#> .
 
-<http://exchangeos.revenu.tech/ontology/refdata>
+<https://ontology.revenu.api.br/exchangeos/refdata>
     a owl:Ontology ;
-    owl:versionIRI <http://exchangeos.revenu.tech/ontology/refdata/1.2.0> ;
+    owl:versionIRI <https://ontology.revenu.api.br/exchangeos/refdata/1.2.0> ;
     dct:identifier "RONT.024.008.01" ;
     owl:versionInfo "01" ;
     dct:hasVersion "1.2.0" ;

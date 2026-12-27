@@ -2,11 +2,11 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
-@prefix exos:   <http://exchangeos.revenu.tech/ontology/risk#> .
+@prefix exos:   <https://ontology.revenu.api.br/exchangeos/risk#> .
 
-<http://exchangeos.revenu.tech/ontology/risk>
+<https://ontology.revenu.api.br/exchangeos/risk>
     a owl:Ontology ;
-    owl:versionIRI <http://exchangeos.revenu.tech/ontology/risk/1.2.0> ;
+    owl:versionIRI <https://ontology.revenu.api.br/exchangeos/risk/1.2.0> ;
     dct:identifier "RONT.024.009.01" ;
     owl:versionInfo "01" ;
     dct:hasVersion "1.2.0" ;

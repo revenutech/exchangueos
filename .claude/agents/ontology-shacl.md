@@ -20,7 +20,7 @@ Especialista em ontologia semantica ExchangeOS. Mantém a ontologia do módulo e
 
 ## Conventions & Rules
 
-- Namespace `http://exchangeos.revenu.tech/ontology/<modulo>#`
+- Namespace `https://ontology.revenu.api.br/exchangeos/<modulo>#`
 - Per-module versionInfo `1.2.0` no header
 - OWL 2 DL profile compliant (validate via Apache Jena)
 - SHACL pyshacl validate em CI
