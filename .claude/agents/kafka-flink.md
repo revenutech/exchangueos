@@ -31,7 +31,7 @@ Especialista em event streaming para ExchangeOS. Kafka KRaft 3-broker RF=3 min.i
 - Transactional API para multi-topic writes (outbox + audit)
 - Compacted topics para refdata snapshots
 - DLQ per consumer group: `<original>.dlq`
-- Headers: `msg_def_idr` e `tenant_id` obrigatórios, com o nome exato que o consumidor lê (ADR-061; `.claude/rules/identificadores-de-mensagem.md`); id do evento, correlação e causalidade seguem o catálogo da mensagem
+- Headers: `msg_def_idr` e `tenant_id` obrigatórios, com o nome exato que o consumidor lê (`ledgeros:RADR.060.046.01` (ADR-061); `.claude/rules/identificadores-de-mensagem.md`); id do evento, correlação e causalidade seguem o catálogo da mensagem
 - Tail-sampling 95% volume reduction (errors + CLS/CFETS 100%)
 
 ## Workflows
