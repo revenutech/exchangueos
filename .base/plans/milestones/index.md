@@ -59,6 +59,8 @@ Ver [`roadmap/status-dashboard.md`](../roadmap/status-dashboard.md) para tabela 
 
 ### MS-023 — Cycle: planning + scaffolding (DELIVERED 100%)
 
+**Code:** `RMLS.024.027.01` (Allenty 17935). O ciclo não tem arquivo próprio; o `FFF` 027 não repete o número do alias porque o 023 é da MS-024r.
+
 26 milestones MS-023a..x + 2 sub-milestones (MS-023d2, MS-023f2). All in `delivered/`.
 
 ### MS-024 — Cycle: production hardening (21 milestones; MS-024a, e, h, l e n DELIVERED, as outras 16 BACKLOG)
@@ -89,7 +91,7 @@ Mapping each milestone to the gap it closes from the v4.19.0 honesty review:
 | MS-024t | Remessa e conta de não residente (MS BH) | no remittance, vostro or non-resident account lines (RMLS.024.025.01, 2026-11-29) |
 | MS-024u | Trade finance (MS BE) | no ACC/ACE, letter of credit, guarantee or documentary collection (RMLS.024.026.01, 2026-11-29) |
 
-### MS-023 file inventory (in `delivered/`)
+### MS-023 (`RMLS.024.027.01`) file inventory (in `delivered/`)
 
 | Folder | Code | File |
 |--------|------|------|

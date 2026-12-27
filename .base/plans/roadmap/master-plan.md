@@ -5,7 +5,7 @@
 
 ## Ciclos
 
-- **MS-023 — Planning + scaffolding + foundations** — 26 milestones, todos em `milestones/delivered/`. Conteúdo: arquitetura, contratos, domain layers, application services, ISO 20022 toolkit, pricing engine, BACEN classifier+IOF, scaffold de Helm/Terraform/ArgoCD/Argo Rollouts/SLSA L3, governança ISO 27001 + LGPD + chaos + FinOps. **Não significa rodando em produção.**
+- **MS-023 — Planning + scaffolding + foundations** (`RMLS.024.027.01`) — 26 milestones, todos em `milestones/delivered/`. Conteúdo: arquitetura, contratos, domain layers, application services, ISO 20022 toolkit, pricing engine, BACEN classifier+IOF, scaffold de Helm/Terraform/ArgoCD/Argo Rollouts/SLSA L3, governança ISO 27001 + LGPD + chaos + FinOps. **Não significa rodando em produção.**
 - **MS-024 — Production hardening** — 13 milestones em `milestones/backlog/`, fechando os 13 gaps identificados no review honesto da v4.19.0 (workers que faltam, integrações live, repos persistentes, cobertura de testes completa, PR cross-repo CRDB, deploy real). **Sucesso = sistema atendendo trades reais.**
 
 ## Visao
