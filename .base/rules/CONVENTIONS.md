@@ -20,7 +20,7 @@ plataforma `.claude/rules/identificadores-de-mensagem.md` continua lá, porque
 **Código canônico** no padrão unificado (`baremetal/.base/plans/CONVENTIONS.md`
 § 3, faixa do exchangeos em § 3.3.5): `RRUL` + subdomínio + sequência por
 subdomínio + versão. **Alias humano** `RN_<AREA>_NNN`, com área = arquivo
-onde a regra vive. Os aliases **já existiam no código** desde o MS-023 e
+onde a regra vive. Os aliases **já existiam no código** desde o `RMLS.024.027.01` (MS-023) e
 foram mantidos sem renumerar — por isso vários `NNN` são «altos» (017, 026,
 037, 039): o código do catálogo é novo, o alias não muda. Alias e código
 são imutáveis e nunca reutilizados; o `index.md` resolve um no outro.

@@ -2,6 +2,10 @@
 
 > Sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [SemVer](https://semver.org/).
 
+## [4.23.2] — 2026-12-27
+### Mudado
+- O ciclo MS-023 tem código, `RMLS.024.027.01` (Allenty 17935), no índice de milestones, no índice do plano, no master-plan e nas citações das regras.
+
 ## [4.23.1] — 2026-12-24
 ### Mudado
 - MS, fases e tarefas no padrão do .base/plans (Anexo U do RPLN.050.001.01)
