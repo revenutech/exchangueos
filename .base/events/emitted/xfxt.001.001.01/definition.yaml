@@ -1,0 +1,64 @@
+# Message Definition — gerada e mantida por msgrepo.
+# Identificador: xfxt.001.001.01
+# NÃO edite id, area, urn ou topic à mão: são derivados e verificados
+# pelo gate. Para trocar de identificador use `msgrepo realloc`.
+
+id: xfxt.001.001.01
+area: xfxt
+classe: C
+urn: urn:revenu:msg:xsd:xfxt.001.001.01
+nome: taxa de câmbio publicada
+definicao: 'O exchangeos publicou UMA cotação de câmbio de um par de moedas (tipo PTAX, BALANCETE, POSICAO ou CLIENTE; compra e venda com 8 casas; janela PTAX só na PTAX; fonte; versão que sobe a cada correção do mesmo rate_id). Uma cotação por mensagem, não lista. Substitui como fonte a xtry.009.001.01 e a xtry.010.001.01, que saem a WITHDRAWN quando a treasuryos tirar os MustID (MS-079 1.9). Classe C: a ISO 20022 não tem mensagem de publicação de taxa de câmbio (BJ-031). Nota do emissor: a fonte MANUAL é só contingência, com quem publicou e o motivo no audit do exchangeos, fora do payload.'
+dono: exchangeos
+emissores:
+    - exchangeos
+consumidores: []
+eventos:
+    - cambio.taxa_publicada
+relatedTo: ""
+triggeredBy: ""
+justificativa: BJ-031
+avro: schema.avsc
+topic: revenu.xfxt.001
+status: REGISTERED
+persistido: false
+# O contrato da ExchangeOS (MS-024o 1.1), aprovado pelo dono com estes oito
+# campos: UMA cotação por mensagem. O tenant, o emissor e o instante do
+# envelope vão no BAH e nos headers (msg_def_idr, ADR-061), não aqui.
+payload:
+    - nome: rate_id
+      componente: ExchangeRateQuote.rateId
+      obrigatorio: true
+      doc: UUID, um por emissão; cada tipo_taxa e cada janela PTAX tem o seu
+    - nome: tipo_taxa
+      componente: ExchangeRateQuote.rateType
+      obrigatorio: true
+      doc: PTAX, BALANCETE, POSICAO ou CLIENTE; os quatro usam esta definição
+    - nome: par
+      componente: CurrencyPair
+      obrigatorio: true
+      doc: moeda base e moeda cotada, ISO 4217 alfa-3
+    - nome: taxa_compra
+      componente: ExchangeRateQuote.buyRate
+      obrigatorio: true
+      doc: taxa de compra em texto decimal com 8 casas (NUMERIC(20,8), half-even), nunca número
+    - nome: taxa_venda
+      componente: ExchangeRateQuote.sellRate
+      obrigatorio: true
+      doc: taxa de venda em texto decimal com 8 casas (NUMERIC(20,8), half-even), nunca número
+    - nome: janela_ptax
+      componente: ExchangeRateQuote.ptaxWindow
+      obrigatorio: false
+      doc: só quando tipo_taxa é PTAX — 10H, 11H, 12H, 13H ou FECHAMENTO; ausente nos outros tipos
+    - nome: t_emissao
+      componente: ExchangeRateQuote.issuedAt
+      obrigatorio: true
+      doc: instante da emissão em UTC, RFC 3339
+    - nome: fonte
+      componente: ExchangeRateQuote.source
+      obrigatorio: true
+      doc: BCB, MERCADO ou MANUAL; MANUAL é contingência, com quem publicou e o motivo no audit do emissor
+    - nome: versao
+      componente: ExchangeRateQuote.version
+      obrigatorio: true
+      doc: sobe a cada correção do mesmo rate_id; o consumidor descarta versão <= a última vista

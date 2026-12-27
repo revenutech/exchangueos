@@ -7,12 +7,16 @@
 
 | | |
 |---|---|
-| Emite | 0 mensagem(ns) |
-| Consome | 0 mensagem(ns) |
+| Emite | 3 mensagem(ns) |
+| Consome | 1 mensagem(ns) |
 
 ## Business areas
 
-_Nenhuma._
+| Área | Mensagens |
+|---|---|
+| `xfxt` | 1 |
+| `xkyc` | 1 |
+| `xpay` | 1 |
 
 ## Como isto se mantém em dia
 

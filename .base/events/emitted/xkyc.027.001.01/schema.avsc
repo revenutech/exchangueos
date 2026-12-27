@@ -1,0 +1,67 @@
+{
+  "doc": "xkyc.027.001.01 — O refresher de listas do exchangeos publicou um snapshot novo das listas restritivas públicas (OFAC, UN, EU e COAF), com a versão global do snapshot, o hash do conteúdo e a versão e a contagem de cada lista. Um único refresher monta o snapshot para a plataforma inteira: o corpo não tem tenant nem dado de pessoa. A consulta continua pelo gRPC restritivas.Match da revenu-common; o consumidor invalida o cache e, se o snapshot vencer, responde FONTE_INDISPONIVEL, sempre falhando fechado.",
+  "fields": [
+    {
+      "doc": "Versão GLOBAL do snapshot, a partir de 1, crescente a cada snapshot publicado. Não é por banco: um único refresher monta o snapshot das listas públicas para a plataforma inteira.",
+      "name": "snapshotVersion",
+      "type": "int"
+    },
+    {
+      "doc": "SHA-256 do conteúdo do snapshot, 64 hexadecimais minúsculos; identifica o conteúdo.",
+      "name": "hash",
+      "type": "string"
+    },
+    {
+      "doc": "Instante da geração do snapshot, em milissegundos epoch UTC.",
+      "name": "geradoEm",
+      "type": {
+        "logicalType": "timestamp-millis",
+        "type": "long"
+      }
+    },
+    {
+      "doc": "Uma por lista no snapshot: lista (OFAC, UN, EU ou COAF, conjunto fechado; lista nova é versão nova da definição), versao (como a fonte a dá) e entradas (contagem). As entradas em si não viajam.",
+      "name": "listas",
+      "type": {
+        "items": {
+          "doc": "Uma lista restritiva dentro de um snapshot: qual lista, a versão dela na fonte e quantas entradas ela tem no snapshot.",
+          "fields": [
+            {
+              "doc": "criticidade=TIER_3 (SLO >= 99%); classificacao=PUBLIC",
+              "name": "entradas",
+              "type": "int"
+            },
+            {
+              "doc": "criticidade=TIER_2 (SLO >= 99,5%); classificacao=PUBLIC",
+              "name": "lista",
+              "type": {
+                "doc": "A lista restritiva: OFAC (EUA), UN (Conselho de Segurança da ONU), EU (União Europeia) ou COAF.",
+                "name": "ListaRestritiva",
+                "namespace": "tech.revenu.dict",
+                "symbols": [
+                  "OFAC",
+                  "UN",
+                  "EU",
+                  "COAF"
+                ],
+                "type": "enum"
+              }
+            },
+            {
+              "doc": "criticidade=TIER_3 (SLO >= 99%); classificacao=PUBLIC",
+              "name": "versao",
+              "type": "string"
+            }
+          ],
+          "name": "ListaRestritivaNoSnapshot",
+          "namespace": "tech.revenu.dict",
+          "type": "record"
+        },
+        "type": "array"
+      }
+    }
+  ],
+  "name": "SnapshotNovoDasListasRestritivasPublicado",
+  "namespace": "tech.revenu.xkyc",
+  "type": "record"
+}

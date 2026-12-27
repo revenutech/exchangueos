@@ -1,0 +1,96 @@
+{
+  "doc": "xfxt.001.001.01 — O exchangeos publicou UMA cotação de câmbio de um par de moedas (tipo PTAX, BALANCETE, POSICAO ou CLIENTE; compra e venda com 8 casas; janela PTAX só na PTAX; fonte; versão que sobe a cada correção do mesmo rate_id). Uma cotação por mensagem, não lista. Substitui como fonte a xtry.009.001.01 e a xtry.010.001.01, que saem a WITHDRAWN quando a treasuryos tirar os MustID (MS-079 1.9). Classe C: a ISO 20022 não tem mensagem de publicação de taxa de câmbio (BJ-031). Nota do emissor: a fonte MANUAL é só contingência, com quem publicou e o motivo no audit do exchangeos, fora do payload.",
+  "fields": [
+    {
+      "doc": "UUID, um por emissão; cada tipo_taxa e cada janela PTAX tem o seu",
+      "name": "rate_id",
+      "type": {
+        "logicalType": "uuid",
+        "type": "string"
+      }
+    },
+    {
+      "doc": "PTAX, BALANCETE, POSICAO ou CLIENTE; os quatro usam esta definição",
+      "name": "tipo_taxa",
+      "type": {
+        "name": "ExchangeRateType",
+        "namespace": "tech.revenu.dict",
+        "symbols": [
+          "PTAX",
+          "BALANCETE",
+          "POSICAO",
+          "CLIENTE"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "doc": "moeda base e moeda cotada, ISO 4217 alfa-3",
+      "name": "par",
+      "type": {
+        "doc": "Par de moedas de uma cotação de câmbio: a moeda base (a unidade) e a moeda cotada (em que a taxa é expressa), as duas pelo código alfabético da ISO 4217.",
+        "fields": [
+          {
+            "doc": "criticidade=TIER_1 (SLO >= 99,9%); classificacao=PUBLIC",
+            "name": "base",
+            "type": "string"
+          },
+          {
+            "doc": "criticidade=TIER_1 (SLO >= 99,9%); classificacao=PUBLIC",
+            "name": "quote",
+            "type": "string"
+          }
+        ],
+        "name": "CurrencyPair",
+        "namespace": "tech.revenu.dict",
+        "type": "record"
+      }
+    },
+    {
+      "doc": "taxa de compra em texto decimal com 8 casas (NUMERIC(20,8), half-even), nunca número",
+      "name": "taxa_compra",
+      "type": "string"
+    },
+    {
+      "doc": "taxa de venda em texto decimal com 8 casas (NUMERIC(20,8), half-even), nunca número",
+      "name": "taxa_venda",
+      "type": "string"
+    },
+    {
+      "default": null,
+      "doc": "só quando tipo_taxa é PTAX — 10H, 11H, 12H, 13H ou FECHAMENTO; ausente nos outros tipos",
+      "name": "janela_ptax",
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    {
+      "doc": "instante da emissão em UTC, RFC 3339",
+      "name": "t_emissao",
+      "type": "string"
+    },
+    {
+      "doc": "BCB, MERCADO ou MANUAL; MANUAL é contingência, com quem publicou e o motivo no audit do emissor",
+      "name": "fonte",
+      "type": {
+        "name": "ExchangeRateSource",
+        "namespace": "tech.revenu.dict",
+        "symbols": [
+          "BCB",
+          "MERCADO",
+          "MANUAL"
+        ],
+        "type": "enum"
+      }
+    },
+    {
+      "doc": "sobe a cada correção do mesmo rate_id; o consumidor descarta versão <= a última vista",
+      "name": "versao",
+      "type": "long"
+    }
+  ],
+  "name": "TaxaDeCambioPublicada",
+  "namespace": "tech.revenu.xfxt",
+  "type": "record"
+}
