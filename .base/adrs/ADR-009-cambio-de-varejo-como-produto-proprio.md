@@ -8,7 +8,7 @@
 | **Data** | 2026-10-23 |
 | **Contexto** | Decisão C3 do dono (2026-10-22) em `onboardos-revenu-integracao-mobile/.base/plans/integracao-mobile-tempo-real/README.md`: câmbio entra no app desde o início · pré-requisito de `MS-163 2.3` (`RMLS.426.008.01`) (`RTSK.080.823.01`) do programa `integracao-mobile-tempo-real` |
 | **Supersede** | Nada |
-| **Relacionados** | `ADR-002` (`fxtr`-only na borda) · `ADR-007` (dual-ledger: `ledgeros` como autoridade contábil) · § 3.3.3 do baremetal (treasuryos: FX de mesa é 283) · MS-163 2.2 (outbox → Kafka de `quote.*`/`trade.*`) · MS-164 7.2 (grupo `/mobile/v1/exchangeos` no gateway) · MS-165 fase 9 (posse no módulo + teste IDOR) · **MS-200..202** `limites-de-operacao` (RiskOS como gestor único de limites — a `MS-201 3.5` já cita esta ADR) |
+| **Relacionados** | `ADR-002` (`fxtr`-only na borda) · `ADR-007` (dual-ledger: `ledgeros` como autoridade contábil) · § 3.3.3 do baremetal (treasuryos: FX de mesa é 283) · `RMLS.426.008.01` (MS-163) 2.2 (outbox → Kafka de `quote.*`/`trade.*`) · `RMLS.408.004.01` (MS-164) 7.2 (grupo `/mobile/v1/exchangeos` no gateway) · `RMLS.426.009.01` (MS-165) fase 9 (posse no módulo + teste IDOR) · **`RMLS.407.002.01` (MS-200)..202** `limites-de-operacao` (RiskOS como gestor único de limites — a `MS-201 3.5` (`RMLS.408.005.01`) já cita esta ADR) |
 
 ## Contexto
 
@@ -17,7 +17,7 @@ O exchangeos foi desenhado interbancário: o agregado `FXTrade` em
 borda emite `fxtr.*` CLS/CFETS com BAH, e o `settlement_venue` escolhe
 PvP CLS. Não há cliente final no modelo.
 
-Em paralelo, três fatos documentados em `MS-163-os-produtores-de-produto.md`
+Em paralelo, três fatos documentados em `MS-163-os-produtores-de-produto.md` (`RMLS.426.008.01`)
 e no levantamento `03 § 2` do programa `integracao-mobile-tempo-real`
 (medidos em 2026-10-22):
 
@@ -28,10 +28,10 @@ e no levantamento `03 § 2` do programa `integracao-mobile-tempo-real`
 
 A **decisão C3** do dono (2026-10-22) resolveu que câmbio entra no app
 desde o M1 do programa mobile. Como o modelo atual não tem cliente final,
-MS-163 2.2 (publicar `quote.*`/`trade.*` via outbox com `customer_id`,
+`RMLS.426.008.01` (MS-163) 2.2 (publicar `quote.*`/`trade.*` via outbox com `customer_id`,
 `event_id` e `version` no envelope) não pode acontecer: o `FXTrade`
 interbancário não tem cliente para carimbar. Esta ADR fecha o contrato
-de **produto** antes da MS-163 2.2 começar.
+de **produto** antes da `RMLS.426.008.01` (MS-163) 2.2 começar.
 
 ### Estado medido no app iOS (2026-10-23)
 
@@ -112,23 +112,23 @@ Dentro do teto eFX, três limites compostos:
 
 - Limites por cliente vivem em refdata, não hard-coded: `refdata.RetailLimits{currency_pair, per_op, per_day, per_month}`.
 - `RN_FX_015` (NOP realtime) continua valendo e **se soma** aos limites por cliente — se a mesa estiver no teto NOP, novo deal retail é recusado pela regra agregada.
-- **Fracionamento proibido** (Res. BCB 277 arts. 29, 49): o cliente **não** pode dividir uma intenção acima do teto em duas operações menores no mesmo dia para burlar o eFX. O cálculo da cota diária é por janela de 24 h, não por «uma operação aceita, zero contador». Teste de aceite: `TestRetailFX_SplitOperationRefused` (origem: MS-201 3.5).
+- **Fracionamento proibido** (Res. BCB 277 arts. 29, 49): o cliente **não** pode dividir uma intenção acima do teto em duas operações menores no mesmo dia para burlar o eFX. O cálculo da cota diária é por janela de 24 h, não por «uma operação aceita, zero contador». Teste de aceite: `TestRetailFX_SplitOperationRefused` (origem: `RMLS.408.005.01` (MS-201) 3.5).
 
 **Forward reference (não decidido nesta ADR).** O plano
 `onboardos-revenu-limites/.base/plans/limites-de-operacao` (`RMLS.407.002.01` (MS-200)..202,
 aguardando OK do dono) propõe que os três limites deste parágrafo virem
 dimensões do **gestor único de limites no RiskOS**, consultado pelo
-exchangeos antes de confirmar o trade (falha fechada). A `MS-201 3.5`
+exchangeos antes de confirmar o trade (falha fechada). A `MS-201 3.5` (`RMLS.408.005.01`)
 cita esta ADR explicitamente. Enquanto esse plano não for aprovado, os
 limites continuam em `refdata.RetailLimits`; quando for, a ADR seguinte
 em 227 (risco) ou 024 (governança) decide a migração e o `TradeKind.RETAIL`
 passa a consultar `riskos.v1.LimitsManager/Check`. O `RN_FX_015` (NOP
 tesouraria) **permanece no exchangeos** mesmo após a migração.
 
-### 5. Rotas HTTP (grupo `/mobile/v1/exchangeos` da MS-164 7.2)
+### 5. Rotas HTTP (grupo `/mobile/v1/exchangeos` da `RMLS.408.004.01` (MS-164) 7.2)
 
 Quatro rotas. **Identidade sempre do token** (`sub` / `person_entity_id`),
-**nunca do corpo** — pré-requisito do teste IDOR da MS-165 fase 9.
+**nunca do corpo** — pré-requisito do teste IDOR da `RMLS.426.009.01` (MS-165) fase 9.
 
 | Método | Caminho | O que faz |
 |---|---|---|
@@ -139,9 +139,9 @@ Quatro rotas. **Identidade sempre do token** (`sub` / `person_entity_id`),
 
 **Corpo não carrega `customer_id` nem `tenant_id`.** O gateway valida o
 token, injeta como *claims* resolvidas, e o handler lê `ctx` — nunca o
-JSON. Isso é condição de posse para `MS-165 fase 9`.
+JSON. Isso é condição de posse para `MS-165 fase 9` (`RMLS.426.009.01`).
 
-### 6. Eventos ao vivo (envelope MS-163 2.2)
+### 6. Eventos ao vivo (envelope `RMLS.426.008.01` (MS-163) 2.2)
 
 Cinco eventos canônicos, publicados por **outbox transacional** → Kafka,
 no envelope da plataforma (`aggregate_id`, `version`, `customer_id` /
@@ -157,10 +157,10 @@ no envelope da plataforma (`aggregate_id`, `version`, `customer_id` /
 
 - **Tópicos Kafka**: `revenu.xfxt.quote.*` e `revenu.xfxt.trade.*`
   (derivados do identificador no catálogo — não constantes de código).
-- `xfxt` precisa ter mensagens registradas no catálogo (MS-163 2.2 §
+- `xfxt` precisa ter mensagens registradas no catálogo (`RMLS.426.008.01` (MS-163) 2.2 §
   aceite: `ledgeros/messages/xfxt.*/definition.yaml` com `eventos:` não
   vazio).
-- O `wss-gateway` consome **pelo canal do cliente** (MS-158), não por
+- O `wss-gateway` consome **pelo canal do cliente** (`RMLS.410.003.01` (MS-158)), não por
   `/ws/exchange/*` (que `topics.yaml:100-115` declarava e não existia —
   essa linha é dívida que esta ADR fecha).
 
@@ -179,9 +179,9 @@ no envelope da plataforma (`aggregate_id`, `version`, `customer_id` /
 
 **Positivas:**
 
-- MS-163 2.2 destrava: há cliente, agregado e eventos para publicar.
-- MS-164 7.2 destrava: há rotas definidas e condição de IDOR explícita.
-- MS-165 fase 9 ganha um critério objetivo de IDOR: nenhum endpoint
+- `RMLS.426.008.01` (MS-163) 2.2 destrava: há cliente, agregado e eventos para publicar.
+- `RMLS.408.004.01` (MS-164) 7.2 destrava: há rotas definidas e condição de IDOR explícita.
+- `RMLS.426.009.01` (MS-165) fase 9 ganha um critério objetivo de IDOR: nenhum endpoint
   aceita `customer_id` no corpo.
 - A fronteira exchangeos ↔ treasuryos deixa de ser implícita.
 
@@ -195,7 +195,7 @@ no envelope da plataforma (`aggregate_id`, `version`, `customer_id` /
   hedge), mas precisa de SLO e circuit breaker — detalhado em ADR de 227
   (risco).
 - `xfxt` com 0 mensagens no catálogo é um defeito preexistente que a
-  MS-163 2.2 fecha; esta ADR só cita.
+  `RMLS.426.008.01` (MS-163) 2.2 fecha; esta ADR só cita.
 
 ## Alternativas consideradas
 
@@ -206,16 +206,16 @@ no envelope da plataforma (`aggregate_id`, `version`, `customer_id` /
 | Enquadrar em Res. BCB 277 (até USD 500k) | Exige código de natureza (`RN_FX_028`, 95 códigos), DEC acima de USD 10k, presença de gerente para montantes grandes — fora do que o app resolve 100% digital. |
 | Suite de 3 pares (USD/BRL + EUR/BRL + GBP/BRL) no M1 | Risco de mesa de hedge em EUR e GBP não calibrada; cada par tem comportamento próprio (liquidez, horário, PTAX). M1 conservador com USD/BRL. |
 | Reusar `FXTrade` interbancário sem distinção | O agregado exige `buyer_bic` e `seller_bic`; o cliente de varejo não tem BIC. Forçar BIC de fachada polui o modelo e invalida o `RN_FX_010` (CLS para pares elegíveis — retail não vai para CLS). |
-| Deixar nomes de evento como `OPEN` até a MS-163 2.2 | MS-163 2.2 precisaria entrar na ADR; ping-pong. Melhor fixar aqui o vocabulário e deixar a 2.2 implementar. |
+| Deixar nomes de evento como `OPEN` até a `RMLS.426.008.01` (MS-163) 2.2 | MS-163 2.2 precisaria entrar na ADR; ping-pong. Melhor fixar aqui o vocabulário e deixar a 2.2 implementar. |
 
 ## Verificação
 
 Como saber que a decisão está implementada (preencher ao mover para `ACCEPTED`):
 
 - `grep -n "TradeKind" modules/` mostra o enum com `INTERBANK` e `RETAIL`;
-- `curl` nas 4 rotas de `/mobile/v1/exchangeos` com token válido retorna 200/202; com `customer_id` no corpo e token de outro cliente, retorna 403 (teste IDOR da MS-165 fase 9);
+- `curl` nas 4 rotas de `/mobile/v1/exchangeos` com token válido retorna 200/202; com `customer_id` no corpo e token de outro cliente, retorna 403 (teste IDOR da `RMLS.426.009.01` (MS-165) fase 9);
 - `kafka-console-consumer --topic revenu.xfxt.quote.offered` recebe eventos com `aggregate_id`, `version`, `customer_id`, `event_id`, `tenant_id` populados;
 - `ledgeros/messages/xfxt.quote.*/definition.yaml` e `.../trade.*/definition.yaml` com `eventos:` não vazio;
-- `TestRetailTradeRejectedBeyondDailyLimit` (novo), `TestRetailFX_SplitOperationRefused` (novo, origem MS-201 3.5) e `TestInterbankTradeRejectsRetailFields` (novo) passam;
+- `TestRetailTradeRejectedBeyondDailyLimit` (novo), `TestRetailFX_SplitOperationRefused` (novo, origem `RMLS.408.005.01` (MS-201) 3.5) e `TestInterbankTradeRejectsRetailFields` (novo) passam;
 - `deploy/kafka/topics.yaml` não declara mais `/ws/exchange/*` morto;
 - `app-revenu-ios/SDK/Core/Sources/Exchange/ExchangeCalculator.swift` perde `limitTotalCents`, `iofRate` e `serviceFeeRate` como constantes locais — passa a ler esses valores do servidor via `GET /mobile/v1/exchangeos/pairs` e `POST /mobile/v1/exchangeos/quote`.
