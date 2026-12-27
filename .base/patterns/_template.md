@@ -4,7 +4,7 @@
 **Estado:** PROPOSTO | PROPOSTO, sem exemplo | ACEITE | SUBSTITUÍDO | RETIRADO — <data em BRT e o porquê do estado>
 **Tema:** eda | ddd | golang | cockroachdb | kafka | grpc | testes | seguranca | …
 **Âmbito:** plataforma (transversal) | <módulo>
-**Substitui / redireciona:** <códigos ou aliases antigos, por exemplo `cardos PTN-002`, `CD-008`; ou «—»>
+**Substitui / redireciona:** <códigos ou aliases antigos, por exemplo `authorityos 38-eda-saga-patterns`, `cardos CD-008`; ou «—»>
 **Correção:** <os FIX que restauram este padrão, por exemplo `FIX-006 (RFIX.053.006.01, ledgeros) — Concorrência otimista`; ou «—». O RFIX fica fora da precedência (O162)>
 
 <!--
