@@ -3,9 +3,9 @@
 
 **Code:** `ledgeros:RPLN.050.001.01` (fonte única; este arquivo não o redefine)
 **Status:** EXTERNO
-**Fonte:** `ledgeros@6ffd638a7cb1` (origin/develop)
+**Fonte:** `ledgeros@ab6c8055a582` (origin/develop)
 **Módulo:** `exchangeos`
-**Gerado por:** `allenty:tools/unif-espelho/gera_espelho.py` (DV 16415). Não edite à mão; gere de novo.
+**Gerado por:** `allenty:tools/unif-espelho/gera_espelho.py` (Allenty 16415). Não edite à mão; gere de novo.
 
 ## Sessão dona
 
