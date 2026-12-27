@@ -25,7 +25,7 @@ const (
 var ErrDPoP = errors.New("auth: DPoP proof missing or invalid")
 
 // DPoPChallenge is the WWW-Authenticate value of a 401 for a DPoP failure:
-// the one accepted algorithm (MS-024r 1.12, DV 8018) and nothing about why.
+// the one accepted algorithm (MS-024r 1.12, Allenty 8018) and nothing about why.
 var DPoPChallenge = `DPoP algs="` + dpop.Alg + `"`
 
 // DPoPBinding checks that the caller of a DPoP-bound token holds its key.

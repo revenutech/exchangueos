@@ -13,8 +13,8 @@
 #                                               gate do cd-baremetal-staging (platform-actions ≥ v0.3.3) aceita
 #   scripts/ci-local/run.sh --sem-cache [...] → a rodada do push à mão: go test sem cache de resultado (abaixo)
 #
-# Rodada do push sem cache de teste (dono, «Aplica no push», 23/11/2026, DV 2930; verde falso por
-# cache no ledgeros, DV 2927): no hook pre-push (PRE_COMMIT_TO_REF no ambiente, que o pre-commit
+# Rodada do push sem cache de teste (dono, «Aplica no push», 23/11/2026, Allenty 2930; verde falso por
+# cache no ledgeros, Allenty 2927): no hook pre-push (PRE_COMMIT_TO_REF no ambiente, que o pre-commit
 # exporta no estágio pre-push e os blocos de husky e lefthook do instalar.sh passam) ou com
 # --sem-cache, o `go test` roda com -count=1: no padrão da N1 unitária, na linha de comando; nos
 # passos do .ci-local-modo-n1, por GOFLAGS (-count=1 acrescentado ao que já houver; o go só o aplica
@@ -23,7 +23,7 @@
 # cache. A prova gravada à mão com cache não libera o push: o hook roda de novo, sem cache. A nota
 # vai à 3ª linha da prova, fora da descrição do status (o gate do CD casa a descrição inteira).
 #
-# Modo unitário (dono, DV 2397, 22/11/2026: enquanto o plano do módulo não fecha, só a N1
+# Modo unitário (dono, Allenty 2397, 22/11/2026: enquanto o plano do módulo não fecha, só a N1
 # unitária): a linha «unitario» no .ci-local-modo da raiz do repo troca o act por
 # a N1 declarada no .ci-local-modo-n1 (um passo por linha) ou, sem ela, `go test -short` no
 # go.mod da raiz; sem banco, act nem mutante, na pista leve da fila; verde, publica o
@@ -57,7 +57,7 @@ sha=$(git rev-parse HEAD); ok="$root/.cache/ci-local/ok/$sha"; logs="$root/.cach
 if [ -n "${PRE_COMMIT_TO_REF:-}" ] && [ -n "${PRE_COMMIT_TO_REF//0/}" ] && [ "$(git rev-parse "$PRE_COMMIT_TO_REF^{commit}" 2>/dev/null)" != "$sha" ]; then
   echo "pre-push de ${PRE_COMMIT_TO_REF:0:12} (não é o HEAD): faça checkout do commit e empurre de novo" >&2; exit 1
 fi
-# Rodada que libera o push (DV 2930): o hook, ou à mão com --sem-cache. A prova dela leva a nota na
+# Rodada que libera o push (Allenty 2930): o hook, ou à mão com --sem-cache. A prova dela leva a nota na
 # 3ª linha (a 2ª é a descrição do status, que o gate do CD casa inteira).
 [ -z "${PRE_COMMIT_TO_REF:-}" ] || sem_cache=1
 nota_sem_cache="sem cache (DV 2930)"
@@ -155,7 +155,7 @@ case "${1:-}" in
            publicar || { echo "$sha ainda não está no GitHub: faça o push antes" >&2; exit 1; }
            exit 0;;
 esac
-# Modo unitário (DV 2397): só a N1 unitária, sem as variáveis de banco e de broker (como o nível
+# Modo unitário (Allenty 2397): só a N1 unitária, sem as variáveis de banco e de broker (como o nível
 # unitário do rodada-escopo.sh). Sem act, sem Docker, sem base do PR. A N1 (dono, 22/11/2026):
 #   - declarada: cada linha útil (# comenta) do .ci-local-modo-n1 versionado é um passo, rodado
 #     com `bash -c` na raiz: `[docker:] <comando shell>` ou `[docker:] passo <nome>` (o comando do
@@ -294,7 +294,7 @@ n1_unitaria() {
       case ":$PATH:" in *":$v/bin:"*) ;; *) PATH="$PATH:$v/bin";; esac
     fi
   fi
-  # Rodada do push (DV 2930): go test sem cache de resultado. Nos passos, pelo GOFLAGS (o go só
+  # Rodada do push (Allenty 2930): go test sem cache de resultado. Nos passos, pelo GOFLAGS (o go só
   # aplica o -count ao `go test`); no padrão, também na linha de comando (abaixo).
   if [ -n "$sem_cache" ]; then limpa+=("GOFLAGS=${GOFLAGS:+$GOFLAGS }-count=1"); fi
   java_do_repo   # antes da senha: JDK ausente falha sem pegar a fila
@@ -650,7 +650,7 @@ jq -n --arg b "$base" --arg h "$sha" --arg ref "$(git rev-parse --abbrev-ref HEA
   '{pull_request: {number: 0, base: {sha: $b, ref: $br}, head: {sha: $h, ref: $ref}, labels: []}}' > "$event"
 
 plats=(); for r in "${rotulos[@]}"; do plats+=(-P "$r=$imagem_local"); done
-# Rodada do push (DV 2930): o setup-go devolve o GOCACHE (com os resultados de teste) pelo cache do
+# Rodada do push (Allenty 2930): o setup-go devolve o GOCACHE (com os resultados de teste) pelo cache do
 # act em ~/.cache/actcache; o -count=1 no GOFLAGS desliga o cache de teste. O env do workflow ou do
 # passo que define GOFLAGS prevalece (cardos e investos zeram o GOFLAGS num passo).
 cache_env=(); if [ -n "$sem_cache" ]; then cache_env=(--env GOFLAGS=-count=1); fi

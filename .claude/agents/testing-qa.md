@@ -22,7 +22,7 @@ Especialista em testing strategy ExchangeOS. TDD obrigatorio em domain + pricing
 
 ## Conventions & Rules
 
-- Só testes unitários rodam e contam como prova: `go test -short` pela fila da máquina (`.claude/rules/tests.md`; DV 2397, 4839, 9544, 9564, 16126). Integração, banco, contêiner, Kafka, e2e e carga não rodam sem exceção do dono; as convenções deles abaixo valem só para ler ou manter o código existente
+- Só testes unitários rodam e contam como prova: `go test -short` pela fila da máquina (`.claude/rules/tests.md`; Allenty 2397, 4839, 9544, 9564, 16126). Integração, banco, contêiner, Kafka, e2e e carga não rodam sem exceção do dono; as convenções deles abaixo valem só para ler ou manter o código existente
 - TDD: Red → Green → Refactor obrigatorio em domain + pricing
 - Test name cita RN_FX_NNN (`TestRN_FX_010_PvP_CLS_Eligible`)
 - Coverage domain >= 80% (target 90% em hardening)

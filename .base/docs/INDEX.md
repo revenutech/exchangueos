@@ -8,7 +8,7 @@
 |------|---------|
 | `CLAUDE.md` | Livro de regras do projeto (shared) |
 | `CLAUDE.local.md` | Overrides pessoais (local, no `.gitignore`, fora do repositório) |
-| `.base/docs/INDEX.md` | Este arquivo — mapa monorepo (saiu da raiz, DV 6789) |
+| `.base/docs/INDEX.md` | Este arquivo — mapa monorepo (saiu da raiz, Allenty 6789) |
 | `Taskfile.yml` | Source-of-truth de build/test/run (cross-platform) |
 | `Makefile` | Backward compat (auto-gerado de Taskfile) |
 | `lefthook.yml` | Git hooks (pre-commit + pre-push + pre-merge) |

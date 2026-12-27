@@ -5107,23 +5107,23 @@ revenu-platform/exchangeos/.base/erds/
 
 ### 13.2 Convencoes obrigatorias para CADA ERD por BC
 
-Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (DV 17703).
+Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (Allenty 17703).
 
 ### 13.3 Exemplo concreto — `erd-trade-domain.md` (excerpt)
 
-Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (DV 17703).
+Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (Allenty 17703).
 
 ### 13.4 Cross-BC ERDs — exemplo `erd-fx-trade-lifecycle.md`
 
-Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (DV 17703).
+Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (Allenty 17703).
 
 ### 13.5 Tabelas Common (`common/erd-outbox-pattern.md`, etc)
 
-Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (DV 17703).
+Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (Allenty 17703).
 
 ### 13.6 Matrices (`matrices/`)
 
-Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (DV 17703).
+Movido para [`.base/erds/referencia/allenty-v3.11.7-erds-suite.md`](../../erds/referencia/allenty-v3.11.7-erds-suite.md) (Allenty 17703).
 
 ### 13.7 Schemas docs (`schemas/`)
 

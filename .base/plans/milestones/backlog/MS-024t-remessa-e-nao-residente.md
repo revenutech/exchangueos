@@ -5,7 +5,7 @@
 **Repo:** exchangeos · **Workstreams:** 02-core-domain, 09-compliance
 **Depende de:** exchangeos MS-024p · exchangeos MS-024q · treasuryos MS-034 · **Abre:** —
 **Owner:** FX + Compliance
-**Origem:** MS BH («eFX e remessa», bloco 3, onda C0) do Anexo X do RPLN.050, que o exchangeos conduz com a paymentos, a treasuryos e a accountos. Decisão do dono nesta sessão em 2026-11-29 (DV seq 5144): «Aceitar as duas» (W e BH), com MS nova para a parte da BH que ainda não tem linha.
+**Origem:** MS BH («eFX e remessa», bloco 3, onda C0) do Anexo X do RPLN.050, que o exchangeos conduz com a paymentos, a treasuryos e a accountos. Decisão do dono nesta sessão em 2026-11-29 (Allenty seq 5144): «Aceitar as duas» (W e BH), com MS nova para a parte da BH que ainda não tem linha.
 
 ## Por quê
 
@@ -26,7 +26,7 @@ A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 
 
 ## Fase 3 — Aceite
 
-- **3.1** `RTSK.024.2505.01` ✏️ Rodar aceite da MS. *Aceite:* tarefas das Fases 1 e 2 cumpridas + N1 unitária verde (DV 2397/4839). *Entrega:* relatório em `registro/ms-024t/`. *Escopo:* módulo inteiro. *Espera:* gate — rodada do head de integração. [registro](../registro/README.md)
+- **3.1** `RTSK.024.2505.01` ✏️ Rodar aceite da MS. *Aceite:* tarefas das Fases 1 e 2 cumpridas + N1 unitária verde (Allenty 2397/4839). *Entrega:* relatório em `registro/ms-024t/`. *Escopo:* módulo inteiro. *Espera:* gate — rodada do head de integração. [registro](../registro/README.md)
 
 ## Fase 4 — Fechamento
 
@@ -34,6 +34,6 @@ A BH pede câmbio de varejo e regulado: eFX e VET (Res. BCB 561, em vigor desde 
 
 ## Referências
 
-- RPLN.050.001.01 Anexo X, MS BH (bloco 3, onda C0) · DV 5129 (partida) · DV 5144 (esta MS)
+- RPLN.050.001.01 Anexo X, MS BH (bloco 3, onda C0) · Allenty 5129 (partida) · Allenty 5144 (esta MS)
 - exchangeos MS-024p (varejo do app) · exchangeos MS-024q (contrato e registro no BCB, MS W) · exchangeos MS-024d 1.20 (MS Y) · treasuryos MS-034
-- Trade finance (MS BE) é conduzido pelo exchangeos (decisão do dono na sessão Platform em 2026-11-29, «ExchangueOS sera a dona») e vive dentro dele, como contexto `tradefinance` (decisão do dono nesta sessão em 2026-11-29, que substitui a ida ao `tradeos` da DV 5144). O ACC e o ACE ficam junto do contrato de câmbio. A BE é a exchangeos MS-024u (`RMLS.024.026.01`).
+- Trade finance (MS BE) é conduzido pelo exchangeos (decisão do dono na sessão Platform em 2026-11-29, «ExchangueOS sera a dona») e vive dentro dele, como contexto `tradefinance` (decisão do dono nesta sessão em 2026-11-29, que substitui a ida ao `tradeos` da Allenty 5144). O ACC e o ACE ficam junto do contrato de câmbio. A BE é a exchangeos MS-024u (`RMLS.024.026.01`).

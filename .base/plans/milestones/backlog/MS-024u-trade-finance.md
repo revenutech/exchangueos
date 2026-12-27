@@ -5,7 +5,7 @@
 **Repo:** exchangeos · **Workstreams:** 02-core-domain
 **Depende de:** exchangeos MS-024q 1.2 · exchangeos MS-024t · loanos MS AZ · **Abre:** —
 **Owner:** FX + Credit
-**Origem:** MS BE («Trade finance», bloco 3, onda C3 / backlog) do Anexo X do RPLN.050. O dono decidiu o condutor na sessão Platform em 2026-11-29: «ExchangueOS sera a dona» (só o condutor). Nesta sessão, também em 2026-11-29, o dono escolheu «Contexto no exchangeos»: um bounded context novo dentro do exchangeos, junto do contrato de câmbio, sem pasta nova na raiz. É esta segunda decisão que substitui a ida ao `tradeos` da DV 5144. O seq vem da Database.
+**Origem:** MS BE («Trade finance», bloco 3, onda C3 / backlog) do Anexo X do RPLN.050. O dono decidiu o condutor na sessão Platform em 2026-11-29: «ExchangueOS sera a dona» (só o condutor). Nesta sessão, também em 2026-11-29, o dono escolheu «Contexto no exchangeos»: um bounded context novo dentro do exchangeos, junto do contrato de câmbio, sem pasta nova na raiz. É esta segunda decisão que substitui a ida ao `tradeos` da Allenty 5144. O seq vem da Database.
 
 ## Por quê
 
@@ -24,7 +24,7 @@ A BE pede ACC e ACE, carta de crédito, fiança e garantia bancária e cobrança
 
 ## Fase 3 — Aceite
 
-- **3.1** `RTSK.024.2606.01` ✏️ Rodar aceite da MS. *Aceite:* tarefas das Fases 1 e 2 cumpridas + N1 unitária verde (DV 2397/4839). *Entrega:* relatório em `registro/ms-024u/`. *Escopo:* módulo inteiro. *Espera:* gate — rodada do head de integração. [registro](../registro/README.md)
+- **3.1** `RTSK.024.2606.01` ✏️ Rodar aceite da MS. *Aceite:* tarefas das Fases 1 e 2 cumpridas + N1 unitária verde (Allenty 2397/4839). *Entrega:* relatório em `registro/ms-024u/`. *Escopo:* módulo inteiro. *Espera:* gate — rodada do head de integração. [registro](../registro/README.md)
 
 ## Fase 4 — Fechamento
 
@@ -36,5 +36,5 @@ Sindicalizados e leasing (fora do escopo da BE nesta onda).
 
 ## Referências
 
-- RPLN.050.001.01 Anexo X, MS BE (bloco 3, onda C3) · condutor: decisão do dono na sessão Platform (2026-11-29) · lugar: decisão do dono nesta sessão (2026-11-29), que substitui a DV 5144 quanto ao `tradeos`
+- RPLN.050.001.01 Anexo X, MS BE (bloco 3, onda C3) · condutor: decisão do dono na sessão Platform (2026-11-29) · lugar: decisão do dono nesta sessão (2026-11-29), que substitui a Allenty 5144 quanto ao `tradeos`
 - exchangeos MS-024q 1.2 (contrato e registro no BCB) · exchangeos MS-024t (remessa) · loanos MS AZ (garantias)

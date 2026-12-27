@@ -13,7 +13,7 @@
 // The proof is a compact JWT whose public key travels in the `jwk` header. The
 // JWK is parsed by hand and the signature is checked with the standard
 // library through golang-jwt/v5. Only ES256 with an EC P-256 key is accepted
-// (MS-024r 1.12, owner decision DV 8018 «Só ES256 em todos»); RSA left in
+// (MS-024r 1.12, owner decision Allenty 8018 «Só ES256 em todos»); RSA left in
 // 1.11, ES384, ES512 and EdDSA in 1.12.
 package dpop
 

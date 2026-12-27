@@ -13,7 +13,7 @@ paths:
 - `t.TempDir()` em vez de manual dirs
 - `t.Cleanup()` em vez de defer
 
-## O que se roda (DV 2397, 4839 e 9564; DV 9544)
+## O que se roda (Allenty 2397, 4839 e 9564; Allenty 9544)
 - Só testes unitários contam como prova: `go test -short`, sem banco, contêiner, Kafka ou rede.
 - Mutante manual unitário vale: reverter a correção, ver o teste unitário falhar e restaurar.
 - Proibidos sem exceção do dono com seq: testes de integração e e2e, testes com banco (CRDB ou Postgres efêmero), mutation-gate, N2 completo e CI longo (act).

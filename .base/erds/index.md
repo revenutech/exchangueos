@@ -1,6 +1,6 @@
 # ERDs do ExchangeOS
 
-Todo ERD do exchangeos mora nesta pasta, e nenhum fica fora dela (decisões do arquiteto, DV 17699, 17700 e 17703). O DDL vive só em [`migrations/`](../../migrations/).
+Todo ERD do exchangeos mora nesta pasta, e nenhum fica fora dela (decisões do arquiteto, Allenty 17699, 17700 e 17703). O DDL vive só em [`migrations/`](../../migrations/).
 
 | ERD | O que mostra |
 |---|---|

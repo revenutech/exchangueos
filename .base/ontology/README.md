@@ -4,7 +4,7 @@ OWL 2 DL ontologies for the 14 bounded contexts + bridges (FIBO, ISO 20022) + SH
 
 ## Layout
 
-Canonical `.base` tree (`RPLN.050.001.01` Anexo U § 11; DV 6734, 7471):
+Canonical `.base` tree (`RPLN.050.001.01` Anexo U § 11; Allenty 6734, 7471):
 
 ```
 .base/ontology/

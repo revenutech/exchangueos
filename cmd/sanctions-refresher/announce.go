@@ -1,7 +1,7 @@
 package main
 
 // The announcement of the platform snapshot (MS-024d 1.20, RTSK.024.1222.01): after the lists are refreshed, the
-// refresher emits sanctions.snapshot_updated (xkyc.027.001.01) straight to Kafka. Owner decision (DV 5537): the
+// refresher emits sanctions.snapshot_updated (xkyc.027.001.01) straight to Kafka. Owner decision (Allenty 5537): the
 // CronJob has no database and the event has no tenant, so it does not go through outbox_events; the snapshot state
 // file (sanctions.Announce) plays the outbox's role — a version is marked published only after the broker's ack,
 // and an unacknowledged version is sent again by the next run.
