@@ -7,9 +7,9 @@
 | `TradeService` | trade | fxtr.014/015/016 |
 | `QuoteService` | quote | internal (no ISO mapping) |
 | `AmendmentService` | amendment | internal (no ISO mapping) |
-| `SettlementService` | cls_settlement + payin + netreport | camt.061/062/063/088 |
-| `RefDataService` | refdata | reda.060/061 |
-| `AdminService` | admin | admi.002/004/009/010/011/017 |
+| `SettlementService` | cls_settlement + payin + netreport | camt.088 (PayIn cycle: no struct yet) |
+| `RefDataService` | refdata | internal (no ISO mapping yet) |
+| `AdminService` | admin | admi.002/004/009/010/011 |
 | `RiskService` | risk | internal |
 | `PositionService` | position | internal |
 | `ComplianceService` | compliance | BACEN Lei 14.286 + Circulares |

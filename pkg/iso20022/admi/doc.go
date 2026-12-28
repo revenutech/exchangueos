@@ -7,7 +7,6 @@
 //	admi.009.001.01  StaticDataRequest            — request for ref data refresh
 //	admi.010.001.01  StaticDataReport             — response carrying ref data
 //	admi.011.001.01  SystemEventAcknowledgement   — ack of system event
-//	admi.017.001.02  AdministrationProprietary    — CLS-specific extension envelope
 //	admi.024.001.01  NotificationOfCorrespondence — CLS member ops correspondence
 package admi
 
@@ -84,17 +83,6 @@ type SystemEventAcknowledgementV01 struct {
 	AckBy   PartyID     `xml:"AckBy"`
 	AckAt   ISODateTime `xml:"AckDtTm"`
 	Status  string      `xml:"Sts,omitempty"`
-}
-
-// ── admi.017.001.02 — AdministrationProprietary ────────────────────────────
-
-const Namespace017Admi = "urn:iso:std:iso:20022:tech:xsd:admi.017.001.02"
-
-type AdministrationProprietaryV02 struct {
-	XMLName    xml.Name `xml:"urn:iso:std:iso:20022:tech:xsd:admi.017.001.02 AdmstnPrtry"`
-	Originator PartyID  `xml:"Orgtr"`
-	Subject    string   `xml:"Sbjct"`
-	PayloadXML string   `xml:",innerxml"` // CLS-specific extension
 }
 
 // ── admi.024.001.01 — NotificationOfCorrespondence ─────────────────────────

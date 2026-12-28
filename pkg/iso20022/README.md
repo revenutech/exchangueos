@@ -1,40 +1,41 @@
 # pkg/iso20022 — ExchangeOS ISO 20022 Toolkit
 
-Covers 32 FX-specific schemas across **fxtr / admi / camt / reda / head** namespaces, including CLS Bank (`CLSBUS33`) and CFETS (PTPP) submitter variants.
+Covers 17 schemas across **fxtr / admi / camt / head** namespaces, including CLS Bank (`CLSBUS33`) and CFETS (PTPP) submitter variants.
 
 ## Layout
 
 ```
 iso20022/
-├── doc.go              # Package-level overview + the 32-schema list
+├── doc.go              # Package-level overview + the 17-schema list
 ├── README.md           # This file
 ├── registry/           # Version Registry + Organisation Router (+ unit tests)
 │   ├── registry.go     # Descriptor, Registry, lookup helpers
 │   ├── router.go       # OrganisationRouter (CLSBUS33 / CFETS / ISO fallback)
-│   ├── sources.go      # Default() — registers the 32 schemas pinned by version
+│   ├── sources.go      # Default() — registers the 17 schemas pinned by version
 │   ├── errors.go       # Sentinel errors
 │   └── registry_test.go
 ├── marshaller/         # Envelope (head.001 BAH) + canonical XML marshal/unmarshal
 └── validator/          # Lightweight XSD checks + RN_FX_* BusinessRule runner
 ```
 
-## Schema Catalog (32 total)
+## Schema Catalog (17 total)
 
 | Namespace | Count | Examples |
 |-----------|-------|----------|
-| `fxtr` (CLS) | 7 | 008, 013, 014, 015, 016, 017, 030 |
-| `fxtr` (CFETS) | 8 | 031–038 |
-| `admi` (CLS) | 6 + 1 | 002, 004, 009, 010, 011, 017, 024 |
-| `camt` (CLS) | 4 | 061, 062, 063, 088 |
-| `reda` (CLS) | 2 + 2 | 060, 061, 066, 067 |
+| `fxtr` (CLS) | 6 | 008, 013, 014, 015, 016, 017 |
+| `fxtr` (CFETS) | 2 | 031, 034 |
+| `admi` (CLS) | 5 + 1 | 002, 004, 009, 010, 011, 024 |
+| `camt` (CLS) | 1 | 088 |
 | `head` (ISO) | 2 | 001, 002 |
 
-`fxti` and `fxmt` namespaces **do not exist** in ISO 20022. Quote and Amendment are internal Revenu gRPC services that translate to `fxtr.014/015/016` (CLS) or `fxtr.031/035/036` (CFETS) on the boundary.
+Fifteen identifiers were removed because their structs carried another meaning than the ISO 20022 one (Allenty 18054): `camt.061`–`063`, `reda.060`, `061`, `066`, `067`, `fxtr.030`, `032`, `033`, `035`–`038` and `admi.017`. Adding one back starts from its official XSD.
+
+`fxti` and `fxmt` namespaces **do not exist** in ISO 20022. Quote and Amendment are internal Revenu gRPC services that translate to `fxtr.014/015/016` (CLS) or `fxtr.031/035/036` (CFETS) on the boundary; `035` and `036` have no struct yet.
 
 ## Usage
 
 ```go
-reg := registry.Default()                 // 32 schemas registered
+reg := registry.Default()                 // 17 schemas registered
 router := registry.NewOrganisationRouter(
     []string{"DEUTDEFF","CHASUS33"},      // CLS member BICs
     "CFETS",                              // CFETS BIC prefix

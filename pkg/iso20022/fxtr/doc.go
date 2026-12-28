@@ -8,15 +8,12 @@
 //	fxtr.015.001.05  ✅ FXTradeAmendmentConfirmationV05 (CLS)
 //	fxtr.016.001.05  ✅ FXTradeCancellationConfirmationV05 (CLS)
 //	fxtr.017.001.05  ✅ FXTradeStatusReportV05         (CLS lifecycle PAIRED/SETTLED/etc.)
-//	fxtr.030.001.05  ✅ FXSettlementNotificationV05    (CLS PvP terminal-state)
 //	fxtr.031.001.02  ✅ FXTradeCaptureRequest031V02      (CFETS — member submits trade)
-//	fxtr.032.001.02  ✅ FXTradeCaptureAck032V02          (CFETS → member; SUCCESS|REJECT)
-//	fxtr.033.001.02  ✅ FXTradeCaptureNotification033V02 (CFETS → counterparty side)
 //	fxtr.034.001.02  ✅ FXTradeConfirmationRequest034V02 (member → CFETS)
-//	fxtr.035.001.02  ✅ FXTradeConfirmation035V02        (CFETS → both sides)
-//	fxtr.036.001.02  ✅ FXTradeConfirmationStatus036V02  (CFETS → submitter; PAIRED|UNPAIRED|REJECT)
-//	fxtr.037.001.02  ✅ FXTradeAmendment037V02           (member → CFETS amendment)
-//	fxtr.038.001.02  ✅ FXTradeCancellation038V02        (member → CFETS cancellation)
+//
+// fxtr.030, 032, 033 and 035-038 have no struct: the ones written here carried
+// another meaning than the ISO 20022 one and were removed (Allenty 18054). A new
+// one starts from the official XSD of its own identifier.
 //
 // Design notes:
 //

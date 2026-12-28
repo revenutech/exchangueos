@@ -2,6 +2,12 @@
 
 > Sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [SemVer](https://semver.org/).
 
+## [4.23.3] — 2026-12-27
+### Removido
+- `pkg/iso20022`: structs, namespaces e registro de 15 identificadores que levavam outro significado e não tinham chamador (Allenty 18054): `camt.061` a `063`, `reda.060`, `061`, `066` e `067`, `fxtr.030`, `032`, `033` e `035` a `038`, e `admi.017`. O registro passa de 32 para 17 mensagens.
+### Mudado
+- MS-024j 1.2 e 1.3: o aceite deixa de citar `fxtr.032`, `033` e `035`; a mensagem ISO desses passos está a definir.
+
 ## [4.23.2] — 2026-12-27
 ### Mudado
 - O ciclo MS-023 tem código, `RMLS.024.027.01` (Allenty 17935), no índice de milestones, no índice do plano, no master-plan e nas citações das regras.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scripts/download-xsd.sh — pulls all 32 pinned ISO 20022 XSDs into .cache/xsd/
+# scripts/download-xsd.sh — pulls all 17 pinned ISO 20022 XSDs into .cache/xsd/
 #
 # Source of truth: pkg/iso20022/registry/sources.go (parsed via grep).
 # Idempotent. Verifies HTTP 200. Emits sha256 manifest in .cache/xsd/manifest.txt.
@@ -43,8 +43,8 @@ while IFS= read -r line; do
 done < <(grep -oE 'XSDSourceURL:[[:space:]]*"[^"]+"' "${SOURCES}" \
     | sed -E 's/.*"([^"]+)"/\1/')
 
-if [[ ${#URLS[@]} -ne 32 ]]; then
-    echo "WARNING: expected 32 URLs in sources.go, got ${#URLS[@]}" >&2
+if [[ ${#URLS[@]} -ne 17 ]]; then
+    echo "WARNING: expected 17 URLs in sources.go, got ${#URLS[@]}" >&2
 fi
 
 OK=0

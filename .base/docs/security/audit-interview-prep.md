@@ -99,7 +99,7 @@
 **Evidence:** `pkg/bacen/classifier.go`, `pkg/bacen/iof.go`, `modules/compliance/domain/`, `modules/compliance/application/service.go`.
 
 **Q14: How are 14 ISO 20022 message types handled correctly?**
-**A:** `pkg/iso20022` registry catalogues 32 schemas; routes via OrganisationRouter (CLSBUS33 / CFETS / ISO fallback). Per-message Go structs in `pkg/iso20022/fxtr` (15 CLS+CFETS variants) + admi + camt + reda. Round-trip tested via marshaller + registry (see `pkg/iso20022/fxtr/fxtr_014_roundtrip_test.go`).
+**A:** `pkg/iso20022` registry catalogues 17 schemas; routes via OrganisationRouter (CLSBUS33 / CFETS / ISO fallback). Per-message Go structs in `pkg/iso20022/fxtr` (8 CLS+CFETS variants) + admi + camt. Round-trip tested via marshaller + registry (see `pkg/iso20022/fxtr/fxtr_014_roundtrip_test.go`).
 **Evidence:** `pkg/iso20022/`, fxtr round-trip test.
 
 ---

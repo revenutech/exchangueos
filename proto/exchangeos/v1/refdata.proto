@@ -8,7 +8,7 @@ import "google/protobuf/timestamp.proto";
 import "exchangeos/v1/common.proto";
 
 // RefDataService — currencies, calendars, BICs, SSIs.
-// Maps to ISO 20022 reda.060/061 (CLS settlement instructions).
+// No ISO 20022 mapping yet: reda.060/061 are netting cut-off messages, not SSIs.
 service RefDataService {
   rpc ListCurrencies(ListCurrenciesRequest) returns (ListCurrenciesResponse);
   rpc GetCalendar(GetCalendarRequest) returns (GetCalendarResponse);
