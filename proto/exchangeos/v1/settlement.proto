@@ -8,7 +8,7 @@ import "google/protobuf/timestamp.proto";
 import "exchangeos/v1/common.proto";
 
 // SettlementService — orchestrates CLS + bilateral settlement.
-// Maps to ISO 20022 camt.061/062/063 (PayIn schedule) + camt.088 (NetReport).
+// Maps to ISO 20022 camt.088 (NetReport). The PayIn cycle has no ISO struct yet.
 service SettlementService {
   rpc OpenCycle(OpenCycleRequest) returns (OpenCycleResponse);
   rpc SubmitPayIn(SubmitPayInRequest) returns (SubmitPayInResponse);

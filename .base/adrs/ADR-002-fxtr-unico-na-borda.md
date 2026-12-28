@@ -16,12 +16,14 @@
 
 A ISO 20022 publica um único domínio de negócio para operações de câmbio: o `fxtr`. Os planos antigos falavam em `fxti` e `fxmt` «obsoletos», mas esses domínios nunca existiram.
 
-Medido em 2026-12-19:
+Medido em 2026-12-19, com a lista de arquivos revista em 2026-12-27:
 
-- `pkg/iso20022/doc.go:13-16` declara: «ISO 20022 publishes ONLY `fxtr` for FX trade messages. There is NO `fxti` and NO `fxmt` namespace».
+- `pkg/iso20022/doc.go:16-19` declara: «ISO 20022 publishes ONLY `fxtr` for FX trade messages. There is NO `fxti` and NO `fxmt` namespace».
 - `pkg/iso20022/fxtr/` tem um arquivo por variante.
-  - **CLS:** `fxtr_008_001_07.go`, `fxtr_013_001_03.go`, `fxtr_014_001_05.go`, `fxtr_015_001_05.go`, `fxtr_016_001_05.go`, `fxtr_017_001_05.go` e `fxtr_030_001_05.go`.
-  - **CFETS:** `fxtr_cfets_031_038.go`.
+  - **CLS:** `fxtr_008_001_07.go`, `fxtr_013_001_03.go`, `fxtr_014_001_05.go`, `fxtr_015_001_05.go`, `fxtr_016_001_05.go` e `fxtr_017_001_05.go`.
+  - **CFETS:** `fxtr_cfets_031_034.go`, com a `fxtr.031` e a `fxtr.034`.
+  - A `fxtr.030`, a `.032`, a `.033` e as `.035` a `.038` saíram: os structs levavam outro significado, contra a decisão 3 (Allenty 18054).
+  - Raiz, namespace, nomes e ordem dos elementos seguem o XSD oficial arquivado em `ledgeros:.base/knowledge/iso-20022`. A `fxtr.031` e a `.034` ficam em `.001.01`, a versão do acervo.
 - Nenhum `.go` do repositório usa `fxti` ou `fxmt`. A única ocorrência é o comentário que proíbe.
 - O roteamento entre CLS (`CLSBUS33`) e CFETS fica em `pkg/iso20022/registry/router.go`.
 
@@ -30,7 +32,7 @@ Medido em 2026-12-19:
 1. Na fronteira com contrapartes, CLS e CFETS, o exchangeos fala só `fxtr`, nas versões que existem em `pkg/iso20022/fxtr/`.
 2. A cotação (RFQ) e o *amendment* não têm mensagem ISO própria. Ficam como serviço gRPC interno (`proto/exchangeos/v1/`).
    - No CLS, a tradução na borda vai para `fxtr.014`, `.015` e `.016`.
-   - No CFETS, vai para `fxtr.031`, `.035` e `.036` (`pkg/iso20022/doc.go:15-16`).
+   - No CFETS, vai para `fxtr.031`, `.035` e `.036` (`pkg/iso20022/doc.go:18-19`). Pela ISO, a `.035` altera e a `.036` cancela o pedido de confirmação; as duas ainda não têm struct.
 3. Nenhum identificador ISO é usado com outro significado. A regra da plataforma sobre identificadores de mensagem vale aqui inteira.
 
 ## Consequências

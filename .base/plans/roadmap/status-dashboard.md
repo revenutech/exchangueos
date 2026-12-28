@@ -1,6 +1,6 @@
 # ExchangeOS — Status Dashboard
 
-**Version:** 4.23.2 · **Unificação:** `ledgeros:RPLN.050.001.01`
+**Version:** 4.23.4 · **Unificação:** `ledgeros:RPLN.050.001.01`
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280
 
 ## Milestones por estado
@@ -69,6 +69,7 @@
 
 | Date | Author | Change |
 |------|--------|--------|
+| 2026-12-27 | Allenty | v4.23.3: saem 15 identificadores ISO com outro significado, sem chamador (Allenty 18054) |
 | 2026-12-27 | Allenty | v4.23.2: o ciclo MS-023 com o código `RMLS.024.027.01` (Allenty 17935) |
 | 2026-12-24 | Allenty | v4.23.1: MS, fases e tarefas no padrão do .base/plans (Anexo U do RPLN.050.001.01) |
 

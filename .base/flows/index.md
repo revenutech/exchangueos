@@ -19,7 +19,7 @@ nascem no subdomínio da matéria (`221`–`249`), não em `024`.
 | [RFLW.024.010.01](quote/RFLW.024.010.01.md) | RFQ Streaming Lifecycle (Requested → Quoted → Accepted) | quote (222) | DRAFT |
 | [RFLW.024.020.01](cls_settlement/RFLW.024.020.01.md) | CLS Daily Cycle Lifecycle (07:00 Open → 12:00 Close) | cls_settlement (223) | DRAFT |
 | [RFLW.024.030.01](compliance/RFLW.024.030.01.md) | BACEN Classification + IOF Computation on Trade Booked | compliance (228) | DRAFT |
-| [RFLW.024.040.01](cfets/RFLW.024.040.01.md) | CFETS Trade Capture (fxtr.031 → fxtr.032 → fxtr.033) | cfets (224) | DRAFT |
+| [RFLW.024.040.01](cfets/RFLW.024.040.01.md) | CFETS Trade Capture (fxtr.031 → ack → counterparty notice) | cfets (224) | DRAFT |
 | [RFLW.024.050.01](eod/RFLW.024.050.01.md) | End-of-Day Batch (PTAX → MTM → Position Snapshot → BACEN Report) | eod (229) | DRAFT |
 | [RFLW.024.060.01](risk/RFLW.024.060.01.md) | Pre-Trade Risk Limit Check + Reserve | risk (227) | DRAFT |
 

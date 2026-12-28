@@ -145,45 +145,122 @@ func (t *ISODateTime) UnmarshalXML(d *xml.Decoder, start xml.StartElement) error
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PartyIdentification — Trading + Counterparty sides share this shape.
-// Minimal subset used by CLS: BICFI + (optional) LEI + Name.
+// Components shared by the CLS messages (fxtr.008, 014, 015, 016, 017).
+//
+// Names, element names, order and cardinality come from the official XSDs. A
+// comment says which optional elements are left out; no other name is allowed.
 // ─────────────────────────────────────────────────────────────────────────────
 
-type PartyIdentification struct {
-	BICFI string `xml:"FinInstnId>BICFI,omitempty"`
-	LEI   string `xml:"FinInstnId>LEI,omitempty"`
-	Name  string `xml:"FinInstnId>Nm,omitempty"`
+// PartyIdentification242Choice — xs:choice; set exactly one field.
+type PartyIdentification242Choice struct {
+	NameAndAddress *NameAndAddress8        `xml:"NmAndAdr,omitempty"`
+	AnyBIC         *PartyIdentification265 `xml:"AnyBIC,omitempty"`
+	PartyID        *PartyIdentification266 `xml:"PtyId,omitempty"`
 }
 
-// SideIdentification — TradgSdIdr / CtrPtySdIdr wrapper.
-type SideIdentification struct {
-	SubmitterID PartyIdentification `xml:"SubmitgPty"`
-	TradingPart PartyIdentification `xml:"TradgPty,omitempty"`
+// NameAndAddress8 — omits Adr and AltrntvIdr (optional).
+type NameAndAddress8 struct {
+	Name string `xml:"Nm"`
 }
 
-// TradedAmounts — the two legs of an FX trade.
-type TradedAmounts struct {
-	BoughtAmount Amount `xml:"BaseProdctAmt"`
-	SoldAmount   Amount `xml:"OthrProdctAmt"`
+// PartyIdentification265 — BIC plus alternative identifiers.
+type PartyIdentification265 struct {
+	AnyBIC         string   `xml:"AnyBIC"`
+	AlternativeIDs []string `xml:"AltrntvIdr,omitempty"`
 }
 
-// AgreedRate carries the dealt FX rate + base/quote pair.
-type AgreedRate struct {
+// PartyIdentification266 — omits AcctNb, Adr and ClrSysId (optional).
+type PartyIdentification266 struct {
+	PartyName string                  `xml:"PtyNm,omitempty"`
+	AnyBIC    *PartyIdentification265 `xml:"AnyBIC,omitempty"`
+	LEI       string                  `xml:"LglNttyIdr,omitempty"`
+}
+
+// TradePartyIdentification8 — one side of the trade; omits FndId (optional).
+type TradePartyIdentification8 struct {
+	SubmittingParty PartyIdentification242Choice  `xml:"SubmitgPty"`
+	TradeParty      *PartyIdentification242Choice `xml:"TradPty,omitempty"`
+}
+
+// CurrencyOrDigitalTokenAmount1Choice — only the currency branch (Amt). The
+// other branch, DgtlTknAmt, is left out: exchangeos trades currencies.
+//
+// The XSD allows at most 18 digits, 5 of them after the point.
+type CurrencyOrDigitalTokenAmount1Choice struct {
+	Amount Amount `xml:"Amt"`
+}
+
+// AmountsAndValueDate6 — the two legs, seen from the trading side.
+type AmountsAndValueDate6 struct {
+	TradingSideBuyAmount  CurrencyOrDigitalTokenAmount1Choice `xml:"TradgSdBuyAmt"`
+	TradingSideSellAmount CurrencyOrDigitalTokenAmount1Choice `xml:"TradgSdSellAmt"`
+	SettlementDate        ISODate                             `xml:"SttlmDt"`
+}
+
+// AgreedRate3 — the rate as units of QuotedCurrency for one UnitCurrency.
+//
+// The XSD allows at most 11 digits, 10 of them after the point.
+type AgreedRate3 struct {
 	ExchangeRate   Rate   `xml:"XchgRate"`
-	BaseCurrency   string `xml:"BaseCcy"`
-	QuotedCurrency string `xml:"QtdCcy"`
+	UnitCurrency   string `xml:"UnitCcy,omitempty"`
+	QuotedCurrency string `xml:"QtdCcy,omitempty"`
 }
 
-// SettlementInfo — how the trade settles. CLS uses CLSStlmInfo; bilateral uses StgInstrs.
-type SettlementInfo struct {
-	CLSSettlement   bool   `xml:"ClrgSysAplbl,omitempty"`
-	SettlementVenue string `xml:"SttlmMtd,omitempty"` // CLSS | BILA | OTHR
+// MatchingSystemReference1Choice — xs:choice; set exactly one field.
+type MatchingSystemReference1Choice struct {
+	MatchingSysUniqueRef string `xml:"MtchgSysUnqRef,omitempty"`
+	RelatedRef           string `xml:"RltdRef,omitempty"`
 }
 
-// AuditTrail — Originator + Optional 2nd actor (4-eyes RN_FX_013).
-type AuditTrail struct {
-	OriginatorBICFI string      `xml:"OrgtrFI,omitempty"`
-	OriginatedAt    ISODateTime `xml:"OrgtnDtTm,omitempty"`
-	ApproverBICFI   string      `xml:"AppnFI,omitempty"`
-	ApprovedAt      ISODateTime `xml:"AppnDtTm,omitempty"`
+// TradeAgreement15 — trade reference of an amendment or a cancellation.
+type TradeAgreement15 struct {
+	TradeDate                    ISODate                        `xml:"TradDt"`
+	OriginatorRef                string                         `xml:"OrgtrRef"`
+	MatchingSystemRef            MatchingSystemReference1Choice `xml:"MtchgSysRef"`
+	CommonRef                    string                         `xml:"CmonRef,omitempty"`
+	AmendOrCancelReason          string                         `xml:"AmdOrCclRsn,omitempty"`
+	OperationType                string                         `xml:"OprTp,omitempty"`
+	OperationScope               string                         `xml:"OprScp,omitempty"`
+	ProductType                  string                         `xml:"PdctTp,omitempty"`
+	SettlementSessionID          string                         `xml:"SttlmSsnIdr,omitempty"`
+	PaymentVersusPaymentRequired *bool                          `xml:"PmtVrssPmtInd,omitempty"`
+}
+
+// TradeStatus6Code — current status of a trade in the matching system.
+type TradeStatus6Code string
+
+// Values of TradeStatus6Code. The XSD lists the codes without their names.
+const (
+	StatusINVA TradeStatus6Code = "INVA"
+	StatusFMTC TradeStatus6Code = "FMTC"
+	StatusSMAP TradeStatus6Code = "SMAP"
+	StatusRJCT TradeStatus6Code = "RJCT"
+	StatusRSCD TradeStatus6Code = "RSCD"
+	StatusSTLD TradeStatus6Code = "STLD"
+	StatusSPLI TradeStatus6Code = "SPLI"
+	StatusUMTC TradeStatus6Code = "UMTC"
+	StatusSMAT TradeStatus6Code = "SMAT"
+	StatusFUMT TradeStatus6Code = "FUMT"
+	StatusNETT TradeStatus6Code = "NETT"
+	StatusPFIX TradeStatus6Code = "PFIX"
+	StatusOMTC TradeStatus6Code = "OMTC"
+)
+
+// Status27Choice — xs:choice; set exactly one field.
+type Status27Choice struct {
+	Code        TradeStatus6Code `xml:"Cd,omitempty"`
+	Proprietary string           `xml:"Prtry,omitempty"`
+}
+
+// Status28Choice — xs:choice; Code is a TradeStatus7Code (INVA, UMTC, FMTC,
+// SMAT, SUSP, SMAP, PFIX, FUMT).
+type Status28Choice struct {
+	Code        string `xml:"Cd,omitempty"`
+	Proprietary string `xml:"Prtry,omitempty"`
+}
+
+// StatusAndSubStatus2 — status plus an optional 4-character sub-status.
+type StatusAndSubStatus2 struct {
+	StatusCode    Status27Choice `xml:"StsCd"`
+	SubStatusCode string         `xml:"SubStsCd,omitempty"`
 }
