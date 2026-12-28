@@ -12,8 +12,8 @@ state via `require.Eventually` (NEVER `time.Sleep`).
 |---|----------|------------------|----------|
 | 1 | **EUR/USD spot booking** | refdata → pricing → quote → trade | Trade SETTLED via CLS PIN2 |
 | 2 | **USD/BRL NDF settlement** | refdata → quote → trade → settlement (bilateral) | NDF cash settlement in USD |
-| 3 | **CFETS CNY trade capture** | cfets_capture (fxtr.031→032→033) | CaptureID + CFETSDealID assigned |
-| 4 | **CFETS confirmation pairing** | cfets_confirmation (fxtr.034→035→036) | Status PAIRED |
+| 3 | **CFETS CNY trade capture** | cfets_capture (fxtr.031) | CaptureID + CFETSDealID assigned |
+| 4 | **CFETS confirmation pairing** | cfets_confirmation (fxtr.034) | Status PAIRED |
 | 5 | **Risk limit breach pre-trade** | risk → trade | Trade rejected; limit utilised unchanged |
 | 6 | **Position update after settle** | trade → position | Net position matches trade net |
 | 7 | **CLS daily cycle 07:00→12:00** | cls_settlement → payin → netreport | NetReport per CCY at close |

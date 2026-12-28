@@ -12,8 +12,7 @@ import "encoding/xml"
 //
 // Fields mirror the XSD at `.cache/xsd/camt.088.001.03.xsd` (sha256
 // 495c686343e29c58b8a9e47dbefc18091be9572981053b5f6f4001b281d28072,
-// published 2025-03-01, ISO version 2013). The non-conformant NetReportV02
-// in doc.go is kept, unreachable, as a git anchor for the fix.
+// published 2025-03-01, ISO version 2013).
 const Namespace088V03 = "urn:iso:std:iso:20022:tech:xsd:camt.088.001.03"
 
 // NetReportV03 — camt.088.001.03 root (inside the ISO 20022 <Document>).

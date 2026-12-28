@@ -5,10 +5,10 @@ import (
 	"testing"
 )
 
-func TestDefaultRegistry_HasExactly32Schemas(t *testing.T) {
+func TestDefaultRegistry_HasExactly16Schemas(t *testing.T) {
 	r := Default()
 	got := len(r.List())
-	want := 32
+	want := 16
 	if got != want {
 		t.Fatalf("Default() registered %d schemas, want %d", got, want)
 	}
@@ -16,11 +16,31 @@ func TestDefaultRegistry_HasExactly32Schemas(t *testing.T) {
 
 func TestDefaultRegistry_CoversCLSAndCFETS(t *testing.T) {
 	r := Default()
-	if n := len(r.FilterByOrganisation(OrgCLS)); n < 20 {
-		t.Errorf("CLS variants: got %d, want >= 20", n)
+	if n := len(r.FilterByOrganisation(OrgCLS)); n != 13 {
+		t.Errorf("CLS variants: got %d, want exactly 13", n)
 	}
-	if n := len(r.FilterByOrganisation(OrgCFETS)); n != 8 {
-		t.Errorf("CFETS variants: got %d, want exactly 8", n)
+	if n := len(r.FilterByOrganisation(OrgCFETS)); n != 2 {
+		t.Errorf("CFETS variants: got %d, want exactly 2", n)
+	}
+}
+
+// Identifiers this toolkit once used for another meaning than the ISO 20022 one
+// (Allenty 18054), or in a version that no archived XSD backs. An identifier
+// leaves this list only together with a struct written from its official XSD.
+func TestDefaultRegistry_OmitsIdentifiersThatCarriedAnotherMeaning(t *testing.T) {
+	r := Default()
+	for _, id := range []string{
+		"camt.061.001.01", "camt.062.001.01", "camt.063.001.01",
+		"reda.060.001.01", "reda.061.001.01", "reda.066.001.01", "reda.067.001.01",
+		"fxtr.030.001.05", "fxtr.032.001.02", "fxtr.033.001.02", "fxtr.035.001.02",
+		"fxtr.036.001.02", "fxtr.037.001.02", "fxtr.038.001.02",
+		"admi.017.001.02",
+		"admi.009.001.01", "admi.010.001.01", "fxtr.031.001.02", "fxtr.034.001.02",
+		"head.002.001.01",
+	} {
+		if d, ok := r.LookupByURN("urn:iso:std:iso:20022:tech:xsd:" + id); ok {
+			t.Errorf("%s is registered again as %q", id, d.Description)
+		}
 	}
 }
 

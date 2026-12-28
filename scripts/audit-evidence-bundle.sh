@@ -72,7 +72,7 @@ copy "deploy/kafka/topics.yaml"                  "04-technical/kafka-topics-acls
 
 # ── Compliance code path ─────────────────────────────────────────────────────
 copy "pkg/bacen"                                 "05-compliance/pkg-bacen"
-copy "pkg/iso20022/registry/sources.go"          "05-compliance/iso20022-32-schemas.go"
+copy "pkg/iso20022/registry/sources.go"          "05-compliance/iso20022-schemas.go"
 copy "modules/compliance/domain"                 "05-compliance/compliance-domain"
 copy "migrations/000008_create_compliance_admin.up.sql" "05-compliance/migration-compliance.sql"
 

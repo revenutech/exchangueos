@@ -130,7 +130,7 @@ func (c *CFETSCapture) Reject(at time.Time, reason string) error {
 	return nil
 }
 
-// NotifyCounterparty transitions ACK → NOTIFIED (informational; CFETS forwarded fxtr.033).
+// NotifyCounterparty transitions ACK → NOTIFIED (informational; CFETS informed the counterparty).
 func (c *CFETSCapture) NotifyCounterparty(at time.Time) error {
 	if c.status != StatusAck {
 		return fmt.Errorf("%w: notify requires ACK, got %s", ErrInvalidTransition, c.status)

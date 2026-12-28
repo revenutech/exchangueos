@@ -278,10 +278,10 @@ tasks:
       - bash scripts/audit-evidence-bundle.sh
 
   # ─────────────────────────────────────────────────────────────
-  # ISO 20022 XSDs (32 schemas pinned in pkg/iso20022/registry/sources.go)
+  # ISO 20022 XSDs (16 schemas pinned in pkg/iso20022/registry/sources.go)
   # ─────────────────────────────────────────────────────────────
   xsd:download:
-    desc: Pull all 32 pinned ISO 20022 XSDs into .cache/xsd/
+    desc: Pull all 16 pinned ISO 20022 XSDs into .cache/xsd/
     cmds:
       - bash scripts/download-xsd.sh
 

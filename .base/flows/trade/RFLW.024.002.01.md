@@ -7,7 +7,7 @@ Status: DRAFT
 Title: Settle FX Trade via CLS PvP
 Traceability:
   RN: [RN_FX_010, RN_FX_026]
-  ISO20022: [fxtr.030.001.05, camt.088.001.02]
+  ISO20022: [camt.088.001.03]
   Ontology: [exost:FXTrade, exost:Settled, exosc:CLSCycle]
 Predecessor: RFLW.024.001.01 (Book FX Spot)
 Successor: RFLW.024.030.01 (BACEN compliance)
@@ -20,19 +20,20 @@ Successor: RFLW.024.030.01 (BACEN compliance)
 ## Description
 
 After the CLS cycle closes for the trade's value_date, CLS reports settlement
-via fxtr.030 + camt.088. ExchangeOS reflects the SETTLING → SETTLED transition
+via a settlement notice + camt.088. ExchangeOS reflects the SETTLING → SETTLED transition
 on the FXTrade aggregate and emits trade.settled.v1.
 
 ## Pre-conditions
 
 1. O trade foi registrado por RFLW.024.001.01 e está anexado a um ciclo CLS (RFLW.024.020.01).
 2. Para `MarkSettled`, o trade tem de estar em `SETTLING` e trazer `settlement_ref` (fluxo de erro abaixo).
-3. Demais pré-condições (recepção e validação da fxtr.030 no adaptador CLS): a definir; o fluxo não diz onde a mensagem entra.
+3. Demais pré-condições (recepção e validação do aviso de liquidação no adaptador CLS): a definir; o fluxo não diz onde a mensagem entra.
+4. A mensagem ISO do aviso está a definir. A `fxtr.030` citada antes não serve: na ISO ela é `ForeignExchangeTradeBulkStatusNotification`, a situação de vários negócios em lote. O struct que usava esse número saiu do código (Allenty 18054).
 
 ## Actors / Participants
 
-- **CLS Bank** — emite `fxtr.030.001.05` (marshal em `pkg/iso20022/fxtr/fxtr_030_001_05.go`).
-- **exchangeos-api** — porta de entrada; o ponto exato de recepção da fxtr.030 está a definir.
+- **CLS Bank** — emite o aviso de liquidação (mensagem ISO a definir; não há struct no código).
+- **exchangeos-api** — porta de entrada; o ponto exato de recepção do aviso está a definir.
 - **TradeService** — `modules/trade/application/service.go:123` (`MarkSettling`) e `:128` (`MarkSettled`).
 - **SettlementService** — `GetNetReport` em `modules/cls_settlement/api/grpc_server.go`.
 - **Kafka outbox** — `trade.settling.v1` e `trade.settled.v1` de `modules/trade/domain/events.go`.
@@ -48,14 +49,14 @@ sequenceDiagram
     participant SS as SettlementService
     participant KB as Kafka outbox
 
-    CLS->>API: fxtr.030 SettlementNotification
+    CLS->>API: settlement notice (ISO message to be defined)
     API->>SS: GetNetReport(cycle_id)
     SS-->>API: camt.088 lines
     API->>TS: MarkSettling(trade_id)
     TS-->>API: Trade{status:SETTLING, version+1}
     Note over TS,KB: emits trade.settling.v1
 
-    API->>TS: MarkSettled(trade_id, settlement_ref=fxtr.030.OurTradRef)
+    API->>TS: MarkSettled(trade_id, settlement_ref=reference from the notice)
     TS-->>API: Trade{status:SETTLED, version+1}
     Note over TS,KB: emits trade.settled.v1 → downstream BACEN report
 ```
@@ -64,7 +65,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-    A[fxtr.030 received] --> B{Trade in SETTLING?}
+    A[settlement notice received] --> B{Trade in SETTLING?}
     B -- no --> Err[/409 invalid transition + alert ops/]
     B -- yes --> C{settlement_ref present?}
     C -- no --> Err2[/400 missing ref/]

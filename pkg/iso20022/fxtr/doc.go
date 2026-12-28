@@ -1,29 +1,28 @@
 // Package fxtr contains Go structs for the ISO 20022 fxtr (Foreign Exchange Trade) namespace.
 //
-// Coverage status (MS-023a):
+// Coverage, with the message names of ISO 20022:
 //
-//	fxtr.008.001.07  ✅ FXTradeNotificationV07         (CLS settlement queue ack)
-//	fxtr.013.001.03  ✅ ForeignExchangeTradeWithdrawalNotificationV03 (CLS withdrawal)
-//	fxtr.014.001.05  ✅ FXTradeCaptureConfirmationV05  (CLS — primary spot/forward)
-//	fxtr.015.001.05  ✅ FXTradeAmendmentConfirmationV05 (CLS)
-//	fxtr.016.001.05  ✅ FXTradeCancellationConfirmationV05 (CLS)
-//	fxtr.017.001.05  ✅ FXTradeStatusReportV05         (CLS lifecycle PAIRED/SETTLED/etc.)
-//	fxtr.030.001.05  ✅ FXSettlementNotificationV05    (CLS PvP terminal-state)
-//	fxtr.031.001.02  ✅ FXTradeCaptureRequest031V02      (CFETS — member submits trade)
-//	fxtr.032.001.02  ✅ FXTradeCaptureAck032V02          (CFETS → member; SUCCESS|REJECT)
-//	fxtr.033.001.02  ✅ FXTradeCaptureNotification033V02 (CFETS → counterparty side)
-//	fxtr.034.001.02  ✅ FXTradeConfirmationRequest034V02 (member → CFETS)
-//	fxtr.035.001.02  ✅ FXTradeConfirmation035V02        (CFETS → both sides)
-//	fxtr.036.001.02  ✅ FXTradeConfirmationStatus036V02  (CFETS → submitter; PAIRED|UNPAIRED|REJECT)
-//	fxtr.037.001.02  ✅ FXTradeAmendment037V02           (member → CFETS amendment)
-//	fxtr.038.001.02  ✅ FXTradeCancellation038V02        (member → CFETS cancellation)
+//	fxtr.008.001.07  ForeignExchangeTradeStatusNotificationV07           (CLS)
+//	fxtr.013.001.03  ForeignExchangeTradeWithdrawalNotificationV03       (CLS)
+//	fxtr.014.001.05  ForeignExchangeTradeInstructionV05                  (CLS)
+//	fxtr.015.001.05  ForeignExchangeTradeInstructionAmendmentV05         (CLS)
+//	fxtr.016.001.05  ForeignExchangeTradeInstructionCancellationV05      (CLS)
+//	fxtr.017.001.05  ForeignExchangeTradeStatusAndDetailsNotificationV05 (CLS)
+//	fxtr.031.001.01  ForeignExchangeTradeCaptureReportV01                (CFETS)
+//	fxtr.034.001.01  ForeignExchangeTradeConfirmationRequestV01          (CFETS)
+//
+// fxtr.030, 032, 033 and 035-038 have no struct: the ones written here carried
+// another meaning than the ISO 20022 one and were removed (Allenty 18054). A new
+// one starts from the official XSD of its own identifier.
 //
 // Design notes:
 //
-//   - These structs cover the COMMERCIAL fields actually exchanged with CLS in
-//     spot/forward confirmation flow. Many optional XSD elements (e.g. complex
-//     regulatory reporting blocks not exercised by CLS) are intentionally omitted.
-//     They can be added per ticket as real-world traffic exercises them.
+//   - Root, namespace, element names, order and required elements follow the
+//     official XSDs archived in ledgeros .base/knowledge/iso-20022/fx/fxtr;
+//     conformity_test.go pins them. Some optional elements are left out, and the
+//     comment of each struct lists which.
+//   - The structs carry no length or digit limits: the emitter must respect the
+//     ones of the XSD. No production code emits these messages yet.
 //   - All monetary amounts use `decimal.Decimal` (shopspring/decimal). XML
 //     marshalling goes through helper types `Amount` and `Rate` which serialise
 //     as plain decimal strings — NEVER float — preserving precision.

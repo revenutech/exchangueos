@@ -10,7 +10,7 @@ import "exchangeos/v1/common.proto";
 // ─────────────────────────────────────────────────────────────────────────────
 // TradeService — bounded context: trade
 //
-// Maps to ISO 20022 fxtr.014/015/016 (Spot/Forward Trade Confirmation).
+// Maps to ISO 20022 fxtr.014/015/016 (trade instruction, amendment and cancellation).
 // CLS variant: settlement via CLSBUS33. CFETS variant: capture via PTPP.
 // ─────────────────────────────────────────────────────────────────────────────
 service TradeService {

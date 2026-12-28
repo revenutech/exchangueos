@@ -2,6 +2,21 @@
 
 > Sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) + [SemVer](https://semver.org/).
 
+## [4.23.4] — 2026-12-27
+### Mudado
+- `pkg/iso20022`: versão, elemento raiz e estrutura passam a seguir o XSD oficial do acervo do ledgeros.
+  - Versão e estrutura: `admi.009` e `admi.010` vão para `.001.02`; `fxtr.031` e `fxtr.034` vão para `.001.01`.
+  - Raiz e estrutura: `fxtr.008`, `014`, `015`, `016` e `017`, e `admi.002`.
+  - Só a estrutura: `admi.004`, `011` e `024`.
+### Removido
+- `head.002.001.01` do registro (sem struct, sem chamador e sem XSD) e os tipos `NetReportV02` e `NetLine` (`camt.088.001.02`), já substituídos pela `camt.088.001.03`. O registro passa de 17 para 16 mensagens.
+
+## [4.23.3] — 2026-12-27
+### Removido
+- `pkg/iso20022`: structs, namespaces e registro de 15 identificadores que levavam outro significado e não tinham chamador (Allenty 18054): `camt.061` a `063`, `reda.060`, `061`, `066` e `067`, `fxtr.030`, `032`, `033` e `035` a `038`, e `admi.017`. O registro passa de 32 para 17 mensagens.
+### Mudado
+- MS-024j 1.2 e 1.3: o aceite deixa de citar `fxtr.032`, `033` e `035`; a mensagem ISO desses passos está a definir.
+
 ## [4.23.2] — 2026-12-27
 ### Mudado
 - O ciclo MS-023 tem código, `RMLS.024.027.01` (Allenty 17935), no índice de milestones, no índice do plano, no master-plan e nas citações das regras.
