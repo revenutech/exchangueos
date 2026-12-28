@@ -4,7 +4,7 @@
 > **Ports:** `:8084 HTTP / :9084 gRPC`
 > **Stack:** Go (versão em `go.mod`, hoje 1.26.11) + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
 
-**Antes de codar, consulte a base de contexto pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
+**Antes de codar, consulte a base de contexto Allenty pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou a skill `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
 <!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
 
 ## Contexto importado
