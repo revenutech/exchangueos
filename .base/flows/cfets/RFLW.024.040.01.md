@@ -7,7 +7,7 @@ Status: DRAFT
 Title: CFETS Trade Capture (fxtr.031 → ack → counterparty notice)
 Traceability:
   RN: [RN_FX_001]
-  ISO20022: [fxtr.031.001.02]
+  ISO20022: [fxtr.031.001.01]
 Predecessor: RFLW.024.001.01 (Book FX Trade)
 Successor: RFLW.024.041.01 (CFETS Confirmation; not implemented yet)
 ---
@@ -21,9 +21,12 @@ Successor: RFLW.024.041.01 (CFETS Confirmation; not implemented yet)
 For trades involving CNY (USDCNY), ExchangeOS captures the trade with CFETS
 (China Foreign Exchange Trade System) via PTPP:
 
-1. Submit `fxtr.031.001.02` (Trade Capture Request)
+1. Submit `fxtr.031.001.01` (Trade Capture Report)
 2. Wait for the ack (SUCC|REJT + CFETSDealID on success)
 3. CFETS informs the counterparty (informational notification)
+
+Version `.001.01` is the one archived in ledgeros (`.base/knowledge/iso-20022`).
+No source here says which version CFETS requires.
 
 The ISO messages of steps 2 and 3 are to be defined. This flow used to cite
 `fxtr.032` and `fxtr.033`, but in ISO 20022 they are the capture report request
@@ -58,7 +61,7 @@ sequenceDiagram
 
     CC->>CC: Submit(at:now)
     Note over CC,KB: cfets_capture.submitted.v1
-    CC->>CFETS: fxtr.031.001.02 (Trade Capture Request)
+    CC->>CFETS: fxtr.031.001.01 (Trade Capture Report)
 
     CFETS-->>CC: ack {status:SUCC, cfetsDealID}
     CC->>CC: Ack(at, cfetsDealID)

@@ -17,7 +17,12 @@ import (
 	"github.com/revenutech/exchangeos/pkg/iso20022/registry"
 )
 
-// Envelope is the canonical outer document combining BAH + business message.
+// Envelope combines BAH + business message in one internal document.
+//
+// It is NOT an ISO 20022 wire format yet: `BusinessMessage` is a name chosen
+// here (revenu-common/iso20022 models head.001 as the AppHdr alone), and the body goes without its
+// <Document> element. Nothing in production uses it. Conforming it needs the
+// official head.001.001.03 XSD, which the ledgeros archive does not have.
 type Envelope struct {
 	XMLName xml.Name    `xml:"urn:iso:std:iso:20022:tech:xsd:head.001.001.03 BusinessMessage"`
 	Header  BAH         `xml:"AppHdr"`
@@ -25,7 +30,7 @@ type Envelope struct {
 }
 
 // BAH — minimal head.001 fields used by ExchangeOS messages.
-// Full schema covered in head/head_001_001_03.go (generated from XSD).
+// Not checked against the official XSD (see Envelope).
 type BAH struct {
 	From      string `xml:"Fr>FIId>FinInstnId>BICFI"`
 	To        string `xml:"To>FIId>FinInstnId>BICFI"`
@@ -80,7 +85,7 @@ func Unmarshal(reg *registry.Registry, raw []byte, body interface{}) (registry.D
 	// The header is read on its own pass. Capturing it alongside the body with
 	// `xml:",innerxml"` does NOT work: innerxml yields the entire content of the
 	// envelope, AppHdr included, so decoding the business message then failed
-	// with `expected element type <FXTradCaptrConf> but have <AppHdr>`.
+	// with `expected element type <FXTradInstr> but have <AppHdr>`.
 	var env struct {
 		XMLName xml.Name
 		Header  BAH `xml:"AppHdr"`

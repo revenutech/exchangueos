@@ -12,34 +12,36 @@ import (
 	"github.com/revenutech/exchangeos/pkg/iso20022/registry"
 )
 
-func sampleFxtr014() fxtr.FXTradeCaptureConfirmationV05 {
-	// Midnight, not 14:00. TradDt and ValDt are ISODate (ISO 20022 date, no
+func sampleFxtr014() fxtr.ForeignExchangeTradeInstructionV05 {
+	// Midnight, not 14:00. TradDt and SttlmDt are ISODate (ISO 20022 date, no
 	// time of day), so the marshaller correctly drops any time component —
 	// seeding one made the round-trip comparison fail against the marshaller
 	// doing the right thing.
 	tradeDate := time.Date(2026, 5, 24, 0, 0, 0, 0, time.UTC)
-	return fxtr.FXTradeCaptureConfirmationV05{
-		TradeIdentification: fxtr.TradeIdentification14{
-			TradeID:         "T-2026-0001",
-			OurTradeRef:     "OURREF-001",
-			CommonReference: "CLS-CMN-9999",
-			CapturedAt:      fxtr.ISODateTime{Time: tradeDate},
+	return fxtr.ForeignExchangeTradeInstructionV05{
+		TradeInformation: fxtr.TradeAgreement14{
+			TradeDate:     fxtr.ISODate{Time: tradeDate},
+			OriginatorRef: "OURREF-001",
+			CommonRef:     "CLS-CMN-9999",
 		},
-		TradingSideIdentification: fxtr.SideIdentification{
-			SubmitterID: fxtr.PartyIdentification{BICFI: "DEUTDEFF", LEI: "7LTWFZYICNSX8D621K86", Name: "Deutsche Bank AG"},
+		TradingSide: fxtr.TradePartyIdentification8{
+			SubmittingParty: fxtr.PartyIdentification242Choice{
+				PartyID: &fxtr.PartyIdentification266{
+					PartyName: "Deutsche Bank AG",
+					AnyBIC:    &fxtr.PartyIdentification265{AnyBIC: "DEUTDEFF"},
+					LEI:       "7LTWFZYICNSX8D621K86",
+				},
+			},
 		},
-		CounterpartySideIdentification: fxtr.SideIdentification{
-			SubmitterID: fxtr.PartyIdentification{BICFI: "CHASUS33", Name: "JPMorgan Chase"},
+		CounterpartySide: anyBICSide("CHASUS33"),
+		TradeAmounts: fxtr.AmountsAndValueDate6{
+			TradingSideBuyAmount:  fxtr.CurrencyOrDigitalTokenAmount1Choice{Amount: fxtr.Amount{Currency: "EUR", Value: decimal.NewFromInt(1_000_000)}},
+			TradingSideSellAmount: fxtr.CurrencyOrDigitalTokenAmount1Choice{Amount: fxtr.Amount{Currency: "USD", Value: decimal.RequireFromString("1080123.45678")}},
+			SettlementDate:        fxtr.ISODate{Time: tradeDate.Add(48 * time.Hour)},
 		},
-		TradeDate: fxtr.ISODate{Time: tradeDate},
-		ValueDate: fxtr.ISODate{Time: tradeDate.Add(48 * time.Hour)},
-		TradedAmts: fxtr.TradedAmounts{
-			BoughtAmount: fxtr.Amount{Currency: "EUR", Value: decimal.NewFromInt(1_000_000)},
-			SoldAmount:   fxtr.Amount{Currency: "USD", Value: decimal.RequireFromString("1080123.456789")},
-		},
-		AgreedRate: fxtr.AgreedRate{
-			ExchangeRate:   fxtr.Rate{Value: decimal.RequireFromString("1.080123456789")},
-			BaseCurrency:   "EUR",
+		AgreedRate: fxtr.AgreedRate3{
+			ExchangeRate:   fxtr.Rate{Value: decimal.RequireFromString("1.0801234567")},
+			UnitCurrency:   "EUR",
 			QuotedCurrency: "USD",
 		},
 	}
@@ -76,9 +78,9 @@ func TestRoundTrip_Fxtr014_ViaMarshaller(t *testing.T) {
 		"CLSBUS33",
 		"MsgDefIdr",
 		"fxtr.014.001.05",
-		"FXTradCaptrConf",
-		"1.080123456789",
-		"1080123.456789",
+		"FXTradInstr",
+		"1.0801234567",
+		"1080123.45678",
 		"EUR",
 		"USD",
 		"2026-05-24",
@@ -89,7 +91,7 @@ func TestRoundTrip_Fxtr014_ViaMarshaller(t *testing.T) {
 	}
 
 	// Round-trip via marshaller.Unmarshal — populates BAH + body.
-	var out fxtr.FXTradeCaptureConfirmationV05
+	var out fxtr.ForeignExchangeTradeInstructionV05
 	gotDesc, gotHdr, err := marshaller.Unmarshal(reg, raw, &out)
 	if err != nil {
 		t.Fatalf("Unmarshal: %v", err)
@@ -105,30 +107,27 @@ func TestRoundTrip_Fxtr014_ViaMarshaller(t *testing.T) {
 	}
 
 	// Body equality checks (don't require full struct equality — focus on the dealt values).
-	if out.TradeIdentification.TradeID != in.TradeIdentification.TradeID {
-		t.Errorf("TradeID: got %s want %s", out.TradeIdentification.TradeID, in.TradeIdentification.TradeID)
+	if got, want := out.TradeInformation.OriginatorRef, in.TradeInformation.OriginatorRef; got != want {
+		t.Errorf("OriginatorRef: got %s want %s", got, want)
 	}
-	if !out.TradedAmts.BoughtAmount.Value.Equal(in.TradedAmts.BoughtAmount.Value) {
-		t.Errorf("BoughtAmount: got %s want %s",
-			out.TradedAmts.BoughtAmount.Value, in.TradedAmts.BoughtAmount.Value)
+	if got, want := out.TradeAmounts.TradingSideBuyAmount.Amount.Value, in.TradeAmounts.TradingSideBuyAmount.Amount.Value; !got.Equal(want) {
+		t.Errorf("BuyAmount: got %s want %s", got, want)
 	}
-	if !out.TradedAmts.SoldAmount.Value.Equal(in.TradedAmts.SoldAmount.Value) {
-		t.Errorf("SoldAmount: got %s want %s",
-			out.TradedAmts.SoldAmount.Value, in.TradedAmts.SoldAmount.Value)
+	if got, want := out.TradeAmounts.TradingSideSellAmount.Amount.Value, in.TradeAmounts.TradingSideSellAmount.Amount.Value; !got.Equal(want) {
+		t.Errorf("SellAmount: got %s want %s", got, want)
 	}
-	if !out.AgreedRate.ExchangeRate.Value.Equal(in.AgreedRate.ExchangeRate.Value) {
-		t.Errorf("Rate: got %s want %s",
-			out.AgreedRate.ExchangeRate.Value, in.AgreedRate.ExchangeRate.Value)
+	if got, want := out.AgreedRate.ExchangeRate.Value, in.AgreedRate.ExchangeRate.Value; !got.Equal(want) {
+		t.Errorf("Rate: got %s want %s", got, want)
 	}
-	if !out.TradeDate.Time.Equal(in.TradeDate.Time) {
-		t.Errorf("TradeDate: got %v want %v", out.TradeDate.Time, in.TradeDate.Time)
+	if got, want := out.TradeInformation.TradeDate.Time, in.TradeInformation.TradeDate.Time; !got.Equal(want) {
+		t.Errorf("TradeDate: got %v want %v", got, want)
 	}
-	if !out.ValueDate.Time.Equal(in.ValueDate.Time) {
-		t.Errorf("ValueDate: got %v want %v", out.ValueDate.Time, in.ValueDate.Time)
+	if got, want := out.TradeAmounts.SettlementDate.Time, in.TradeAmounts.SettlementDate.Time; !got.Equal(want) {
+		t.Errorf("SettlementDate: got %v want %v", got, want)
 	}
-	if out.TradingSideIdentification.SubmitterID.BICFI != "DEUTDEFF" {
-		t.Errorf("Trading-side BICFI: got %s want DEUTDEFF",
-			out.TradingSideIdentification.SubmitterID.BICFI)
+	party := out.TradingSide.SubmittingParty.PartyID
+	if party == nil || party.AnyBIC == nil || party.AnyBIC.AnyBIC != "DEUTDEFF" {
+		t.Errorf("Trading-side BIC: got %+v want DEUTDEFF", party)
 	}
 }
 

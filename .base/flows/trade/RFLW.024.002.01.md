@@ -7,7 +7,7 @@ Status: DRAFT
 Title: Settle FX Trade via CLS PvP
 Traceability:
   RN: [RN_FX_010, RN_FX_026]
-  ISO20022: [camt.088.001.02]
+  ISO20022: [camt.088.001.03]
   Ontology: [exost:FXTrade, exost:Settled, exosc:CLSCycle]
 Predecessor: RFLW.024.001.01 (Book FX Spot)
 Successor: RFLW.024.030.01 (BACEN compliance)

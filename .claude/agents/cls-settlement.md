@@ -18,7 +18,7 @@ Especialista em integracao CLS Bank (BIC CLSBUS33). Cobertura CLS daily cycle (0
 - `modules/netreport/` (NetReport)
 - `modules/admin/` (admi CLS variants)
 - `cmd/cls-cycle/main.go` (Daily Cycle scheduler)
-- `pkg/iso20022/fxtr/fxtr_*_001_06/` (CLS versions)
+- `pkg/iso20022/fxtr/fxtr_<NNN>_001_<VV>.go` (CLS versions)
 - `pkg/iso20022/camt/camt_06{1,2,3}_001_*/`
 - `pkg/iso20022/camt/camt_088_001_03.go` (NetReport)
 - Catalog: [`.base/patterns/index.md`](../../.base/patterns/index.md) — `RPTN.091.019.01` (Kafka), `RPTN.091.006.01` e `RPTN.091.032.01` (outbox e publicador), `RPTN.091.007.01` e `RPTN.091.030.01` (entrega e inbox), `RPTN.091.033.01` (desenho de evento), `RPTN.091.012.01` e `RPTN.091.018.01` (CRDB); os `FX-KP-*`, `FX-CP-*` e `FX-EDA-*` antigos estão na triagem
@@ -35,7 +35,7 @@ Especialista em integracao CLS Bank (BIC CLSBUS33). Cobertura CLS daily cycle (0
 
 ## Workflows
 
-- Submit trade: build fxtr.014.001.06 → BAH v2 → HTTPS POST mTLS para CLS
+- Submit trade: build fxtr.014.001.05 → BAH (head.001.001.03) → HTTPS POST mTLS para CLS
 - Receive status: dispatch fxtr.017 (status&details) ou fxtr.030 (bulk) por handler especifico
 - PayIn cycle: subscribe camt.062 schedule → on camt.061 call: nostro check + MT202 → emit camt.063 ACK
 - NetReport: parse camt.088 → reconcile vs internal sum → detect breaks

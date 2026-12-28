@@ -1,6 +1,6 @@
 # ExchangeOS — Status Dashboard
 
-**Version:** 4.23.3 · **Unificação:** `ledgeros:RPLN.050.001.01`
+**Version:** 4.23.4 · **Unificação:** `ledgeros:RPLN.050.001.01`
 **Medido em** 2026-12-24 19:37 BRT, exchangeos@develop 06b37f280
 
 ## Milestones por estado

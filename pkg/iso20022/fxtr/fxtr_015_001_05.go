@@ -5,31 +5,19 @@ import "encoding/xml"
 // Namespace015 — pinned schema namespace for fxtr.015.001.05.
 const Namespace015 = "urn:iso:std:iso:20022:tech:xsd:fxtr.015.001.05"
 
-// FXTradeAmendmentConfirmationV05 — fxtr.015.001.05.
-// CLS variant: confirms amendment of a previously captured trade (RN_FX_013 — amendment > USD 100k
-// requires 4-eyes; that gate runs in the application layer before this message is emitted).
-type FXTradeAmendmentConfirmationV05 struct {
-	XMLName xml.Name `xml:"urn:iso:std:iso:20022:tech:xsd:fxtr.015.001.05 FXTradAmdmntConf"`
+// ForeignExchangeTradeInstructionAmendmentV05 — fxtr.015.001.05: amends a trade
+// instructed before by fxtr.014. The 4-eyes gate of RN_FX_013 runs in the
+// application layer; the message has no field for it.
+//
+// Omits NDFConds, TradgSdSttlmInstrs, CtrPtySdSttlmInstrs, OptnlGnlInf and
+// RgltryRptg (all optional). An NDF needs NDFConds added first.
+type ForeignExchangeTradeInstructionAmendmentV05 struct {
+	XMLName xml.Name `xml:"urn:iso:std:iso:20022:tech:xsd:fxtr.015.001.05 FXTradInstrAmdmnt"`
 
-	// Original trade reference (links back to the fxtr.014 that established the trade).
-	OriginalTradeIdentification TradeIdentification14 `xml:"OrgnlTradId"`
-
-	// Amendment details — fresh side IDs + fresh economics replacing prior values.
-	TradingSideIdentification      SideIdentification `xml:"TradgSdIdr"`
-	CounterpartySideIdentification SideIdentification `xml:"CtrPtySdIdr"`
-
-	AmendedTradeDate  ISODate       `xml:"AmddTradDt"`
-	AmendedValueDate  ISODate       `xml:"AmddValDt"`
-	AmendedTradedAmts TradedAmounts `xml:"AmddTraddAmts"`
-	AmendedAgreedRate AgreedRate    `xml:"AmddAgrdRate"`
-
-	// Amendment metadata.
-	AmendmentReason string      `xml:"AmdmntRsn,omitempty"`
-	AmendedAt       ISODateTime `xml:"AmdmntDtTm"`
-
-	// Optional audit / 4-eyes (4-eyes mandatory above USD 100k — RN_FX_013).
-	AuditTrail *AuditTrail `xml:"AdtTrl,omitempty"`
-
-	// Optional updated settlement instructions.
-	SettlementInfo *SettlementInfo `xml:"SttlmInfo,omitempty"`
+	TradeInformation  TradeAgreement15          `xml:"TradInf"`
+	TradingSide       TradePartyIdentification8 `xml:"TradgSdId"`
+	CounterpartySide  TradePartyIdentification8 `xml:"CtrPtySdId"`
+	TradeAmounts      AmountsAndValueDate6      `xml:"TradAmts"`
+	AgreedRate        AgreedRate3               `xml:"AgrdRate"`
+	SupplementaryData []SupplementaryData1      `xml:"SplmtryData,omitempty"`
 }

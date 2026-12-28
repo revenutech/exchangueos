@@ -10,7 +10,7 @@ import (
 )
 
 // NetReport summarises CLS netting for a (cycle, currency) pair. Aligned with
-// the line-level model of camt.088.001.02.
+// the line-level model of camt.088.001.03.
 type NetReport struct {
 	id            uuid.UUID
 	tenantID      uuid.UUID

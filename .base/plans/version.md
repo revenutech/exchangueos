@@ -1,6 +1,6 @@
 # Allenty ExchangeOS — Version
 
-**Current:** `4.23.3`
+**Current:** `4.23.4`
 
 ## Policy
 
@@ -14,6 +14,7 @@ Allenty ExchangeOS follows [SemVer](https://semver.org/):
 
 | Version | Date | Description |
 |---------|------|-------------|
+| 4.23.4 | 2026-12-27 | PATCH: `pkg/iso20022` com versão, raiz e estrutura dos XSDs do acervo; o registro passa de 17 para 16 mensagens |
 | 4.23.3 | 2026-12-27 | PATCH — saem 15 identificadores ISO com outro significado e sem chamador; MS-024j 1.2 e 1.3 sem os números trocados (Allenty 18054) |
 | 4.23.2 | 2026-12-27 | PATCH — o ciclo MS-023 com o código `RMLS.024.027.01` (Allenty 17935) |
 | 4.23.1 | 2026-12-24 | PATCH — linhas abertas, links e quadro no padrão do Anexo U; `changelog.md` em minúsculas |
