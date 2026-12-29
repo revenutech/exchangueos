@@ -3,6 +3,7 @@ description: Run tests (smart impact-based)
 allowed-tools: [Bash]
 argument-hint: [unit|<pacote>]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.041.01 (exchangeos:.base/contexto-agente/command/RCTX.024.041.01/bloco.md) · sha256 40696cb4863b6ae4a960af38b7e04fbd84e2cf15c67eac0bfafa0b182dfed21c · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /test
 

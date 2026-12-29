@@ -4,6 +4,7 @@ description: GitHub Actions workflows + SLSA L3 + Cosign keyless + SBOM CycloneD
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.021.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.021.01/bloco.md) · sha256 ac4722c474ea45675dc7a1f094809eb589a9fe8fdb9038019af16eedb807b1c4 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: devsecops-cicd
 

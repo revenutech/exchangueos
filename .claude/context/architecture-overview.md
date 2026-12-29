@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.042.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.042.01/bloco.md) · sha256 0748632028391945acb936abcab39f1b7a2a79ebf0e979206c170050ef25d7ef · 2026-12-29 BRT · não editar: altere o canónico -->
 # Architecture Overview — ExchangeOS
 
 > Cached snapshot. Refresh manually quando architecture muda significativamente.

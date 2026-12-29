@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.044.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.044.01/bloco.md) · sha256 0ab1a744ff8d4ba467015a3721cedc3c8cd5ce87ce40b2ef415e377dcb46f00c · 2026-12-29 BRT · não editar: altere o canónico -->
 # Glossary — ExchangeOS Ubiquitous Language
 
 > Quick reference cacheable. Loaded via @context/glossary.md em CLAUDE.md.

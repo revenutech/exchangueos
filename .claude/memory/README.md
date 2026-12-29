@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.057.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.057.01/bloco.md) · sha256 98814b4c72f0cd4069a620e365ca3894ffc0cbee4444225ba074ba3b7cff841d · 2026-12-29 BRT · não editar: altere o canónico -->
 # Memory — Persistent Cross-Session Context
 
 > Sessions log + agent runs log + MCP knowledge graph

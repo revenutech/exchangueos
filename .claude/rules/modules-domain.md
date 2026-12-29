@@ -2,6 +2,7 @@
 paths:
   - "modules/**/domain/**/*.go"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.064.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.064.01/bloco.md) · sha256 acd8e85c995661438420aa7670e8e32e0a59a63cd6bd9b4f7f99ab36b0b9ec19 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: modules/*/domain/*.go
 

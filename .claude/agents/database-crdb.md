@@ -4,6 +4,7 @@ description: CockroachDB schemas, migrations, CDC CHANGEFEED, multi-CCY postings
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.020.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.020.01/bloco.md) · sha256 8f6341b0200ab31e7ca61b72c60b333ab392c6989a942838b10062e0d0f371f6 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: database-crdb
 

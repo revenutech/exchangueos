@@ -1,11 +1,40 @@
+<!-- GERADO por contexto project · fonte RCTX.024.001.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.001.01/bloco.md), RCTX.091.001.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.001.01/regra.md), RCTX.091.071.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.071.01/bloco.md), RCTX.024.002.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.002.01/bloco.md), RCTX.024.003.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.003.01/bloco.md), RCTX.024.004.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.004.01/bloco.md), RCTX.024.005.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.005.01/bloco.md), RCTX.024.006.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.006.01/bloco.md), RCTX.024.007.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.007.01/bloco.md), RCTX.024.008.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.008.01/bloco.md), RCTX.024.009.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.009.01/bloco.md), RCTX.024.010.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.010.01/bloco.md) · sha256 b7be33654282e5f6705f17286369bae1a1c06e0695d1433501bc99b7c449dc74 · 2026-12-29 BRT · não editar: altere o canónico -->
+# exchangeos
+
+Este arquivo e o `.claude/` são GERADOS da base pelo `contexto project` (MS-011 2.2, RN_CTX_012): não os edite aqui; a correção vai ao canónico (`allenty RFLW 091.016.01`).
+
+<!-- revenu: a base antes do arquivo (MS-011 2.3e) -->
+## A base antes do arquivo
+
+**Antes de codar, consulte a base de contexto Allenty pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou a skill `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
+<!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
+
+Este repo está indexado na base: consulte-a também antes de abrir arquivo ou de buscar (Grep, Glob, `rg`, `grep`) código ou termo da plataforma.
+
+1. Comece pelo `revenu_modulo` com `visao=mapa`: o mapa do repo.
+2. Um código canónico (`RTSK…`, `RADR…`, `RRUL…`, `RFLW…`): `revenu_artefato`.
+3. Uma pergunta livre: `revenu_contexto`. Um símbolo, arquivo ou diff: `revenu_impacto`.
+
+Abra o arquivo só para o que a base não responder. Sem o `revenu-mcp` no ar, siga com a busca de sempre.
+<!-- /revenu: a base antes do arquivo -->
+
 # ExchangeOS — CLAUDE.md (Livro de Regras do Projeto)
 
 > **Modulo:** ExchangeOS — Standalone FX Module (Revenu Platform)
 > **Ports:** `:8084 HTTP / :9084 gRPC`
 > **Stack:** Go (versão em `go.mod`, hoje 1.26.11) + CockroachDB + Kafka + Flink + GCP + ISO 20022 + IdentityOS/KeycloakOS
 
-**Antes de codar, consulte a base de contexto Allenty pelo revenu-mcp** (`revenu_contexto`, `revenu_modulo` ou a skill `/revenu:contexto`): a ontologia, os ADRs, os padrões, as regras e os fluxos que governam o que vai mudar.
-<!-- RCTX.091.001.01: regra de consultar a base antes de codar (allenty, .base/contexto-agente) -->
+## A plataforma: o que vale para todo módulo
+
+> «A Revenu é um **core bancário full internacional, multi-moeda, multi-ledger**, com módulos
+> completos que funcionam **nativamente** com o seu `ledgeros` → `accountos` → e demais módulos,
+> que têm de estar integrados **harmónica e nativamente como um só corpo**.»
+> — decisão do dono, 2026-10-13. A ADR que *decide* isto é **uma só** e vive no `ledgeros`:
+> **`ADR-068`** — `.base/plans/00-governance/decision-records/ADR-068-revenu-e-um-core-bancario-internacional.md`.
+
+Nesta plataforma **`tenant` lê-se `banco`**: o utilizador administra todo o contexto de um banco.
+
+- **Só prova unitária na fase de desenvolvimento**, até o arquiteto dizer o contrário (decisões do arquiteto, Allenty 16126 e 16149). Pode: teste, e2e e fuzz em processo, sem banco, broker nem rede; SQLite em memória; mutante à mão; render ou check estático em contêiner sem banco. Não pode: banco real (Postgres, CockroachDB, contêiner), broker, cluster, staging, N2, `act`, mutation-gate e carga. Exceção, só por decisão do arquiteto; a linha cujo aceite pede um teste proibido fica ☑️.
 
 ## Contexto importado
 

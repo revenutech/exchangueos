@@ -2,6 +2,7 @@
 paths:
   - ".base/ontology/**/*.ttl"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.065.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.065.01/bloco.md) · sha256 df61538292a4d51bd8b7b5912c90b9acf1d4783c541a9809ffe35e9c17164186 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: .base/ontology/*.ttl
 

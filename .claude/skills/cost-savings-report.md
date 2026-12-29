@@ -3,6 +3,7 @@ name: cost-savings-report
 description: Generate weekly GitHub Actions cost savings report (lefthook local pre-commit telemetry)
 allowed-tools: [Bash, Read]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.071.01 (exchangeos:.base/contexto-agente/skill/RCTX.024.071.01/bloco.md) · sha256 8527f90074eca40a79e723a20f4a5649120fcbbd7064285ce784888d816e84da · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Skill: /cost-savings-report
 

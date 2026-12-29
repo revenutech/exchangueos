@@ -2,6 +2,7 @@
 description: Build all binaries (api, worker, cls-cycle, eod, mq-bridge, cred-rotator, migrator)
 allowed-tools: [Bash]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.034.01 (exchangeos:.base/contexto-agente/command/RCTX.024.034.01/bloco.md) · sha256 755adb81e2fc50692ce077209814ccbecc2d8713cde7c43f0f3e828d06c52aa9 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /build
 

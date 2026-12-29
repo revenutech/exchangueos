@@ -2,6 +2,7 @@
 paths:
   - "**/*_test.go"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.068.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.068.01/bloco.md) · sha256 769d11d49f6b029ed1d94372094910304d2aba50dba062d2ed3ec7ff2de3afda · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: tests/**/*_test.go
 

@@ -4,6 +4,7 @@ description: OpenTelemetry nativo Go — 3 pillars + Collector + sampling + Temp
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.028.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.028.01/bloco.md) · sha256 6ecc50c17d38bb9242633cf7499fa912a2b61552a62029cba83b0988ca15435f · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: observability-otel
 

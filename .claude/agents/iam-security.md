@@ -4,6 +4,7 @@ description: IAM IdentityOS + KeycloakOS + Vault SPI + RBAC + ISO 27001:2022 (93
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.023.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.023.01/bloco.md) · sha256 cedffa0958895e0dfbe14abbde7fa231e4f91eabedc8472f76ea2b01e25beb7e · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: iam-security
 

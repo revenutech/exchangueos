@@ -3,6 +3,7 @@ name: bacen-compliance-check
 description: Validate operacao FX contra as regras BACEN (Sistema Cambio + SCE-IED/Credito + IOF + sanctions + COS)
 allowed-tools: [Bash, Read, Grep]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.070.01 (exchangeos:.base/contexto-agente/skill/RCTX.024.070.01/bloco.md) · sha256 6bea144922707a027dc1b2b2df3bf515928b83951f05c20d287e30614c4c6d3c · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Skill: /bacen-compliance-check
 

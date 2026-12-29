@@ -4,6 +4,7 @@ description: Task (taskfile.dev) primary + Makefile auto-gen + PowerShell mirror
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.019.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.019.01/bloco.md) · sha256 45259b6f9d5261d98dd01b0c56105771b1098635a994c2b7e43a9a6679230373 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: cross-platform
 

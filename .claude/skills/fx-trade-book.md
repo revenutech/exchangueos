@@ -3,6 +3,7 @@ name: fx-trade-book
 description: Book a new FX trade end-to-end (pre-trade validations + book + post-trade)
 allowed-tools: [Bash, Read, Edit, Grep, Glob]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.073.01 (exchangeos:.base/contexto-agente/skill/RCTX.024.073.01/bloco.md) · sha256 cde7e1f4298ac1d1a32553d1b114381ff4dd7b35ad5d9086296d5e0c65dffbd1 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Skill: /fx-trade-book
 

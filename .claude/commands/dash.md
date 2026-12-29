@@ -2,6 +2,7 @@
 description: Update delivery dashboard (auto-gen from milestones state + git stats)
 allowed-tools: [Bash, Read]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.035.01 (exchangeos:.base/contexto-agente/command/RCTX.024.035.01/bloco.md) · sha256 6492947ced2ab4999a3802c4e1f3d9099b21c4b53ebdb43bbd7e226ccf89b28c · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /dash
 

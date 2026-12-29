@@ -4,6 +4,7 @@ description: FX pricing engine — CIP forward formula (iotafinance), NDF, PTAX,
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.030.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.030.01/bloco.md) · sha256 2e1dcc2f849e00fb8028d3f81fca934bf9e220b5f389a66f6c97aa7c1d1783b0 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: pricing-quant
 

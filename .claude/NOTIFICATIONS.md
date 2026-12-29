@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.012.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.012.01/bloco.md) · sha256 204d4f3f7d1a26dcdffb31e14ac27ce29bfdfac13a312eb64c2c56207b2e5e42 · 2026-12-29 BRT · não editar: altere o canónico -->
 # Notifications — ExchangeOS Claude Code
 
 ## Routing

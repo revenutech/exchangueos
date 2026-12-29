@@ -2,6 +2,7 @@
 description: Run integration audit (4 vetores × 13 modulos)
 allowed-tools: [Bash, Agent]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.033.01 (exchangeos:.base/contexto-agente/command/RCTX.024.033.01/bloco.md) · sha256 7af06f17c47715308f6c288e08759e7eda921444c433c60453a517f7603545a3 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /audit
 

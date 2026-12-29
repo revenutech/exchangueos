@@ -4,6 +4,7 @@ description: CFETS PTPP integration — Trade Capture (fxtr.031/032/033) + Confi
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.017.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.017.01/bloco.md) · sha256 55d9c35bba068d73a69dae4cbfb24e1c18aa90e97a81caa6f148a62b67b55026 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: cfets-confirmation
 

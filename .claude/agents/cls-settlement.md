@@ -4,6 +4,7 @@ description: CLS Bank PvP settlement — fxtr CLS variants (008/013/014/015/016/
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.018.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.018.01/bloco.md) · sha256 49cd7a649d6e3c62d35594aeff980af73ba5a646d24eccdc6befd4286157e4e9 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: cls-settlement
 

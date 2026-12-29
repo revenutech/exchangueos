@@ -2,6 +2,7 @@
 paths:
   - "pkg/pricing/**/*.go"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.066.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.066.01/bloco.md) · sha256 ee9c40149ef52b3c5b41b3755fb44cd424187b4e44fb68c38b56c67289476d0f · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: pkg/pricing/*.go
 

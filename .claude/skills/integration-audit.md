@@ -3,6 +3,7 @@ name: integration-audit
 description: Run 4-vector × 13-module integration audit (Kafka × DB × gRPC × Sync × 13 modulos)
 allowed-tools: [Bash, Read, Grep]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.075.01 (exchangeos:.base/contexto-agente/skill/RCTX.024.075.01/bloco.md) · sha256 c002c0e9674b59386d6b11609a51f91dadd2bf77fe0b32b175e3142200cea709 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Skill: /integration-audit
 

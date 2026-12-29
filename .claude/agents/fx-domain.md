@@ -4,6 +4,7 @@ description: DDD modeling — aggregates, value objects, services, specification
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.022.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.022.01/bloco.md) · sha256 5c55fd2af5f8bb6c74ca1e19c0f096eb434e0c3c8191581e956b97cc2cb7406b · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: fx-domain
 

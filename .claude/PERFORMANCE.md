@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.013.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.013.01/bloco.md) · sha256 c45345d88df860ce639957ccd30cba434fef3e2fa80b8ba6bcc63b3e2bb0762d · 2026-12-29 BRT · não editar: altere o canónico -->
 # Performance: Claude Code no ExchangeOS
 
 > Referência para quem mantém o `.claude/`. Não é importado pelo `CLAUDE.md`: leia quando for mexer em hooks, cache ou agentes. Modelo e effort: `README.md`, seção «Modelo e effort».

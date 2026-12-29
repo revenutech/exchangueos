@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.024.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.024.01/bloco.md) · sha256 9cf8717ff94f8cc926e2726872ba6c74f0ac64efa4361a133c6ae4e552dc775f · 2026-12-29 BRT · não editar: altere o canónico -->
 # `.claude/agents/` — 15 Agentes Especializados
 
 > **Criterio (CLAUDE.md, PERFORMANCE.md):** subagentes multiplicam custo e tempo. Delegue so trilhas grandes e de fato independentes; faca direto o que cabe em poucas chamadas, e nao use subagente para revisar o proprio trabalho.

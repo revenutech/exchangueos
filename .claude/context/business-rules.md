@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.043.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.043.01/bloco.md) · sha256 646d7331298ed8bb442ce9dc7383de97082b042d0c5f2d885c870f76318567be · 2026-12-29 BRT · não editar: altere o canónico -->
 # Business Rules Quick Reference — RN_FX_001..050
 
 > Referência rápida. O catálogo do módulo (`.base/rules/index.md`) tem **11 aliases**; os demais desta lista são intenção, fora do catálogo. O SHACL em `.base/ontology/shapes/bacen-cambio-shapes.ttl` ainda não foi escrito.

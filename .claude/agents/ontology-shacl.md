@@ -4,6 +4,7 @@ description: Ontology TTL v1.2.0 OWL 2 DL — core + bridges + shapes + complian
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.029.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.029.01/bloco.md) · sha256 c881e181c761bc99523e5a6cace19958f70d844a3cc7bfb865fbc448ee50a9d4 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: ontology-shacl
 

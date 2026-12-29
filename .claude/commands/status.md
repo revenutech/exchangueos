@@ -2,6 +2,7 @@
 description: Show ExchangeOS project status (git + active milestone + cache health)
 allowed-tools: [Bash, Read]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.040.01 (exchangeos:.base/contexto-agente/command/RCTX.024.040.01/bloco.md) · sha256 0d78730c6c295a74e3fb05e3944e5829811d918ef13c127e951c2959dc4b9fd7 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /status
 

@@ -4,6 +4,7 @@ description: GKE Autopilot + Helm + Argo Rollouts + Terraform GCP (KMS CMEK + WI
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.025.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.025.01/bloco.md) · sha256 6ef8e9f1abc4b466af1391f42061793136909cf64317841dfcc10ce47ea8ee43 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: infra-k8s-terraform
 

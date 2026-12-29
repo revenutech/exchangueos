@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.015.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.015.01/bloco.md) · sha256 3fdb8c978459257ee43fa9a3aeb559c204a74f90dd141ba99e4e95c88388daae · 2026-12-29 BRT · não editar: altere o canónico -->
 # Telemetry — ExchangeOS Claude Code
 
 ## What we track (locally only)

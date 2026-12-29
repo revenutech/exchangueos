@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.061.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.061.01/bloco.md) · sha256 c09ee6c0888af13133b51f64a084b73d4088ba4bfff4bedbfa8eb140834a4400 · 2026-12-29 BRT · não editar: altere o canónico -->
 # Plugins — ExchangeOS Project-Scoped
 
 > Plugin marketplace integration. Currently empty — reserved for project-specific plugins.

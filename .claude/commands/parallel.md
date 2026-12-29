@@ -3,6 +3,7 @@ description: Delegate large independent tracks to subagents (one per track)
 allowed-tools: [Agent]
 argument-hint: <task description>
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.038.01 (exchangeos:.base/contexto-agente/command/RCTX.024.038.01/bloco.md) · sha256 4fc8487a0753ae6a71f6eca9df8bb9be724d24a737b24cc2d45a5917bf542798 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # /parallel
 

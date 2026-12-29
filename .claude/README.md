@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.014.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.014.01/bloco.md) · sha256 a382c5d902d1471c10ddd51990608be6e0c93c94c297e43c86d45c596960d83b · 2026-12-29 BRT · não editar: altere o canónico -->
 # `.claude/` — ExchangeOS Claude Code Configuration
 
 > **Onde o Claude Code procura primeiro** ao trabalhar neste projeto.

@@ -7,6 +7,7 @@ owner: <team>
 related_milestone: MS-XXX
 related_rn_fx: [RN_FX_NNN, ...]
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.077.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.077.01/bloco.md) · sha256 0190702f14387aa6214c47a2ba43e058bb211b87e05545e1a51d5ae9fecfb5bf · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Spec: <Feature Name>
 

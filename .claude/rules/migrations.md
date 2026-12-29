@@ -2,6 +2,7 @@
 paths:
   - "migrations/*.sql"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.063.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.063.01/bloco.md) · sha256 2371209dd5cab90333331a543a5e39a43fae4f66e7ae8e5a42a89445c318f942 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: migrations/*.sql
 

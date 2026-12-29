@@ -1,3 +1,4 @@
+<!-- GERADO por contexto project · fonte RCTX.024.074.01 (exchangeos:.base/contexto-agente/skill/RCTX.024.074.01/bloco.md) · sha256 e741e2cf84e1ad2e89050081a6ba98ef44c4c08837b49bf304c4dfb54035a5c1 · 2026-12-29 BRT · não editar: altere o canónico -->
 # `.claude/skills/` — Slash Commands Especializados
 
 > Rascunhos de skill. O Claude Code só carrega `.claude/skills/<nome>/SKILL.md`; estes arquivos soltos não carregam.

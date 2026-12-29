@@ -2,6 +2,7 @@
 paths:
   - "proto/**/*.proto"
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.067.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.067.01/bloco.md) · sha256 8aea847c18ff136f943eab7f91600d6e7764ebd8637240f1cee3ab384ccecbb6 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Rule: proto/**/*.proto
 

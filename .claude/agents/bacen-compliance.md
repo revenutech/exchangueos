@@ -4,6 +4,7 @@ description: BACEN regulatory compliance — Lei 14.286, Res. BCB 277 e alteraco
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.016.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.016.01/bloco.md) · sha256 5727cc8811315a86fe526e0ab12570f48daf2096c6d8d2c9be62bcd4367b7efd · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: bacen-compliance
 

@@ -4,6 +4,7 @@ description: Kafka topics + ACLs + Schema Registry + Flink stateful jobs + CEP f
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.027.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.027.01/bloco.md) · sha256 60fd21e08d99c48b1eb3e45730aac1766bc3b84b0e520d895e11e83757fd870b · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: kafka-flink
 

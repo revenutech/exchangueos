@@ -4,6 +4,7 @@ description: TDD Red-Green-Refactor, testes unitários, golden e property-based,
 tools: [Read, Edit, Write, Bash, Grep, Glob]
 model: opus
 ---
+<!-- GERADO por contexto project · fonte RCTX.024.031.01 (exchangeos:.base/contexto-agente/agent/RCTX.024.031.01/bloco.md) · sha256 f85570840894663e4d3a20756caa8b4f256bf79081209f3bae9ba5652510d0f9 · 2026-12-29 BRT · não editar: altere o canónico -->
 
 # Agent: testing-qa
 
