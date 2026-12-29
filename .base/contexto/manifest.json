@@ -10,9 +10,9 @@
   ".base/contexto-agente",
   ".base/erds"
  ],
- "commit": "1d4f7402943fa66eb36c3d0a46f6ac4196a50150",
+ "commit": "17e5c8b81e8eade2bad9361031739536c716f4c8",
  "versao": "—",
- "sincronizado_em": "2026-12-29T14:07:21-03:00",
+ "sincronizado_em": "2026-12-29T14:28:14-03:00",
  "pipeline_versao": "ms004-minima-1",
  "documentos": {
   ".base/adrs/ADR-001-hub-crdb-compartilhado-com-tls.md": {
@@ -40,11 +40,11 @@
    "pii_redigidos": 0
   },
   ".base/adrs/ADR-004-portas-8084-9084.md": {
-   "sha256": "14bc968d5ed62c3528ab6121659b268369adddcd28ee351d5569edd0b5c8fc72",
-   "data_id": "26bf0601-af00-5558-8fe0-2b1298c8c19d",
-   "commit": "d39f35d9c48e68cfb9abe9092af711142a428818",
+   "sha256": "5403f6328509066faf14edf69f9d1a07fa4dc8d65777cf9b90b984007008e079",
+   "data_id": "468ab0cf-a538-5ed3-9a81-bdee0414011d",
+   "commit": "17e5c8b81e8eade2bad9361031739536c716f4c8",
    "versao": "—",
-   "sincronizado_em": "2026-12-28T00:49:04-03:00",
+   "sincronizado_em": "2026-12-29T14:28:14-03:00",
    "pii_redigidos": 0
   },
   ".base/adrs/ADR-005-lefthook-em-camadas.md": {
@@ -173,6 +173,14 @@
    "commit": "d39f35d9c48e68cfb9abe9092af711142a428818",
    "versao": "—",
    "sincronizado_em": "2026-12-28T00:49:04-03:00",
+   "pii_redigidos": 0
+  },
+  ".base/adrs/changelog.d/2026-12-28-fatos-das-perguntas-de-teste.md": {
+   "sha256": "efdfe7adc4dc8d75275f554338016814c45f4ab8bc785d935b9e29f6caef08f2",
+   "data_id": "e729e129-9e40-59d1-bcc6-c73e67c106bf",
+   "commit": "17e5c8b81e8eade2bad9361031739536c716f4c8",
+   "versao": "—",
+   "sincronizado_em": "2026-12-29T14:28:14-03:00",
    "pii_redigidos": 0
   },
   ".base/adrs/index.md": {
