@@ -26,7 +26,7 @@ Each ticket lives in its own folder, named exactly after the ticket id:
     ├── executor-logs/               # Stage 3 — stdout/stderr from each erasure-worker run
     │   ├── dry-run-2026-05-25T14:00.json
     │   └── execute-2026-05-26T09:30.json
-    ├── completion-proof.json        # Stage 5 — final audit_event + outbox event payloads
+    ├── completion-proof.json        # Stage 5 — final audit_event payload
     └── notes.md                     # Free-form context (decisions, escalations)
 ```
 
@@ -39,7 +39,7 @@ Each ticket lives in its own folder, named exactly after the ticket id:
 | `plan.json` | 3 | DPO + Compliance (co-signed) | Input to `cmd/erasure-worker --plan` — validates against `schemas/erasure-plan-v1.json` |
 | `executor-logs/dry-run-*.json` | 3 | Platform on-call | SQL preview + row-count estimates |
 | `executor-logs/execute-*.json` | 3 | Platform on-call | Live run stdout — JSON-formatted via slog |
-| `completion-proof.json` | 5 | DPO | Captured rows from `audit_events` + `outbox_events` for the ticket |
+| `completion-proof.json` | 5 | DPO | Captured rows from `audit_events` for the ticket |
 | `notes.md` | any | DPO | Any human-readable context not captured above |
 
 ## Hard rules

@@ -43,7 +43,7 @@ type OpAudit struct {
 }
 
 // CompletionAudit is the single rollup event emitted after the final commit;
-// feeds the outbox topic `lgpd.erasure_completed.v1`.
+// it becomes the LGPD_ERASURE_COMPLETED row of audit_events.
 type CompletionAudit struct {
 	Ticket      string    `json:"ticket"`
 	SubjectRef  string    `json:"subject_ref"`

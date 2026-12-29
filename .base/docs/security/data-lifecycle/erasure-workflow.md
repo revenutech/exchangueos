@@ -103,10 +103,9 @@ Every operation:
 - Emits one `audit_events` row with `event_type='LGPD_ERASURE_OP'` carrying
   the full op payload (ticket, table, rows_affected, before/after hashes)
 - After the last op commits, emits a final `audit_events` row
-  (`LGPD_ERASURE_COMPLETED`) + an `outbox_events` row
-  (`event_name='lgpd.erasure_completed.v1'`, topic
-  `exchangeos.lgpd.erasure.events.v1`) atomically in one tx so downstream
-  (LedgerOS, ComplOS) consumers can apply equivalent erasure.
+  (`LGPD_ERASURE_COMPLETED`). Nothing is published to Kafka (Allenty 18982):
+  if another module holds data of the same subject, the ticket has to be
+  opened there too.
 
 Production deploy: [`erasure-worker-cronjob.yaml`](../../../../deploy/helm/exchangeos/templates/erasure-worker-cronjob.yaml)
 ships a permanently-suspended CronJob; on-call triggers it via

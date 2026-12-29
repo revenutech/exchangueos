@@ -13,9 +13,8 @@
 // EXCHANGEOS_ERASURE_CONFIRM=YES-I-MEAN-IT (a final out-of-band guard against
 // accidental invocation in CI / shell history).
 //
-// Successful execution emits one audit_event per operation and one outbox event
-// `lgpd.erasure_completed.v1` after the final commit so downstream modules
-// (LedgerOS, ComplOS) can apply equivalent erasure to their own datasets.
+// Successful execution emits one audit_event per operation and a final
+// LGPD_ERASURE_COMPLETED audit_event after the final commit.
 //
 // Full reference: .base/docs/security/data-lifecycle/erasure-workflow.md.
 package main
@@ -162,7 +161,7 @@ func checkApproverEnv() error {
 }
 
 // operatorTenantFromEnv parses EXCHANGEOS_OPERATOR_TENANT_ID. The audit_events
-// + outbox_events rows both carry NOT NULL tenant_id; this is the tenant under
+// rows carry a NOT NULL tenant_id; this is the tenant under
 // whose name the regulatory action was taken (typically the platform tenant).
 func operatorTenantFromEnv() (uuid.UUID, error) {
 	raw := os.Getenv("EXCHANGEOS_OPERATOR_TENANT_ID")

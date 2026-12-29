@@ -5,7 +5,7 @@
 // EXCHANGEOS_TEST_DSN is not set.
 //
 // Coverage: 3 redact ops + 1 hard_delete on seeded rows, completion audit row
-// + outbox row landing transactionally, refusal when approvals are stripped
+// and no outbox row, refusal when approvals are stripped
 // from the plan.
 package integration_test
 
@@ -111,24 +111,18 @@ func TestErasureExecutor_Apply_RedactAndDelete(t *testing.T) {
 	assert.Equal(t, 4, opAuditCount, "one audit row per op")
 	assert.Equal(t, 1, doneAuditCount, "one completion audit row")
 
-	// Assert outbox row: lgpd.erasure_completed.v1.
+	// Assert nothing goes to the outbox (Allenty 18982): the proof is the audit row.
 	var outboxCount int
-	var topic, eventName string
+	require.NoError(t, pool.QueryRow(ctx,
+		`SELECT count(*) FROM outbox_events WHERE partition_key = $1`,
+		plan.Ticket).Scan(&outboxCount))
+	assert.Zero(t, outboxCount, "erasure must not publish")
+
 	var payload []byte
 	require.NoError(t, pool.QueryRow(ctx, `
-		SELECT count(*) FROM outbox_events
-		WHERE topic = 'exchangeos.lgpd.erasure.events.v1'
-		  AND event_name = 'lgpd.erasure_completed.v1'
-		  AND partition_key = $1`,
-		plan.Ticket).Scan(&outboxCount))
-	assert.Equal(t, 1, outboxCount, "exactly one outbox event")
-
-	require.NoError(t, pool.QueryRow(ctx, `
-		SELECT topic, event_name, event_payload
-		FROM outbox_events WHERE partition_key = $1`,
-		plan.Ticket).Scan(&topic, &eventName, &payload))
-	assert.Equal(t, "exchangeos.lgpd.erasure.events.v1", topic)
-	assert.Equal(t, "lgpd.erasure_completed.v1", eventName)
+		SELECT payload FROM audit_events
+		WHERE correlation_id = $1 AND event_type = 'LGPD_ERASURE_COMPLETED'`,
+		plan.Ticket).Scan(&payload))
 
 	var decoded struct {
 		Ticket      string `json:"ticket"`
