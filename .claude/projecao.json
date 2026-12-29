@@ -2,7 +2,7 @@
   "gerado_por": "contexto project (MS-011 2.2)",
   "base": {
     "repo": "exchangeos",
-    "fontes": "b4d3aafcd5b5127dec039dea51cb40e3a747bbcf80ebbb9b322c807327677572"
+    "fontes": "73629a434ba41ae2a92ae8d769442c8a3517dd6fe88961b92d6edeb9365cf035"
   },
   "arquivos": {
     ".claude/.gitignore": {
@@ -230,7 +230,7 @@
       "fonte": "RCTX.024.065.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.065.01/bloco.md)"
     },
     ".claude/rules/padroes-da-plataforma.md": {
-      "sha256": "9a4a64a59806be282a2cc9dd4f9ddb79d0a401cf866a30484a3558efd22b8101",
+      "sha256": "64d43cfa64d5b0fa42bd2aaab3b493205e7cd693ddb5b37a698028b3a6f182fc",
       "fonte": "RPTN (catálogo da plataforma), matriz MS-018 6.2, RRUL.091.026.01, RRUL.091.027.01"
     },
     ".claude/rules/pkg-pricing.md": {
@@ -290,11 +290,11 @@
       "fonte": "RCTX.024.078.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.078.01/bloco.md)"
     },
     "AGENTS.md": {
-      "sha256": "ca85bbc3489984655615ab3fbacbdc36df25d855a82a1fbee3483de4deff570a",
+      "sha256": "78d9db224fd22ebdebd275dbf6529ad659f7074848f88fc72d2d0fe3721e3ce8",
       "fonte": "RCTX.024.001.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.001.01/bloco.md), RCTX.091.001.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.001.01/regra.md), RCTX.091.071.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.071.01/bloco.md), RCTX.024.002.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.002.01/bloco.md), RCTX.024.003.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.003.01/bloco.md), RCTX.024.004.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.004.01/bloco.md), RCTX.024.005.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.005.01/bloco.md), RCTX.024.006.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.006.01/bloco.md), RCTX.024.007.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.007.01/bloco.md), RCTX.024.008.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.008.01/bloco.md), RCTX.024.009.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.009.01/bloco.md), RCTX.024.010.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.010.01/bloco.md)"
     },
     "CLAUDE.md": {
-      "sha256": "aa742b476db6b175afa427de434724fa1688347f708d5b632c5ca6630ae4dc30",
+      "sha256": "712a07ea796879b1c5133613c5b6ec15356f4f4557991dbf2e0f749be4615af7",
       "fonte": "RCTX.024.001.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.001.01/bloco.md), RCTX.091.001.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.001.01/regra.md), RCTX.091.071.01 (allenty:.base/contexto-agente/claude-md/RCTX.091.071.01/bloco.md), RCTX.024.002.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.002.01/bloco.md), RCTX.024.003.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.003.01/bloco.md), RCTX.024.004.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.004.01/bloco.md), RCTX.024.005.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.005.01/bloco.md), RCTX.024.006.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.006.01/bloco.md), RCTX.024.007.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.007.01/bloco.md), RCTX.024.008.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.008.01/bloco.md), RCTX.024.009.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.009.01/bloco.md), RCTX.024.010.01 (exchangeos:.base/contexto-agente/claude-md/RCTX.024.010.01/bloco.md)"
     }
   },
