@@ -27,6 +27,7 @@ import (
 
 	"github.com/revenutech/revenu-common/dict"
 	"github.com/revenutech/revenu-common/iso20022"
+	"github.com/revenutech/revenu-common/iso20022/msgid"
 )
 
 // SnapshotEventName is the canonical name of the fact in the catalogue (`eventos:` of xkyc.027.001.01).
@@ -35,7 +36,7 @@ const SnapshotEventName = "sanctions.snapshot_updated"
 // SnapshotMsgID is the message definition of the announcement. MustID stops the process at init when the
 // catalogue of the imported revenu-common does not hold it (RN_MSG_016): a process that would emit outside the
 // catalogue must not start.
-var SnapshotMsgID = iso20022.Default.MustID("xkyc.027.001.01")
+var SnapshotMsgID = iso20022.Default.MustID(msgid.Xkyc027V01)
 
 // SnapshotTopic is the topic of the announcement, taken from the catalogue (derived from the identifier's base,
 // never from the event name).
