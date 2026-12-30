@@ -16,7 +16,7 @@ O refresher de listas do exchangeos publicou um snapshot novo das listas restrit
 | Classe | C — própria sem parente |
 | URN | `urn:revenu:msg:xsd:xkyc.027.001.01` |
 | Tópico Kafka | `revenu.xkyc.027` |
-| Subject | `xkyc.027.001.01-value` |
+| Subject | `revenu.xkyc.027-tech.revenu.xkyc.SnapshotNovoDasListasRestritivasPublicado_027_001_01` |
 | Status | REGISTERED |
 | Business Justification | BJ-045 |
 

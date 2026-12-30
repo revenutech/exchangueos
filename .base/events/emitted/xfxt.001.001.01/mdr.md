@@ -16,7 +16,7 @@ O exchangeos publicou UMA cotação de câmbio de um par de moedas (tipo PTAX, B
 | Classe | C — própria sem parente |
 | URN | `urn:revenu:msg:xsd:xfxt.001.001.01` |
 | Tópico Kafka | `revenu.xfxt.001` |
-| Subject | `xfxt.001.001.01-value` |
+| Subject | `revenu.xfxt.001-tech.revenu.xfxt.TaxaDeCambioPublicada_001_001_01` |
 | Status | REGISTERED |
 | Business Justification | BJ-031 |
 

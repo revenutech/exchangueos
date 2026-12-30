@@ -90,7 +90,7 @@
       "type": "long"
     }
   ],
-  "name": "TaxaDeCambioPublicada",
+  "name": "TaxaDeCambioPublicada_001_001_01",
   "namespace": "tech.revenu.xfxt",
   "type": "record"
 }

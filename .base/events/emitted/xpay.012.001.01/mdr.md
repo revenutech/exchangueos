@@ -16,7 +16,7 @@ O exchangeos pede ao paymentos a liquidação da perna em reais de um câmbio pe
 | Classe | B — própria com parente ISO |
 | URN | `urn:revenu:msg:xsd:xpay.012.001.01` |
 | Tópico Kafka | `revenu.xpay.012` |
-| Subject | `xpay.012.001.01-value` |
+| Subject | `revenu.xpay.012-tech.revenu.xpay.PedidoDeLiquidacaoDaPernaEmReaisDoCambio_012_001_01` |
 | Status | REGISTERED |
 | Business Justification | BJ-071 |
 
