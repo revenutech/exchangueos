@@ -19,25 +19,27 @@ import (
 
 // Envelope combines BAH + business message in one internal document.
 //
-// It is NOT an ISO 20022 wire format yet: `BusinessMessage` is a name chosen
-// here (revenu-common/iso20022 models head.001 as the AppHdr alone), and the body goes without its
-// <Document> element. Nothing in production uses it. Conforming it needs the
-// official head.001.001.03 XSD, which the ledgeros archive does not have.
+// `BusinessMessage` is a wrapper name chosen here, not an ISO element, so it
+// carries no namespace: the head.001.001.03 root is AppHdr alone. The body goes
+// without its <Document> element, so this is NOT a wire format yet. Nothing in
+// production uses it.
 type Envelope struct {
-	XMLName xml.Name    `xml:"urn:iso:std:iso:20022:tech:xsd:head.001.001.03 BusinessMessage"`
+	XMLName xml.Name    `xml:"BusinessMessage"`
 	Header  BAH         `xml:"AppHdr"`
 	Body    interface{} `xml:",any"`
 }
 
-// BAH — minimal head.001 fields used by ExchangeOS messages.
-// Not checked against the official XSD (see Envelope).
+// BAH — minimal head.001 fields used by ExchangeOS messages, in the order of the
+// official head.001.001.03 XSD. Signature is text here; the XSD wants an XML
+// signature element, so a header that carries it does not validate.
 type BAH struct {
-	From      string `xml:"Fr>FIId>FinInstnId>BICFI"`
-	To        string `xml:"To>FIId>FinInstnId>BICFI"`
-	BizMsgIdr string `xml:"BizMsgIdr"`
-	MsgDefIdr string `xml:"MsgDefIdr"`
-	CreDt     string `xml:"CreDt"`
-	Signature string `xml:"Sgntr,omitempty"`
+	XMLName   xml.Name `xml:"urn:iso:std:iso:20022:tech:xsd:head.001.001.03 AppHdr"`
+	From      string   `xml:"Fr>FIId>FinInstnId>BICFI"`
+	To        string   `xml:"To>FIId>FinInstnId>BICFI"`
+	BizMsgIdr string   `xml:"BizMsgIdr"`
+	MsgDefIdr string   `xml:"MsgDefIdr"`
+	CreDt     string   `xml:"CreDt"`
+	Signature string   `xml:"Sgntr,omitempty"`
 }
 
 // MarshalOptions controls XML output.
