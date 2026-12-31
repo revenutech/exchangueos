@@ -212,8 +212,8 @@ github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/n
 github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
 github.com/prometheus/procfs v0.23.0 h1:ad+S6FTkzwaMgacKLM5h6bNKExS+DMH0YiUwXItH/o4=
 github.com/prometheus/procfs v0.23.0/go.mod h1:3AVXO0FqLafyYFU/V/IQRZlC8Rgqz8Dm/x6pKLK+RIk=
-github.com/revenutech/revenu-common v0.105.0 h1:k7JAy7WuKtY0UsuZ9EIys1DnKQjpbNxFZVu2wxO41BQ=
-github.com/revenutech/revenu-common v0.105.0/go.mod h1:hUwF7qlZPxVFAbftzjcHyEFEZ/WXi1N7sX0TmpJfj88=
+github.com/revenutech/revenu-common v0.109.0 h1:7xKNC5eyegKDms430/Qy7S/5Z072Zz75OrW0ET/+ynY=
+github.com/revenutech/revenu-common v0.109.0/go.mod h1:hUwF7qlZPxVFAbftzjcHyEFEZ/WXi1N7sX0TmpJfj88=
 github.com/rogpeppe/go-internal v1.3.0/go.mod h1:M8bDsm7K2OlrFYOpmOWEs/qY81heoFRclV5y23lUDJ4=
 github.com/rogpeppe/go-internal v1.12.0 h1:exVL4IDcn6na9z1rAb56Vxr+CgyK3nn3O+epU5NdKM8=
 github.com/rogpeppe/go-internal v1.12.0/go.mod h1:E+RYuTGaKKdloAfM02xzb0FW3Paa99yedzYV+kq4uf4=
